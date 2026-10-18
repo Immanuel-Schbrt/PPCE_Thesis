@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-01T16:19:21.700Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Storage management First, the order is read from the automatic order management system. Then, it's checked if the first product from the order is in stock. If it's in stock then it's withdrawn from the warehouse. Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler. After the ordered product has arrived it's registered in the stock management system. Finally, it's checked if the whole order is ready for shipment. If the order is ready for shipment, a courier is requested and the products are packed simultaneously and finally shipped. If it isn't then the next product from the order is selected and the process starts again with checking if this order is in stock or not.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Read Order)\n  1:task:(Read Order) --> 2:task:(Check Product Stock)\n  2:task:(Check Product Stock) --> 3:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |In Stock| 4:task:(Withdraw Product from Warehouse)\n  4:task:(Withdraw Product from Warehouse) --> 20:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Not In Stock| 15:task:(Wait for Product Arrival)\n  15:task:(Wait for Product Arrival) --> 16:task:(Determine Wait Duration)\n  1",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Check Product Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"In Stock\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Withdraw Product from Warehouse</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not In Stock\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"15\">\n        <parameters>\n          <label>Wait for Product Arrival</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"16\">\n        <parameters>\n          <label>Determine Wait Duration</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 41.02,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

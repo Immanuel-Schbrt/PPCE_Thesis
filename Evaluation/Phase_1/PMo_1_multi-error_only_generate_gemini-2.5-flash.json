@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-06-30T15:31:33.193Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins when a potential customer inquires about a product or service. Sales staff or customer support collects relevant information and addresses any concerns or questions. All team members maintain a professional attitude and follow internal communication guidelines throughout the interaction. Maybe the customer is then guided through selecting the appropriate product or service. Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement. The order is then recorded in the system, and the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Collect Information & Address Concerns)\n1:task:(Collect Information & Address Concerns) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Yes, Guide| 3:task:(Guide Customer Selection)\n3:task:(Guide Customer Selection) --> 4:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |No, Skip Guidance| 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Provide Quote)\n5:task:(Provide Quote) --> 6:task:(Obtain Customer Approval)\n6:task:(Obtain Customer Approval) --> 7:",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Collect Information &amp; Address Concerns</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Yes, Guide\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Guide Customer Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No, Skip Guidance\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Quote</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Obtain Customer Approval</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 57.34,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

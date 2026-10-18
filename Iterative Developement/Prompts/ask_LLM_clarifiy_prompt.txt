@@ -1,0 +1,7 @@
+Please read the following system and user prompt carefully. Do you fully understand the instructions? Please point out any parts that might confuse an AI model. Does the prompt need refinement to make it more robust and reliable across different LLM architectures?
+
+#System Prompt:
+{{SYSTEM_PROMPT}}
+
+#User Prompt Template:
+{{USER_PROMPT_TEMPLATE}}

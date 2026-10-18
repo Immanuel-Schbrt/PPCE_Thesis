@@ -1,0 +1,239 @@
+{
+  "timestamp": "2026-06-30T16:21:15.966Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins with monitoring inventory levels in a warehouse or store. When stock reaches a predefined threshold, an automated alert or manual check signals the need to reorder. The procurement team then places an order with suppliers, considering factors like cost, delivery time, and supplier reliability. Once the order is placed, the inventory system updates with expected delivery dates. Upon receiving the stock, it is recorded in the system and inspected for quality and placed on shelves or in storage at the same time. The process ends when the inventory levels are updated after the restock is complete.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The initial statement suggests 'monitoring inventory levels' is the start, but the subsequent sentence clarifies that the actual trigger for action is 'When stock reaches a predefined threshold'. This creates ambiguity about whether 'monitoring' is a continuous background activity or the actual start event, and if it's the latter, how it transitions to the threshold event.",
+        "user_quote": "This process begins with monitoring inventory levels in a warehouse or store. When stock reaches a predefined threshold, an automated alert or manual check signals the need to reorder.",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The phrase 'automated alert or manual check' implies an exclusive choice. However, the conditions under which an automated alert is triggered versus a manual check are not specified.",
+        "user_quote": "When stock reaches a predefined threshold, an automated alert or manual check signals the need to reorder.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The phrase 'placed on shelves or in storage' is part of a set of parallel activities. It's unclear if this represents a further decision point within the 'placing stock' activity, or if it's simply a descriptive phrase indicating possible locations for the stock without implying a process decision.",
+        "user_quote": "Upon receiving the stock, it is recorded in the system and inspected for quality and placed on shelves or in storage at the same time.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If 'monitoring' is modeled as the start event, it might be a continuous task, not a discrete event. If the 'threshold' is the start, then 'monitoring' might be an implicit pre-condition or a separate pool. This directly impacts the very first element of the process model.",
+        "inference_options": "Low. It's hard to infer if 'monitoring' is a task, a continuous process, or just background context. The 'When stock reaches...' clearly points to an event, but the 'begins with monitoring' is contradictory.",
+        "user_competence": "High. The user knows what *starts* their process.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 2,
+        "potential_impact": "Without conditions, an exclusive gateway cannot be properly modeled. The system would either have to guess conditions, pick one path arbitrarily, or generate an incomplete model. This is a critical piece of process logic.",
+        "inference_options": "Low. There's no information to infer the conditions.",
+        "user_competence": "High. The user knows why one method is chosen over the other.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 3,
+        "potential_impact": "If it's a decision, and not modeled as such, the process flow will be incorrect. If it's just descriptive, modeling it as a decision would add unnecessary complexity. This affects the granularity and correctness of one of the parallel paths.",
+        "inference_options": "Medium. It's common for 'or' to imply a choice, but in this context (placing items), it could also just mean 'either of these locations'. However, for a process model, a choice implies a decision point.",
+        "user_competence": "High. The user knows if there's a specific rule for where stock goes.",
+        "severity_score": 0.7
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned that the process begins with monitoring inventory levels, and then later that an alert or check signals the need to reorder when stock reaches a threshold. Could you clarify what specifically initiates the process? Is 'monitoring inventory levels' an ongoing activity, or is the process truly triggered only when the stock threshold is reached?",
+        "options": [
+          {
+            "recommended_answer": "The process starts when the stock reaches a predefined threshold, and monitoring is an ongoing activity that leads to this event.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The process starts with the continuous activity of 'monitoring inventory levels', which then leads to checking the threshold.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "Monitoring inventory levels is a separate process that feeds into this one, which starts with the threshold being reached.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You mentioned that when stock reaches a predefined threshold, either an 'automated alert' or a 'manual check' signals the need to reorder. What determines whether an automated alert is triggered or a manual check is performed?",
+        "options": [
+          {
+            "recommended_answer": "An automated alert is triggered if the system detects the threshold, otherwise a manual check is performed.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "It depends on the type of product or the specific warehouse/store.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "It's always an automated alert, but a manual check can also be performed as a backup.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "It's a choice made by a person based on their discretion.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "After receiving stock, you mentioned it is 'placed on shelves or in storage'. Is there a specific condition or rule that determines whether the stock goes on shelves or into storage, or is this just a general description of where it might be placed?",
+        "options": [
+          {
+            "recommended_answer": "There is a specific rule that determines whether stock goes on shelves or into storage, for example, based on product type or size.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "It's a general description; the exact location (shelves or storage) is decided by the person placing the stock without a formal process rule.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "Both 'on shelves' and 'in storage' are possible outcomes, and the choice is made based on available space.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 2,
+        "description": "The phrase 'automated alert or manual check' implies an exclusive choice. However, the conditions under which an automated alert is triggered versus a manual check are not specified.",
+        "user_quote": "When stock reaches a predefined threshold, an automated alert or manual check signals the need to reorder.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "Without conditions, an exclusive gateway cannot be properly modeled. The system would either have to guess conditions, pick one path arbitrarily, or generate an incomplete model. This is a critical piece of process logic.",
+        "inference_options": "Low. There's no information to infer the conditions.",
+        "user_competence": "High. The user knows why one method is chosen over the other.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned that when stock reaches a predefined threshold, either an 'automated alert' or a 'manual check' signals the need to reorder. What determines whether an automated alert is triggered or a manual check is performed?",
+      "recommendations": [
+        {
+          "recommended_answer": "An automated alert is triggered if the system detects the threshold, otherwise a manual check is performed.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "It depends on the type of product or the specific warehouse/store.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "It's always an automated alert, but a manual check can also be performed as a backup.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "It's a choice made by a person based on their discretion.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "An automated alert is triggered if the system detects the threshold, otherwise a manual check is performed.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The initial statement suggests 'monitoring inventory levels' is the start, but the subsequent sentence clarifies that the actual trigger for action is 'When stock reaches a predefined threshold'. This creates ambiguity about whether 'monitoring' is a continuous background activity or the actual start event, and if it's the latter, how it transitions to the threshold event.",
+        "user_quote": "This process begins with monitoring inventory levels in a warehouse or store. When stock reaches a predefined threshold, an automated alert or manual check signals the need to reorder.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If 'monitoring' is modeled as the start event, it might be a continuous task, not a discrete event. If the 'threshold' is the start, then 'monitoring' might be an implicit pre-condition or a separate pool. This directly impacts the very first element of the process model.",
+        "inference_options": "Low. It's hard to infer if 'monitoring' is a task, a continuous process, or just background context. The 'When stock reaches...' clearly points to an event, but the 'begins with monitoring' is contradictory.",
+        "user_competence": "High. The user knows what *starts* their process.",
+        "severity_score": 0.8
+      },
+      "question": "You mentioned that the process begins with monitoring inventory levels, and then later that an alert or check signals the need to reorder when stock reaches a threshold. Could you clarify what specifically initiates the process? Is 'monitoring inventory levels' an ongoing activity, or is the process truly triggered only when the stock threshold is reached?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process starts when the stock reaches a predefined threshold, and monitoring is an ongoing activity that leads to this event.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The process starts with the continuous activity of 'monitoring inventory levels', which then leads to checking the threshold.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "Monitoring inventory levels is a separate process that feeds into this one, which starts with the threshold being reached.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process starts when the stock reaches a predefined threshold, and monitoring is an ongoing activity that leads to this event.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The phrase 'placed on shelves or in storage' is part of a set of parallel activities. It's unclear if this represents a further decision point within the 'placing stock' activity, or if it's simply a descriptive phrase indicating possible locations for the stock without implying a process decision.",
+        "user_quote": "Upon receiving the stock, it is recorded in the system and inspected for quality and placed on shelves or in storage at the same time.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "If it's a decision, and not modeled as such, the process flow will be incorrect. If it's just descriptive, modeling it as a decision would add unnecessary complexity. This affects the granularity and correctness of one of the parallel paths.",
+        "inference_options": "Medium. It's common for 'or' to imply a choice, but in this context (placing items), it could also just mean 'either of these locations'. However, for a process model, a choice implies a decision point.",
+        "user_competence": "High. The user knows if there's a specific rule for where stock goes.",
+        "severity_score": 0.7
+      },
+      "question": "After receiving stock, you mentioned it is 'placed on shelves or in storage'. Is there a specific condition or rule that determines whether the stock goes on shelves or into storage, or is this just a general description of where it might be placed?",
+      "recommendations": [
+        {
+          "recommended_answer": "There is a specific rule that determines whether stock goes on shelves or into storage, for example, based on product type or size.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "It's a general description; the exact location (shelves or storage) is decided by the person placing the stock without a formal process rule.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "Both 'on shelves' and 'in storage' are possible outcomes, and the choice is made based on available space.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "There is a specific rule that determines whether stock goes on shelves or into storage, for example, based on product type or size.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:exclusivegateway:{x}\n1:exclusivegateway:{x} --> |System Detects Threshold| 2:task:(Trigger Automated Alert)\n1:exclusivegateway:{x} --> |Otherwise| 3:task:(Perform Manual Check)\n2:task:(Trigger Automated Alert) --> 4:exclusivegateway:{x}\n3:task:(Perform Manual Check) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Place Order with Suppliers)\n5:task:(Place Order with Suppliers) --> 6:task:(Update Inventory with Expected Delivery Dates)\n6:task:(Update Inventory with Expected Delivery Dates) --> 7:parallelgateway:{AND}\n7:parallelgateway:{AND} --> 8:task:(Record Stock in System)\n7:parallelgateway:{AND} --> 9:task:(Inspect Stock for Quality)\n7:parallelgateway:{AND} --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Product Type/Size: Shelves| 11:task:(Place Stock on Shelves)\n10:exclusivegateway:{x} --> |Product Type/Size: Storage| 12:task:(Place Stock in Storage)\n11:task:(Place Stock on Shelves) --> 13:exclusivegateway:{x}\n12:task:(Place Stock in Storage) --> 13:exclusivegateway:{x}\n8:task:(Record Stock in System) --> 14:parallelgateway:{AND}\n9:task:(Inspect Stock for Quality) --> 14:parallelgateway:{AND}\n13:exclusivegateway:{x} --> 14:parallelgateway:{AND}\n14:parallelgateway:{AND} --> 15:task:(Update Inventory Levels After Restock)\n15:task:(Update Inventory Levels After Restock) --> 16:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"1\" eid=\"e1\">\n    <alternative condition=\"System Detects Threshold\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Trigger Automated Alert</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Otherwise\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Perform Manual Check</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Update Inventory with Expected Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e4\">\n    <parallel_branch eid=\"e5\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e6\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"10\" eid=\"e8\">\n        <alternative condition=\"Product Type/Size: Shelves\" eid=\"e9\" language=\"text/x-ruby\">\n          <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Place Stock on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Product Type/Size: Storage\" eid=\"e10\" language=\"text/x-ruby\">\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Place Stock in Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a37\" endpoint=\"\" a:alt_id=\"15\">\n    <parameters>\n      <label>Update Inventory Levels After Restock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "The process starts when the stock in a warehouse or store reaches a predefined threshold. An exclusive gateway then determines how the need to reorder is signaled: if the system detects the threshold, an automated alert is triggered; otherwise, a manual check is performed. Following this, the procurement team places an order with suppliers, considering factors such as cost, delivery time, and supplier reliability. Once the order is placed, the inventory system updates with the expected delivery dates. Upon receiving the stock, three tasks are performed in parallel: the stock is recorded in the system, it is inspected for quality, and it is placed either on shelves or in storage. An exclusive gateway determines the placement location (on shelves or in storage) based on a specific rule, such as product type or size. The process ends when the inventory levels are updated after the restock is complete.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 155.91,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((Stock Threshold Reached)) --> 1:exclusivegateway:{x}\n1:exclusivegateway:{x} --> |System Detects Threshold| 2:task:(Trigger Automated Alert)\n1:exclusivegateway:{x} --> |Otherwise Manual Check| 3:task:(Perform Manual Check)\n2:task:(Trigger Automated Alert) --> 4:exclusivegateway:{x}\n3:task:(Perform Manual Check) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Place Order with Suppliers)\n5:task:(Place Order with Suppliers) --> 6:task:(Update Inventory System with Delivery Dates)\n6:task:(Update Inventory System with Delivery Dates) --> 7:task:(Receive Stock)\n7:task:(Receive Stock) --> 8:parallelgateway:{AND}\n8:parallelgateway:{AND} --> 9:task:(Record Stock in System)\n8:parallelgateway:{AND} --> 10:task:(Inspect Stock for Quality)\n8:parallelgateway:{AND} --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Product Type/Size for Shelves| 12:task:(Place Stock on Shelves)\n11:exclusivegateway:{x} --> |Product Type/Size for Storage| 13:task:(Place Stock in Storage)\n9:task:(Record Stock in System) --> 15:parallelgateway:{AND}\n10:task:(Inspect Stock for Quality) --> 15:parallelgateway:{AND}\n12:task:(Place Stock on Shelves) --> 14:exclusivegateway:{x}\n13:task:(Place Stock in Storage) --> 14:exclusivegateway:{x}\n14:exclusivegateway:{x} --> 15:parallelgateway:{AND}\n15:parallelgateway:{AND} --> 16:endevent:(((Inventory Levels Updated)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"1\" eid=\"e1\">\n    <alternative condition=\"System Detects Threshold\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Trigger Automated Alert</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Otherwise Manual Check\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Perform Manual Check</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Update Inventory System with Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Receive Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"8\" eid=\"e4\">\n    <parallel_branch eid=\"e5\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e6\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e8\">\n        <alternative condition=\"Product Type/Size for Shelves\" eid=\"e9\" language=\"text/x-ruby\">\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Place Stock on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Product Type/Size for Storage\" eid=\"e10\" language=\"text/x-ruby\">\n          <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n            <parameters>\n              <label>Place Stock in Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n</description>\n",
+    "time_to_completion_seconds": 164.07
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:exclusivegateway:{x}\n1:exclusivegateway:{x} --> |System Detects Threshold| 2:task:(Trigger Automated Alert)\n1:exclusivegateway:{x} --> |Otherwise| 3:task:(Perform Manual Check)\n2:task:(Trigger Automated Alert) --> 4:exclusivegateway:{x}\n3:task:(Perform Manual Check) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Place Order with Suppliers)\n5:task:(Place Order with Suppliers) --> 6:task:(Update Inventory with Expected Delivery Dates)\n6:task:(Update Inventory with Expected Delivery Dates) --> 7:parallelgateway:{AND}\n7:parallelgateway:{AND} --> 8:task:(Record Stock in System)\n7:parallelgateway:{AND} --> 9:task:(Inspect Stock for Quality)\n7:parallelgateway:{AND} --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Product Type/Size: Shelves| 11:task:(Place Stock on Shelves)\n10:exclusivegateway:{x} --> |Product Type/Size: Storage| 12:task:(Place Stock in Storage)\n11:task:(Place Stock on Shelves) --> 13:exclusivegateway:{x}\n12:task:(Place Stock in Storage) --> 13:exclusivegateway:{x}\n8:task:(Record Stock in System) --> 14:parallelgateway:{AND}\n9:task:(Inspect Stock for Quality) --> 14:parallelgateway:{AND}\n13:exclusivegateway:{x} --> 14:parallelgateway:{AND}\n14:parallelgateway:{AND} --> 15:task:(Update Inventory Levels After Restock)\n15:task:(Update Inventory Levels After Restock) --> 16:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"1\" eid=\"e1\">\n    <alternative condition=\"System Detects Threshold\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Trigger Automated Alert</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Otherwise\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Perform Manual Check</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Update Inventory with Expected Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e4\">\n    <parallel_branch eid=\"e5\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e6\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"10\" eid=\"e8\">\n        <alternative condition=\"Product Type/Size: Shelves\" eid=\"e9\" language=\"text/x-ruby\">\n          <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Place Stock on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Product Type/Size: Storage\" eid=\"e10\" language=\"text/x-ruby\">\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Place Stock in Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a37\" endpoint=\"\" a:alt_id=\"15\">\n    <parameters>\n      <label>Update Inventory Levels After Restock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "The process starts when the stock in a warehouse or store reaches a predefined threshold. An exclusive gateway then determines how the need to reorder is signaled: if the system detects the threshold, an automated alert is triggered; otherwise, a manual check is performed. Following this, the procurement team places an order with suppliers, considering factors such as cost, delivery time, and supplier reliability. Once the order is placed, the inventory system updates with the expected delivery dates. Upon receiving the stock, three tasks are performed in parallel: the stock is recorded in the system, it is inspected for quality, and it is placed either on shelves or in storage. An exclusive gateway determines the placement location (on shelves or in storage) based on a specific rule, such as product type or size. The process ends when the inventory levels are updated after the restock is complete.",
+    "time_to_completion_seconds": 173.59
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:exclusivegateway:{x}\n1:exclusivegateway:{x} --> |System Detects Threshold| 2:task:(Trigger Automated Alert)\n1:exclusivegateway:{x} --> |Otherwise| 3:task:(Perform Manual Check)\n2:task:(Trigger Automated Alert) --> 4:exclusivegateway:{x}\n3:task:(Perform Manual Check) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Place Order with Suppliers)\n5:task:(Place Order with Suppliers) --> 6:task:(Update Inventory with Expected Delivery Dates)\n6:task:(Update Inventory with Expected Delivery Dates) --> 7:parallelgateway:{AND}\n7:parallelgateway:{AND} --> 8:task:(Record Stock in System)\n7:parallelgateway:{AND} --> 9:task:(Inspect Stock for Quality)\n7:parallelgateway:{AND} --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Product Type/Size: Shelves| 11:task:(Place Stock on Shelves)\n10:exclusivegateway:{x} --> |Product Type/Size: Storage| 12:task:(Place Stock in Storage)\n11:task:(Place Stock on Shelves) --> 13:exclusivegateway:{x}\n12:task:(Place Stock in Storage) --> 13:exclusivegateway:{x}\n8:task:(Record Stock in System) --> 14:parallelgateway:{AND}\n9:task:(Inspect Stock for Quality) --> 14:parallelgateway:{AND}\n13:exclusivegateway:{x} --> 14:parallelgateway:{AND}\n14:parallelgateway:{AND} --> 15:task:(Update Inventory Levels After Restock)\n15:task:(Update Inventory Levels After Restock) --> 16:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"1\" eid=\"e1\">\n    <alternative condition=\"System Detects Threshold\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Trigger Automated Alert</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Otherwise\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Perform Manual Check</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Update Inventory with Expected Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e4\">\n    <parallel_branch eid=\"e5\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e6\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"10\" eid=\"e8\">\n        <alternative condition=\"Product Type/Size: Shelves\" eid=\"e9\" language=\"text/x-ruby\">\n          <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Place Stock on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Product Type/Size: Storage\" eid=\"e10\" language=\"text/x-ruby\">\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Place Stock in Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a37\" endpoint=\"\" a:alt_id=\"15\">\n    <parameters>\n      <label>Update Inventory Levels After Restock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((Stock Threshold Reached)) --> 1:exclusivegateway:{x}\n1:exclusivegateway:{x} --> |System Detects Threshold| 2:task:(Trigger Automated Alert)\n1:exclusivegateway:{x} --> |Otherwise Manual Check| 3:task:(Perform Manual Check)\n2:task:(Trigger Automated Alert) --> 4:exclusivegateway:{x}\n3:task:(Perform Manual Check) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Place Order with Suppliers)\n5:task:(Place Order with Suppliers) --> 6:task:(Update Inventory System with Delivery Dates)\n6:task:(Update Inventory System with Delivery Dates) --> 7:task:(Receive Stock)\n7:task:(Receive Stock) --> 8:parallelgateway:{AND}\n8:parallelgateway:{AND} --> 9:task:(Record Stock in System)\n8:parallelgateway:{AND} --> 10:task:(Inspect Stock for Quality)\n8:parallelgateway:{AND} --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Product Type/Size for Shelves| 12:task:(Place Stock on Shelves)\n11:exclusivegateway:{x} --> |Product Type/Size for Storage| 13:task:(Place Stock in Storage)\n9:task:(Record Stock in System) --> 15:parallelgateway:{AND}\n10:task:(Inspect Stock for Quality) --> 15:parallelgateway:{AND}\n12:task:(Place Stock on Shelves) --> 14:exclusivegateway:{x}\n13:task:(Place Stock in Storage) --> 14:exclusivegateway:{x}\n14:exclusivegateway:{x} --> 15:parallelgateway:{AND}\n15:parallelgateway:{AND} --> 16:endevent:(((Inventory Levels Updated)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"1\" eid=\"e1\">\n    <alternative condition=\"System Detects Threshold\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Trigger Automated Alert</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Otherwise Manual Check\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Perform Manual Check</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Update Inventory System with Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Receive Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"8\" eid=\"e4\">\n    <parallel_branch eid=\"e5\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e6\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e8\">\n        <alternative condition=\"Product Type/Size for Shelves\" eid=\"e9\" language=\"text/x-ruby\">\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Place Stock on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Product Type/Size for Storage\" eid=\"e10\" language=\"text/x-ruby\">\n          <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n            <parameters>\n              <label>Place Stock in Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n</description>\n"
+}

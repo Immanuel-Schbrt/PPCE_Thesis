@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-07-02T15:10:53.752Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The Evanstonian is an upscale independent hotel. When a guest calls room service at The Evanstonian, the room-service manager takes down the order. Eighty percent of room-service orders include wine or some other alcoholic beverage. She then submits an order ticket to the kitchen to begin preparing the food. She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. Finally, she assigns the order to the waiter. The waiter readies a cart (i.e., puts a tablecloth on the cart and gathers silverware). The waiter is also responsible for nonalcoholic drinks. Once the food, wine, and cart are ready, the waiter delivers it to the guest's room. After returning to the room-service station, the waiter takes care of billing and any other pending responsibilities.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The input indicates a conditional flow for alcoholic beverages, but the alternative path (what happens if an order does not include alcoholic beverages) is not explicitly described. This creates an unclear decision point and an incomplete process path.",
+        "user_quote": "Eighty percent of room-service orders include wine or some other alcoholic beverage. She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The input states the waiter is responsible for non-alcoholic drinks, implying a task. However, it's unclear under what conditions this task is performed (always, or only if ordered) and when it occurs in the process flow relative to other waiter tasks (like readying the cart) and the overall delivery synchronization.",
+        "user_quote": "The waiter is also responsible for nonalcoholic drinks.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The synchronization point for delivery explicitly mentions food, wine, and cart. However, the 'wine' component is conditional (as identified in Issue 1), and 'non-alcoholic drinks' (as identified in Issue 2) are not explicitly included in this synchronization. This makes the exact conditions for delivery ambiguous, especially for orders without wine or those including non-alcoholic drinks.",
+        "user_quote": "Once the food, wine, and cart are ready, the waiter delivers it to the guest's room.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "Without clarification, the model might incorrectly assume the sommelier task always happens, or it might create an incomplete conditional flow (e.g., a gateway with only one outgoing path defined). This directly impacts the core logic of a significant part of the process (80% of orders).",
+        "inference_options": "While it's probable that the sommelier task is skipped if no wine is ordered, the explicit alternative path for the decision point is missing, making a precise inference difficult.",
+        "user_competence": "The user, as a domain expert, will know precisely what happens when an order does not include alcoholic beverages.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "The model might place the task for preparing non-alcoholic drinks incorrectly (e.g., always, or at a fixed point) or omit it if it cannot infer its condition and timing. This affects the waiter's responsibilities and the overall process flow.",
+        "inference_options": "It's reasonable to infer that non-alcoholic drinks are prepared if ordered, but their exact timing (e.g., parallel to cart readiness, or just before delivery) and whether they are always prepared are unclear.",
+        "user_competence": "The user, as a domain expert, will know the conditions and timing for preparing non-alcoholic drinks.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 3,
+        "potential_impact": "If the synchronization doesn't correctly account for conditional elements (wine, non-alcoholic drinks), the model could either deadlock (waiting for wine that was never ordered) or proceed prematurely. This is a critical synchronization point for the entire delivery process.",
+        "inference_options": "It's highly likely that 'wine' only needs to be ready if ordered, and similarly for non-alcoholic drinks. However, the input does not explicitly state this, leading to ambiguity in the merge logic for the delivery task.",
+        "user_competence": "The user, as a domain expert, will know what specific items must be ready before delivery in all possible order scenarios.",
+        "severity_score": 0.95
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned that 'Eighty percent of room-service orders include wine or some other alcoholic beverage' and that the room-service manager 'gives an order to the sommelier... to fetch wine'. What happens if a room-service order *does not* include wine or any other alcoholic beverage?",
+        "options": [
+          {
+            "recommended_answer": "The sommelier does not receive an order and does not fetch wine.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "The sommelier still prepares other non-alcoholic beverages.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You stated that 'The waiter is also responsible for nonalcoholic drinks'. Under what circumstances does the waiter prepare non-alcoholic drinks, and when does this task occur in relation to readying the cart and other preparations?",
+        "options": [
+          {
+            "recommended_answer": "The waiter prepares non-alcoholic drinks only if they are part of the order, and this happens while readying the cart.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The waiter prepares non-alcoholic drinks only if they are part of the order, and this happens just before delivery.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The waiter always prepares a selection of non-alcoholic drinks, regardless of the order, while readying the cart.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "You mentioned that 'Once the food, wine, and cart are ready, the waiter delivers it to the guest's room'. Please clarify what must be ready before delivery in all scenarios, especially considering orders that may or may not include wine or non-alcoholic drinks.",
+        "options": [
+          {
+            "recommended_answer": "Before delivery, the food must always be ready, the cart must always be ready, and any ordered wine or non-alcoholic drinks must be ready.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "Before delivery, only the food and cart must be ready. Wine and non-alcoholic drinks can be added later.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 3,
+        "description": "The synchronization point for delivery explicitly mentions food, wine, and cart. However, the 'wine' component is conditional (as identified in Issue 1), and 'non-alcoholic drinks' (as identified in Issue 2) are not explicitly included in this synchronization. This makes the exact conditions for delivery ambiguous, especially for orders without wine or those including non-alcoholic drinks.",
+        "user_quote": "Once the food, wine, and cart are ready, the waiter delivers it to the guest's room.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "If the synchronization doesn't correctly account for conditional elements (wine, non-alcoholic drinks), the model could either deadlock (waiting for wine that was never ordered) or proceed prematurely. This is a critical synchronization point for the entire delivery process.",
+        "inference_options": "It's highly likely that 'wine' only needs to be ready if ordered, and similarly for non-alcoholic drinks. However, the input does not explicitly state this, leading to ambiguity in the merge logic for the delivery task.",
+        "user_competence": "The user, as a domain expert, will know what specific items must be ready before delivery in all possible order scenarios.",
+        "severity_score": 0.95
+      },
+      "question": "You mentioned that 'Once the food, wine, and cart are ready, the waiter delivers it to the guest's room'. Please clarify what must be ready before delivery in all scenarios, especially considering orders that may or may not include wine or non-alcoholic drinks.",
+      "recommendations": [
+        {
+          "recommended_answer": "Before delivery, the food must always be ready, the cart must always be ready, and any ordered wine or non-alcoholic drinks must be ready.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "Before delivery, only the food and cart must be ready. Wine and non-alcoholic drinks can be added later.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Before delivery, the food must always be ready, the cart must always be ready, and any ordered wine or non-alcoholic drinks must be ready.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The input indicates a conditional flow for alcoholic beverages, but the alternative path (what happens if an order does not include alcoholic beverages) is not explicitly described. This creates an unclear decision point and an incomplete process path.",
+        "user_quote": "Eighty percent of room-service orders include wine or some other alcoholic beverage. She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "Without clarification, the model might incorrectly assume the sommelier task always happens, or it might create an incomplete conditional flow (e.g., a gateway with only one outgoing path defined). This directly impacts the core logic of a significant part of the process (80% of orders).",
+        "inference_options": "While it's probable that the sommelier task is skipped if no wine is ordered, the explicit alternative path for the decision point is missing, making a precise inference difficult.",
+        "user_competence": "The user, as a domain expert, will know precisely what happens when an order does not include alcoholic beverages.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned that 'Eighty percent of room-service orders include wine or some other alcoholic beverage' and that the room-service manager 'gives an order to the sommelier... to fetch wine'. What happens if a room-service order *does not* include wine or any other alcoholic beverage?",
+      "recommendations": [
+        {
+          "recommended_answer": "The sommelier does not receive an order and does not fetch wine.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "The sommelier still prepares other non-alcoholic beverages.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The sommelier does not receive an order and does not fetch wine.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The input states the waiter is responsible for non-alcoholic drinks, implying a task. However, it's unclear under what conditions this task is performed (always, or only if ordered) and when it occurs in the process flow relative to other waiter tasks (like readying the cart) and the overall delivery synchronization.",
+        "user_quote": "The waiter is also responsible for nonalcoholic drinks.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "The model might place the task for preparing non-alcoholic drinks incorrectly (e.g., always, or at a fixed point) or omit it if it cannot infer its condition and timing. This affects the waiter's responsibilities and the overall process flow.",
+        "inference_options": "It's reasonable to infer that non-alcoholic drinks are prepared if ordered, but their exact timing (e.g., parallel to cart readiness, or just before delivery) and whether they are always prepared are unclear.",
+        "user_competence": "The user, as a domain expert, will know the conditions and timing for preparing non-alcoholic drinks.",
+        "severity_score": 0.8
+      },
+      "question": "You stated that 'The waiter is also responsible for nonalcoholic drinks'. Under what circumstances does the waiter prepare non-alcoholic drinks, and when does this task occur in relation to readying the cart and other preparations?",
+      "recommendations": [
+        {
+          "recommended_answer": "The waiter prepares non-alcoholic drinks only if they are part of the order, and this happens while readying the cart.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The waiter prepares non-alcoholic drinks only if they are part of the order, and this happens just before delivery.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The waiter always prepares a selection of non-alcoholic drinks, regardless of the order, while readying the cart.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The waiter prepares non-alcoholic drinks only if they are part of the order, and this happens while readying the cart.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Take Down Order)\n  1:task:(Take Down Order) --> 2:task:(Submit Order Ticket to Kitchen)\n  2:task:(Submit Order Ticket to Kitchen) --> 3:parallelgateway:{AND}\n  3:parallelgateway:{AND} --> 4:task:(Prepare Food in Kitchen)\n  3:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n  5:exclusivegateway:{x} --> |Includes Alcoholic Beverages| 6:task:(Order Sommelier for Alcoholic Beverages)\n  5:exclusivegateway:{x} --> |No Alcoholic Beverages| 7:exclusivegateway:{x}\n  6",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order Ticket to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Prepare Food in Kitchen</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n        <alternative condition=\"Includes Alcoholic Beverages\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Order Sommelier for Alcoholic Beverages</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"No Alcoholic Beverages\" eid=\"e6\" language=\"text/x-ruby\"/>\n      </choose>\n    </parallel_branch>\n  </parallel>\n</description>\n",
+  "rewritten_description": "When a guest calls room service at The Evanstonian, the room-service manager takes down the order. The room-service manager then submits an order ticket to the kitchen to begin preparing the food. Following this, the manager checks if the order includes wine or any other alcoholic beverage. If the order includes alcoholic beverages, she gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. If the order does not include alcoholic beverages, the sommelier does not receive an order and does not fetch wine.\n\nAfter the manager has initiated these tasks, she assigns the order to the waiter. The waiter then performs two tasks in parallel: First, the waiter readies a cart by putting a tablecloth on it and gathering silverware. Second, if non-alcoholic drinks are part of the order, the waiter prepares them.\n\nThe delivery task can only begin once the food is ready from the kitchen, the cart is ready, and any ordered wine or non-alcoholic drinks are ready. At this point, the waiter delivers the order to the guest's room. After returning to the room-service station, the waiter takes care of billing and any other pending responsibilities.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 115.87,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Take Room Service Order)\n1:task:(Take Room Service Order) --> 2:task:(Submit Food Order)\n2:task:(Submit Food Order) --> 3:task:(Assign Order to Waiter)\n3:task:(Assign Order to Waiter) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:task:(Kitchen Prepares Food)\n4:parallelgateway:{AND} --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Includes Alcohol| 7:task:(Sommelier Fetches Wine)\n6:exclusivegateway:{x} --> |No Alcohol",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Room Service Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Food Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Assign Order to Waiter</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"4\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Kitchen Prepares Food</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n        <alternative condition=\"Includes Alcohol\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Sommelier Fetches Wine</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <otherwise eid=\"e6\">\n          <call id=\"a15\" endpoint=\"\" a:alt_id=\"|No Alcohol\">\n            <parameters>\n              <label/>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </otherwise>\n      </choose>\n    </parallel_branch>\n  </parallel>\n</description>\n",
+    "time_to_completion_seconds": 136.38
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Take Down Order)\n  1:task:(Take Down Order) --> 2:task:(Submit Order Ticket to Kitchen)\n  2:task:(Submit Order Ticket to Kitchen) --> 3:parallelgateway:{AND}\n  3:parallelgateway:{AND} --> 4:task:(Prepare Food in Kitchen)\n  3:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n  5:exclusivegateway:{x} --> |Includes Alcoholic Beverages| 6:task:(Order Sommelier for Alcoholic Beverages)\n  5:exclusivegateway:{x} --> |No Alcoholic Beverages| 7:exclusivegateway:{x}\n  6",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order Ticket to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Prepare Food in Kitchen</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n        <alternative condition=\"Includes Alcoholic Beverages\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Order Sommelier for Alcoholic Beverages</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"No Alcoholic Beverages\" eid=\"e6\" language=\"text/x-ruby\"/>\n      </choose>\n    </parallel_branch>\n  </parallel>\n</description>\n",
+    "rewritten_description": "When a guest calls room service at The Evanstonian, the room-service manager takes down the order. The room-service manager then submits an order ticket to the kitchen to begin preparing the food. Following this, the manager checks if the order includes wine or any other alcoholic beverage. If the order includes alcoholic beverages, she gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. If the order does not include alcoholic beverages, the sommelier does not receive an order and does not fetch wine.\n\nAfter the manager has initiated these tasks, she assigns the order to the waiter. The waiter then performs two tasks in parallel: First, the waiter readies a cart by putting a tablecloth on it and gathering silverware. Second, if non-alcoholic drinks are part of the order, the waiter prepares them.\n\nThe delivery task can only begin once the food is ready from the kitchen, the cart is ready, and any ordered wine or non-alcoholic drinks are ready. At this point, the waiter delivers the order to the guest's room. After returning to the room-service station, the waiter takes care of billing and any other pending responsibilities.",
+    "time_to_completion_seconds": 150.06
+  },
+  "rewrite_mermaid": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Take Down Order)\n  1:task:(Take Down Order) --> 2:task:(Submit Order Ticket to Kitchen)\n  2:task:(Submit Order Ticket to Kitchen) --> 3:parallelgateway:{AND}\n  3:parallelgateway:{AND} --> 4:task:(Prepare Food in Kitchen)\n  3:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n  5:exclusivegateway:{x} --> |Includes Alcoholic Beverages| 6:task:(Order Sommelier for Alcoholic Beverages)\n  5:exclusivegateway:{x} --> |No Alcoholic Beverages| 7:exclusivegateway:{x}\n  6",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order Ticket to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Prepare Food in Kitchen</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n        <alternative condition=\"Includes Alcoholic Beverages\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Order Sommelier for Alcoholic Beverages</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"No Alcoholic Beverages\" eid=\"e6\" language=\"text/x-ruby\"/>\n      </choose>\n    </parallel_branch>\n  </parallel>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Take Room Service Order)\n1:task:(Take Room Service Order) --> 2:task:(Submit Food Order)\n2:task:(Submit Food Order) --> 3:task:(Assign Order to Waiter)\n3:task:(Assign Order to Waiter) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:task:(Kitchen Prepares Food)\n4:parallelgateway:{AND} --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Includes Alcohol| 7:task:(Sommelier Fetches Wine)\n6:exclusivegateway:{x} --> |No Alcohol",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Room Service Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Food Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Assign Order to Waiter</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"4\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Kitchen Prepares Food</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n        <alternative condition=\"Includes Alcohol\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Sommelier Fetches Wine</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <otherwise eid=\"e6\">\n          <call id=\"a15\" endpoint=\"\" a:alt_id=\"|No Alcohol\">\n            <parameters>\n              <label/>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </otherwise>\n      </choose>\n    </parallel_branch>\n  </parallel>\n</description>\n"
+}

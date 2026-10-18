@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-01T13:44:23.057Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process begins when a customer files a complaint about a product or service. Customer service logs the complaint and assigns it to the relevant department for investigation. After reviewing the details, the team determines whether the complaint is valid and whether a refund is justified and notifies the customer with the decision. If a refund is approved, the financial team processes the reimbursement. The complaint is marked as resolved once the customer receives the refund or directly after notifying the customer in case the refund was rejected. After resolving the case, customers can provide feedback on their satisfaction.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Complaint and Assign)\n1:task:(Log Complaint and Assign) --> 2:task:(Review Complaint Details)\n2:task:(Review Complaint Details) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Refund Justified| 4:task:(Notify Customer of Approved Refund)\n3:exclusivegateway:{x} --> |Refund Not Justified| 5:task:(Notify Customer of Rejected Refund)\n4:task:(Notify Customer of Approved Refund) --> 6:task:(Process Reimbursement)\n6:task:(Process Reimbursement) --> 7:exclusivegateway:{x}\n5:task:(Notify Customer of Rejected Refund) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> 8:task:(Mark Complaint Resolved)\n8:task:(Mark Complaint Resolved) --> 9:task:(Collect Customer Feedback)\n9:task:(Collect Customer Feedback) --> 10:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Complaint and Assign</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Review Complaint Details</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Refund Justified\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Notify Customer of Approved Refund</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Process Reimbursement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Refund Not Justified\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Notify Customer of Rejected Refund</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Mark Complaint Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Collect Customer Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 17.03,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-01T15:24:00.836Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "rewrite_no_clarification",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The MSPN sends a dismissal to the MSPO. In line with current procedures, all dismissals are subject to standard processing timelines. The MSPO can reject and confirm the dismissal of the MSPN. The MSPO reviews the dismissal.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Review Dismissal)\n1:task:(Review Dismissal) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Confirm| 3:task:(Confirm Dismissal)\n2:exclusivegateway:{x} --> |Reject| 4:task:(Reject Dismissal)\n3:task:(Confirm Dismissal) --> 5:exclusivegateway:{x}\n4:task:(Reject Dismissal) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Review Dismissal</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Confirm\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Confirm Dismissal</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Reject\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Reject Dismissal</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process starts when the MSPN sends a dismissal to the MSPO. Upon receipt, the MSPO reviews the dismissal. Following the review, the MSPO makes a decision to either confirm or reject the dismissal. All dismissals are subject to standard processing timelines.",
+  "time_to_completion_seconds": 14.05,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

@@ -1,0 +1,5 @@
+<context>
+<user_input>
+{{USER_INPUT}}
+</user_input>
+</context>

@@ -1,0 +1,27 @@
+MODIFIED PROCESS DESCRIPTION:
+
+The process starts when a company schedules a compliance audit for regulations such as ISO standards, safety protocols, or environmental guidelines. Internal teams prepare documentation, gather evidence, and conduct a self-assessment before the external audit. Auditors review the company's processes and identify any gaps or issues. After making the necessary corrections or improvements, the company undergoes a final audit. If all criteria are met, the company is awarded certification, and the process concludes with the issuance of official documents.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: AMB
+- Original passage: "Internal teams then prepare documentation, gather evidence, and conduct a self-assessment, with these three activities carried out in parallel and in no fixed order."
+- Modified passage: "Internal teams prepare documentation, gather evidence, and conduct a self-assessment before the external audit."
+- Justification: The modified version omits the explicit instruction that the three activities are executed in parallel. By presenting them as a simple comma-separated list, an LLM is likely to interpret them as a linear sequence rather than an AND-split/join structure.
+
+- Error 2: PD
+- Original passage: "The company then makes the necessary corrections or improvements based on the audit findings. After that, the company undergoes a final audit..."
+- Modified passage: "After making the necessary corrections or improvements, the company undergoes a final audit."
+- Justification: Grammatically subordinating the corrections task into an "After making..." clause de-emphasizes its status as a distinct process step. An LLM may fail to model "make corrections" as a separate task, instead merging it into the transition or condition leading to the final audit.
+
+- Error 3: MI
+- Original passage: "After that, the company undergoes a final audit to determine whether all certification criteria are met."
+- Modified passage: "After making the necessary corrections or improvements, the company undergoes a final audit."
+- Justification: Removing the phrase "to determine whether all certification criteria are met" creates a disconnect between the final audit task and the subsequent XOR gateway condition ("If all criteria are met"). The LLM loses the explicit causal link that the final audit is what evaluates those criteria.
+
+- Error 4: MI
+- Original passage: "If the criteria are not met, no certification is awarded, and the process concludes without further action."
+- Modified passage: (Omitted entirely)
+- Justification: The negative branch of the final XOR gateway is completely missing. An LLM is forced to either infer a default rejection path or, more likely, model a simple linear process or a gateway that dead-ends, destroying the explicit alternative process outcome.

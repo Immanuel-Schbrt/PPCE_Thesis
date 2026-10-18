@@ -1,0 +1,287 @@
+{
+  "timestamp": "2026-07-04T07:15:42.988Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0.86,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The Evanstonian is an upscale independent hotel. When a guest calls room service at The Evanstonian, the room-service manager takes down the order. She then submits an order ticket to the kitchen to begin preparing the food. She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. Eighty percent of room-service orders include wine or some other alcoholic beverage. Finally, she assigns the order to the waiter. While the kitchen and the sommelier are doing their tasks, the waiter readies a cart (i.e., puts a tablecloth on the cart and gathers silverware). The waiter is also responsible for nonalcoholic drinks. Once the food, wine, and cart are ready, the waiter delivers it to the guest's room. After returning to the room-service station, the waiter debits the guest's account. The waiter may wait to do the billing if he has another order to prepare or deliver.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The process flow doesn't explicitly state where it concludes. The last described action, 'The waiter may wait to do the billing', introduces ambiguity about the process's final state.",
+        "user_quote": "The waiter may wait to do the billing if he has another order to prepare or deliver.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "It's unclear if the sommelier task always happens, or only if wine/alcoholic beverages are ordered. The 'Eighty percent' statement implies a condition, but the explicit decision point and the alternative path (no wine/alcoholic beverage) are missing.",
+        "user_quote": "She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. Eighty percent of room-service orders include wine or some other alcoholic beverage.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "It's unclear when the task 'The waiter is also responsible for nonalcoholic drinks' occurs relative to 'readies a cart' and other waiter tasks. Is it part of readying the cart, a separate parallel task, or a sequential task?",
+        "user_quote": "The waiter is also responsible for nonalcoholic drinks.",
+        "category": "AMB"
+      },
+      {
+        "id": 4,
+        "description": "The statement 'The waiter may wait to do the billing if he has another order to prepare or deliver' describes a conditional deferral, but the process flow for what happens when billing is deferred is not specified. Does the process end without billing, or does billing happen later, and if so, what triggers it?",
+        "user_quote": "The waiter may wait to do the billing if he has another order to prepare or deliver.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "A process model without a clear end event is incomplete and can be confusing. The system might infer an end after the last described task, but this might not match the user's intent, especially given the ambiguity around deferred billing.",
+        "inference_options": "It's difficult to infer the intended end event, especially with the 'may wait to do the billing' clause. If billing is deferred, does the process end, or does it wait for billing?",
+        "user_competence": "The user, as a domain expert, knows when the room service process is considered 'complete' from their perspective.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If the sommelier task is always modeled as happening, it misrepresents the 20% of orders without alcoholic beverages. If it's conditional, the model needs a gateway and a path for 'no wine'. This directly affects the process flow and resource allocation.",
+        "inference_options": "While 'Eighty percent of room-service orders include wine' strongly suggests a condition, the exact condition (e.g., 'if wine is ordered') and the alternative path are not explicitly stated. Inferring an exclusive gateway with 'Wine ordered' and 'No wine ordered' is plausible, but user confirmation is needed.",
+        "user_competence": "The user knows whether the sommelier is involved only when wine is ordered.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 3,
+        "potential_impact": "Incorrect sequencing or grouping of tasks can lead to an inaccurate representation of the waiter's workflow and potential bottlenecks. It affects the parallelism and dependencies of tasks.",
+        "inference_options": "It could be inferred as part of 'readies a cart' (e.g., gathering non-alcoholic drinks along with silverware) or as a separate parallel task. Without more context, it's ambiguous.",
+        "user_competence": "The user knows the actual sequence of tasks for the waiter.",
+        "severity_score": 0.88
+      },
+      {
+        "id": 4,
+        "potential_impact": "This is a critical ambiguity regarding the process completion and the handling of a core financial transaction. If billing is deferred, the model needs to show what happens next (e.g., a separate process, a loop, or an eventual end). Without this, the model is incomplete and potentially misleading about the financial closure of the order.",
+        "inference_options": "It's very difficult to infer. Does 'may wait' mean it always happens later, or that it might be skipped in the immediate process scope? If it happens later, what triggers it? This requires user input.",
+        "user_competence": "The user knows the hotel's policy on deferred billing and how it's eventually handled.",
+        "severity_score": 0.95
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "At what point is the room service process considered complete from the hotel's perspective?",
+        "options": [
+          {
+            "recommended_answer": "The process is complete once the waiter debits the guest's account.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The process is complete once the waiter delivers the order to the guest's room.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "The process is complete after the waiter has finished any deferred billing, even if it happens later.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "Does the room-service manager always give an order to the sommelier, or only when the guest orders wine or other alcoholic beverages?",
+        "options": [
+          {
+            "recommended_answer": "The manager gives an order to the sommelier only if the guest orders wine or other alcoholic beverages.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "The manager always gives an order to the sommelier, even if no alcoholic beverages are ordered.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "When does the waiter handle nonalcoholic drinks? Is it part of readying the cart, or a separate task, and if so, when does it occur?",
+        "options": [
+          {
+            "recommended_answer": "The waiter handles nonalcoholic drinks as part of readying the cart.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "The waiter handles nonalcoholic drinks as a separate task, in parallel with readying the cart.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The waiter handles nonalcoholic drinks as a separate task, after readying the cart but before delivery.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "When the waiter defers billing because they have another order, what happens next in the process? Does the process wait for the billing to occur, or does it conclude, with billing handled outside this specific room service process flow?",
+        "options": [
+          {
+            "recommended_answer": "The process concludes, and the deferred billing is handled as a separate, later task, outside the scope of this immediate room service process.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "The process waits for the waiter to complete the billing, even if it's deferred, before concluding.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The billing is simply skipped if the waiter has another order.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 4,
+        "description": "The statement 'The waiter may wait to do the billing if he has another order to prepare or deliver' describes a conditional deferral, but the process flow for what happens when billing is deferred is not specified. Does the process end without billing, or does billing happen later, and if so, what triggers it?",
+        "user_quote": "The waiter may wait to do the billing if he has another order to prepare or deliver.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "This is a critical ambiguity regarding the process completion and the handling of a core financial transaction. If billing is deferred, the model needs to show what happens next (e.g., a separate process, a loop, or an eventual end). Without this, the model is incomplete and potentially misleading about the financial closure of the order.",
+        "inference_options": "It's very difficult to infer. Does 'may wait' mean it always happens later, or that it might be skipped in the immediate process scope? If it happens later, what triggers it? This requires user input.",
+        "user_competence": "The user knows the hotel's policy on deferred billing and how it's eventually handled.",
+        "severity_score": 0.95
+      },
+      "question": "When the waiter defers billing because they have another order, what happens next in the process? Does the process wait for the billing to occur, or does it conclude, with billing handled outside this specific room service process flow?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process concludes, and the deferred billing is handled as a separate, later task, outside the scope of this immediate room service process.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "The process waits for the waiter to complete the billing, even if it's deferred, before concluding.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The billing is simply skipped if the waiter has another order.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process waits for the waiter to complete the billing, even if it's deferred, before concluding.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The process flow doesn't explicitly state where it concludes. The last described action, 'The waiter may wait to do the billing', introduces ambiguity about the process's final state.",
+        "user_quote": "The waiter may wait to do the billing if he has another order to prepare or deliver.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "A process model without a clear end event is incomplete and can be confusing. The system might infer an end after the last described task, but this might not match the user's intent, especially given the ambiguity around deferred billing.",
+        "inference_options": "It's difficult to infer the intended end event, especially with the 'may wait to do the billing' clause. If billing is deferred, does the process end, or does it wait for billing?",
+        "user_competence": "The user, as a domain expert, knows when the room service process is considered 'complete' from their perspective.",
+        "severity_score": 0.9
+      },
+      "question": "At what point is the room service process considered complete from the hotel's perspective?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process is complete once the waiter debits the guest's account.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The process is complete after the waiter has finished any deferred billing, even if it happens later.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The process is complete once the waiter delivers the order to the guest's room.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process is complete once the waiter debits the guest's account.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "It's unclear if the sommelier task always happens, or only if wine/alcoholic beverages are ordered. The 'Eighty percent' statement implies a condition, but the explicit decision point and the alternative path (no wine/alcoholic beverage) are missing.",
+        "user_quote": "She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. Eighty percent of room-service orders include wine or some other alcoholic beverage.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If the sommelier task is always modeled as happening, it misrepresents the 20% of orders without alcoholic beverages. If it's conditional, the model needs a gateway and a path for 'no wine'. This directly affects the process flow and resource allocation.",
+        "inference_options": "While 'Eighty percent of room-service orders include wine' strongly suggests a condition, the exact condition (e.g., 'if wine is ordered') and the alternative path are not explicitly stated. Inferring an exclusive gateway with 'Wine ordered' and 'No wine ordered' is plausible, but user confirmation is needed.",
+        "user_competence": "The user knows whether the sommelier is involved only when wine is ordered.",
+        "severity_score": 0.9
+      },
+      "question": "Does the room-service manager always give an order to the sommelier, or only when the guest orders wine or other alcoholic beverages?",
+      "recommendations": [
+        {
+          "recommended_answer": "The manager gives an order to the sommelier only if the guest orders wine or other alcoholic beverages.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "The manager always gives an order to the sommelier, even if no alcoholic beverages are ordered.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The manager gives an order to the sommelier only if the guest orders wine or other alcoholic beverages.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "It's unclear when the task 'The waiter is also responsible for nonalcoholic drinks' occurs relative to 'readies a cart' and other waiter tasks. Is it part of readying the cart, a separate parallel task, or a sequential task?",
+        "user_quote": "The waiter is also responsible for nonalcoholic drinks.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "Incorrect sequencing or grouping of tasks can lead to an inaccurate representation of the waiter's workflow and potential bottlenecks. It affects the parallelism and dependencies of tasks.",
+        "inference_options": "It could be inferred as part of 'readies a cart' (e.g., gathering non-alcoholic drinks along with silverware) or as a separate parallel task. Without more context, it's ambiguous.",
+        "user_competence": "The user knows the actual sequence of tasks for the waiter.",
+        "severity_score": 0.88
+      },
+      "question": "When does the waiter handle nonalcoholic drinks? Is it part of readying the cart, or a separate task, and if so, when does it occur?",
+      "recommendations": [
+        {
+          "recommended_answer": "The waiter handles nonalcoholic drinks as part of readying the cart.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "The waiter handles nonalcoholic drinks as a separate task, in parallel with readying the cart.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The waiter handles nonalcoholic drinks as a separate task, after readying the cart but before delivery.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "The waiter handles nonalcoholic drinks as a separate task, in parallel with readying the cart.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Take Down Order)\n1:task:(Take Down Order) --> 2:task:(Submit Order Ticket to Kitchen)\n2:task:(Submit Order Ticket to Kitchen) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Guest Orders Alcohol| 4:task:(Order Sommelier to Fetch Wine)\n3:exclusivegateway:{x} --> |No Alcohol Ordered| 5:task:(Set Sommelier Not Involved Flag)\n4:task:(Order Sommelier to Fetch Wine) --> 6:task:(Set Sommelier Involved Flag)\n5:task:(Set Sommelier Not Involved Flag) --> 7:",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order Ticket to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Guest Orders Alcohol\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Order Sommelier to Fetch Wine</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Set Sommelier Involved Flag</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Alcohol Ordered\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Set Sommelier Not Involved Flag</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The room service process at The Evanstonian begins when a guest calls room service. First, the room-service manager takes down the order. Next, she submits an order ticket to the kitchen to begin preparing the food. A conditional task follows: if the guest orders wine or other alcoholic beverages (which occurs in eighty percent of room-service orders), the room-service manager gives an order to the sommelier to fetch wine from the cellar and prepare any other alcoholic beverages. If no alcoholic beverages are ordered, this task is skipped. Finally, the room-service manager assigns the order to the waiter.\n\nAt this point, several tasks proceed in parallel. The kitchen prepares the food. If an order was given to the sommelier, the sommelier fetches the wine from the cellar and prepares any alcoholic beverages. Concurrently, the waiter performs two parallel tasks: the waiter readies a cart by putting a tablecloth on it and gathering silverware, and in parallel, the waiter handles nonalcoholic drinks.\n\nOnce the food, wine (if applicable), and the cart with nonalcoholic drinks are all ready, the waiter delivers the order to the guest's room. After returning to the room-service station, the waiter debits the guest's account. It is important to note that the process waits for this billing task to be completed, even if the waiter defers it due to having another order to prepare or deliver. The room service process concludes once the waiter has debited the guest's account.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 83.58,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Take Down Order)\n1:task:(Take Down Order) --> 2:task:(Submit Order to Kitchen)\n2:task:(Submit Order to Kitchen) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Alcoholic Beverages Ordered| 4:task:(Order Sommelier)\n3:exclusivegateway:{x} --> |No Alcoholic Beverages| 5:task:(Set Sommelier Not Involved)\n4:task:(Order Sommelier) --> 6:task:(Assign Order to Waiter)\n5:task:(Set Sommelier Not Involved) --> 6:task:(Assign Order to Waiter)\n",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Alcoholic Beverages Ordered\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Order Sommelier</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Alcoholic Beverages\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Set Sommelier Not Involved</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Assign Order to Waiter</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 101.63
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Take Down Order)\n1:task:(Take Down Order) --> 2:task:(Submit Order Ticket to Kitchen)\n2:task:(Submit Order Ticket to Kitchen) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Guest Orders Alcohol| 4:task:(Order Sommelier to Fetch Wine)\n3:exclusivegateway:{x} --> |No Alcohol Ordered| 5:task:(Set Sommelier Not Involved Flag)\n4:task:(Order Sommelier to Fetch Wine) --> 6:task:(Set Sommelier Involved Flag)\n5:task:(Set Sommelier Not Involved Flag) --> 7:",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order Ticket to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Guest Orders Alcohol\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Order Sommelier to Fetch Wine</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Set Sommelier Involved Flag</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Alcohol Ordered\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Set Sommelier Not Involved Flag</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "rewritten_description": "The room service process at The Evanstonian begins when a guest calls room service. First, the room-service manager takes down the order. Next, she submits an order ticket to the kitchen to begin preparing the food. A conditional task follows: if the guest orders wine or other alcoholic beverages (which occurs in eighty percent of room-service orders), the room-service manager gives an order to the sommelier to fetch wine from the cellar and prepare any other alcoholic beverages. If no alcoholic beverages are ordered, this task is skipped. Finally, the room-service manager assigns the order to the waiter.\n\nAt this point, several tasks proceed in parallel. The kitchen prepares the food. If an order was given to the sommelier, the sommelier fetches the wine from the cellar and prepares any alcoholic beverages. Concurrently, the waiter performs two parallel tasks: the waiter readies a cart by putting a tablecloth on it and gathering silverware, and in parallel, the waiter handles nonalcoholic drinks.\n\nOnce the food, wine (if applicable), and the cart with nonalcoholic drinks are all ready, the waiter delivers the order to the guest's room. After returning to the room-service station, the waiter debits the guest's account. It is important to note that the process waits for this billing task to be completed, even if the waiter defers it due to having another order to prepare or deliver. The room service process concludes once the waiter has debited the guest's account.",
+    "time_to_completion_seconds": 116.21
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Take Down Order)\n1:task:(Take Down Order) --> 2:task:(Submit Order Ticket to Kitchen)\n2:task:(Submit Order Ticket to Kitchen) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Guest Orders Alcohol| 4:task:(Order Sommelier to Fetch Wine)\n3:exclusivegateway:{x} --> |No Alcohol Ordered| 5:task:(Set Sommelier Not Involved Flag)\n4:task:(Order Sommelier to Fetch Wine) --> 6:task:(Set Sommelier Involved Flag)\n5:task:(Set Sommelier Not Involved Flag) --> 7:",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order Ticket to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Guest Orders Alcohol\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Order Sommelier to Fetch Wine</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Set Sommelier Involved Flag</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Alcohol Ordered\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Set Sommelier Not Involved Flag</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Take Down Order)\n1:task:(Take Down Order) --> 2:task:(Submit Order to Kitchen)\n2:task:(Submit Order to Kitchen) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Alcoholic Beverages Ordered| 4:task:(Order Sommelier)\n3:exclusivegateway:{x} --> |No Alcoholic Beverages| 5:task:(Set Sommelier Not Involved)\n4:task:(Order Sommelier) --> 6:task:(Assign Order to Waiter)\n5:task:(Set Sommelier Not Involved) --> 6:task:(Assign Order to Waiter)\n",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Alcoholic Beverages Ordered\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Order Sommelier</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Alcoholic Beverages\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Set Sommelier Not Involved</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Assign Order to Waiter</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

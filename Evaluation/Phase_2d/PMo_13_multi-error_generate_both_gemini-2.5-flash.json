@@ -1,0 +1,295 @@
+{
+  "timestamp": "2026-07-02T14:26:14.497Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process begins when a customer files a complaint about a product or service. Kustomer sörvis loks the komplaint ant asasdaddsgfdhfgk456 it to the relevant department for investigation. After reviewing the details, the team notifies the customer of whether the complaint is valid and, if a refund is deemed appropriate, the case is forwarded to the financial team. The financial team then processes the reimbursement. The complaint is marked as resolved once the customer receives the refund or. After resolving the case, customers can provide feedback on their satisfaction.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The input contains nonsensical characters and misspelled words that obscure the intended action, making it difficult to interpret the process step.",
+        "user_quote": "Kustomer sörvis loks the komplaint ant asasdaddsgfdhfgk456 it to the relevant department for investigation.",
+        "category": "PD"
+      },
+      {
+        "id": 2,
+        "description": "The process flow is incomplete for the scenario where the complaint is determined to be invalid. A decision point is indicated, but only one path is described.",
+        "user_quote": "the team notifies the customer of whether the complaint is valid",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The process flow is incomplete for the scenario where a refund is not deemed appropriate. A conditional path is described, but the alternative path is missing.",
+        "user_quote": "if a refund is deemed appropriate, the case is forwarded to the financial team.",
+        "category": "MI"
+      },
+      {
+        "id": 4,
+        "description": "The condition for marking the complaint as resolved is incomplete, indicated by the trailing 'or.' which suggests an alternative condition is missing.",
+        "user_quote": "The complaint is marked as resolved once the customer receives the refund or.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "The system will be unable to correctly identify the task performed by 'Customer Service' or may misinterpret it, leading to an incorrect or missing activity in the process model.",
+        "inference_options": "It is impossible to infer the correct action from the gibberish and misspellings. While 'Kustomer sörvis loks the komplaint' might suggest 'Customer Service logs the complaint', the rest is unintelligible.",
+        "user_competence": "The user, as a domain expert, knows the correct action that should be performed at this step.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If the path for an invalid complaint is not specified, the process model will be incomplete. The process might incorrectly terminate or get stuck, failing to represent the actual business logic.",
+        "inference_options": "There is no information in the context to infer what happens when a complaint is invalid. It could end, lead to another task, or follow a different path.",
+        "user_competence": "The user, as a domain expert, knows the standard procedure for handling invalid complaints.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 3,
+        "potential_impact": "Similar to issue 2, if the path for when a refund is not appropriate is missing, the process model will be incomplete and inaccurate, leading to an incorrect representation of the decision logic.",
+        "inference_options": "There is no information in the context to infer what happens when a refund is not appropriate. It could end, lead to another task, or follow a different path.",
+        "user_competence": "The user, as a domain expert, knows the standard procedure for handling cases where a refund is not appropriate.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 4,
+        "potential_impact": "The incomplete condition for marking the complaint as resolved will lead to an ambiguous or incorrect end state for the process. The system might incorrectly assume the process ends only with a refund or fail to define the end condition properly.",
+        "inference_options": "The 'or.' explicitly indicates that there is missing information regarding an alternative condition for resolution, which cannot be inferred from the existing text.",
+        "user_competence": "The user, as a domain expert, knows all the conditions under which a complaint is considered resolved in their process.",
+        "severity_score": 0.85
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "Could you please clarify the action performed by 'Kustomer sörvis' after a customer files a complaint? The phrase 'Kustomer sörvis loks the komplaint ant asasdaddsgfdhfgk456 it' is unclear.",
+        "options": [
+          {
+            "recommended_answer": "Customer Service logs the complaint and assigns it to the relevant department.",
+            "confidence": 0.85
+          },
+          {
+            "recommended_answer": "Customer Service reviews the complaint and then assigns it to the relevant department.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "Customer Service records the complaint and forwards it to the relevant department.",
+            "confidence": 0.7
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "What happens if the complaint is determined to be invalid after the team reviews the details?",
+        "options": [
+          {
+            "recommended_answer": "The process ends after the customer is notified.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The customer is notified, and the complaint is closed.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The customer is offered an alternative solution or explanation.",
+            "confidence": 0.6
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "What happens if a refund is NOT deemed appropriate after the team reviews the details?",
+        "options": [
+          {
+            "recommended_answer": "The process ends after the customer is notified.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The customer is notified, and the complaint is closed.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The customer is offered an alternative resolution.",
+            "confidence": 0.6
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "You mentioned the complaint is marked as resolved once the customer receives the refund. Is there another condition under which the complaint is marked as resolved?",
+        "options": [
+          {
+            "recommended_answer": "No, it is only marked as resolved once the customer receives the refund.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "Yes, it is also marked as resolved if the complaint is closed without a refund.",
+            "confidence": 0.75
+          },
+          {
+            "recommended_answer": "Yes, it is also marked as resolved after the customer is notified of the outcome, regardless of whether a refund was issued.",
+            "confidence": 0.7
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The input contains nonsensical characters and misspelled words that obscure the intended action, making it difficult to interpret the process step.",
+        "user_quote": "Kustomer sörvis loks the komplaint ant asasdaddsgfdhfgk456 it to the relevant department for investigation.",
+        "category": "PD"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "The system will be unable to correctly identify the task performed by 'Customer Service' or may misinterpret it, leading to an incorrect or missing activity in the process model.",
+        "inference_options": "It is impossible to infer the correct action from the gibberish and misspellings. While 'Kustomer sörvis loks the komplaint' might suggest 'Customer Service logs the complaint', the rest is unintelligible.",
+        "user_competence": "The user, as a domain expert, knows the correct action that should be performed at this step.",
+        "severity_score": 0.9
+      },
+      "question": "Could you please clarify the action performed by 'Kustomer sörvis' after a customer files a complaint? The phrase 'Kustomer sörvis loks the komplaint ant asasdaddsgfdhfgk456 it' is unclear.",
+      "recommendations": [
+        {
+          "recommended_answer": "Customer Service logs the complaint and assigns it to the relevant department.",
+          "confidence": 0.85
+        },
+        {
+          "recommended_answer": "Customer Service reviews the complaint and then assigns it to the relevant department.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "Customer Service records the complaint and forwards it to the relevant department.",
+          "confidence": 0.7
+        }
+      ],
+      "answer": "Customer Service logs the complaint and assigns it to the relevant department.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 4,
+        "description": "The condition for marking the complaint as resolved is incomplete, indicated by the trailing 'or.' which suggests an alternative condition is missing.",
+        "user_quote": "The complaint is marked as resolved once the customer receives the refund or.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "The incomplete condition for marking the complaint as resolved will lead to an ambiguous or incorrect end state for the process. The system might incorrectly assume the process ends only with a refund or fail to define the end condition properly.",
+        "inference_options": "The 'or.' explicitly indicates that there is missing information regarding an alternative condition for resolution, which cannot be inferred from the existing text.",
+        "user_competence": "The user, as a domain expert, knows all the conditions under which a complaint is considered resolved in their process.",
+        "severity_score": 0.85
+      },
+      "question": "You mentioned the complaint is marked as resolved once the customer receives the refund. Is there another condition under which the complaint is marked as resolved?",
+      "recommendations": [
+        {
+          "recommended_answer": "No, it is only marked as resolved once the customer receives the refund.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "Yes, it is also marked as resolved if the complaint is closed without a refund.",
+          "confidence": 0.75
+        },
+        {
+          "recommended_answer": "Yes, it is also marked as resolved after the customer is notified of the outcome, regardless of whether a refund was issued.",
+          "confidence": 0.7
+        }
+      ],
+      "answer": "Yes, it is also marked as resolved after the customer is notified of the outcome, regardless of whether a refund was issued.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The process flow is incomplete for the scenario where the complaint is determined to be invalid. A decision point is indicated, but only one path is described.",
+        "user_quote": "the team notifies the customer of whether the complaint is valid",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If the path for an invalid complaint is not specified, the process model will be incomplete. The process might incorrectly terminate or get stuck, failing to represent the actual business logic.",
+        "inference_options": "There is no information in the context to infer what happens when a complaint is invalid. It could end, lead to another task, or follow a different path.",
+        "user_competence": "The user, as a domain expert, knows the standard procedure for handling invalid complaints.",
+        "severity_score": 0.8
+      },
+      "question": "What happens if the complaint is determined to be invalid after the team reviews the details?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process ends after the customer is notified.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The customer is notified, and the complaint is closed.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The customer is offered an alternative solution or explanation.",
+          "confidence": 0.6
+        }
+      ],
+      "answer": "The customer is notified, and the complaint is closed.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The process flow is incomplete for the scenario where a refund is not deemed appropriate. A conditional path is described, but the alternative path is missing.",
+        "user_quote": "if a refund is deemed appropriate, the case is forwarded to the financial team.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "Similar to issue 2, if the path for when a refund is not appropriate is missing, the process model will be incomplete and inaccurate, leading to an incorrect representation of the decision logic.",
+        "inference_options": "There is no information in the context to infer what happens when a refund is not appropriate. It could end, lead to another task, or follow a different path.",
+        "user_competence": "The user, as a domain expert, knows the standard procedure for handling cases where a refund is not appropriate.",
+        "severity_score": 0.8
+      },
+      "question": "What happens if a refund is NOT deemed appropriate after the team reviews the details?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process ends after the customer is notified.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The customer is notified, and the complaint is closed.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The customer is offered an alternative resolution.",
+          "confidence": 0.6
+        }
+      ],
+      "answer": "The customer is notified, and the complaint is closed.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log and Assign Complaint)\n1:task:(Log and Assign Complaint) --> 2:task:(Review Complaint Details)\n2:task:(Review Complaint Details) --> 3:task:(Notify Customer of Validity)\n3:task:(Notify Customer of Validity) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Invalid| 8:task:(Notify Customer of Invalid Complaint)\n8:task:(Notify Customer of Invalid Complaint) --> 9:task:(Close Complaint)\n9:task:(Close Complaint) --> 14:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Valid| 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Refund Appropriate| 6:task:(Forward Case to Financial Team)\n6:task:(Forward Case to Financial Team) --> 7:task:(Process Reimbursement)\n7:task:(Process Reimbursement) --> 14:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Refund Not Appropriate| 10:task:(Notify Customer of Outcome)\n10:task:(Notify Customer of Outcome) --> 9:task:(Close Complaint)\n14:exclusivegateway:{x} --> 11:task:(Mark Complaint as Resolved)\n11:task:(Mark Complaint as Resolved) --> 12:task:(Provide Feedback)\n12:task:(Provide Feedback) --> 13:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log and Assign Complaint</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Review Complaint Details</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Notify Customer of Validity</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Invalid\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Notify Customer of Invalid Complaint</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Close Complaint</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <otherwise eid=\"e3\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n        <alternative condition=\"Refund Appropriate\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a17\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Forward Case to Financial Team</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a19\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Process Reimbursement</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Refund Not Appropriate\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Notify Customer of Outcome</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a12\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Close Complaint</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </otherwise>\n  </choose>\n  <call id=\"a27\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Mark Complaint as Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a29\" endpoint=\"\" a:alt_id=\"12\">\n    <parameters>\n      <label>Provide Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "The process begins when a customer files a complaint about a product or service. First, Customer Service logs the complaint and assigns it to the relevant department for investigation. After reviewing the details, the team determines whether the complaint is valid and if a refund is deemed appropriate.\n\nThere are two main conditions:\nIf the complaint is invalid, or if it is valid but a refund is not deemed appropriate, the team notifies the customer of the outcome. In this scenario, the complaint is closed and marked as resolved after the customer is notified.\nAlternatively, if the complaint is valid and a refund is deemed appropriate, the case is forwarded to the financial team. The financial team then processes the reimbursement. The complaint is marked as resolved once the customer receives the refund.\n\nAfter the complaint is marked as resolved, customers can provide feedback on their satisfaction.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 125.1,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log and Assign Complaint)\n1:task:(Log and Assign Complaint) --> 2:task:(Review Complaint Details)\n2:task:(Review Complaint Details) --> 3:task:(Notify Customer of Validity)\n3:task:(Notify Customer of Validity) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Invalid| 8:task:(Notify Customer of Invalid Complaint)\n8:task:(Notify Customer of Invalid Complaint) --> 9:task:(Close Complaint)\n9:task:(Close Complaint) --> 14:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Valid| 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Refund Appropriate| 6:task:(Forward Case to Financial Team)\n6:task:(Forward Case to Financial Team) --> 7:task:(Process Reimbursement)\n7:task:(Process Reimbursement) --> 14:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Refund Not Appropriate| 10:task:(Notify Customer of Outcome)\n10:task:(Notify Customer of Outcome) --> 9:task:(Close Complaint)\n14:exclusivegateway:{x} --> 11:task:(Mark Complaint as Resolved)\n11:task:(Mark Complaint as Resolved) --> 12:task:(Provide Feedback)\n12:task:(Provide Feedback) --> 13:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log and Assign Complaint</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Review Complaint Details</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Notify Customer of Validity</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Invalid\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Notify Customer of Invalid Complaint</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Close Complaint</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <otherwise eid=\"e3\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n        <alternative condition=\"Refund Appropriate\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a17\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Forward Case to Financial Team</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a19\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Process Reimbursement</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Refund Not Appropriate\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Notify Customer of Outcome</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a12\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Close Complaint</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </otherwise>\n  </choose>\n  <call id=\"a27\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Mark Complaint as Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a29\" endpoint=\"\" a:alt_id=\"12\">\n    <parameters>\n      <label>Provide Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 140.45
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Complaint and Assign Department)\n1:task:(Log Complaint and Assign Department) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Invalid OR Valid, No Refund| 3:task:(Notify Customer of Outcome)\n3:task:(Notify Customer of Outcome) --> 4:task:(Close Complaint and Mark Resolved)\n4:task:(Close Complaint and Mark Resolved) --> 8:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Valid AND Refund Appropriate| 5:task:(Forward Case to Financial Team)\n5:task:(Forward Case to Financial Team) --> 6:task:(Process Reimbursement)\n6:task:(Process Reimbursement) --> 7:task:(Mark Complaint Resolved)\n7:task:(Mark Complaint Resolved) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> 9:task:(Collect Customer Feedback)\n9:task:(Collect Customer Feedback) --> 10:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Complaint and Assign Department</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Invalid OR Valid, No Refund\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Notify Customer of Outcome</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Close Complaint and Mark Resolved</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Valid AND Refund Appropriate\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Forward Case to Financial Team</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Process Reimbursement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Mark Complaint Resolved</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Collect Customer Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "The process begins when a customer files a complaint about a product or service. First, Customer Service logs the complaint and assigns it to the relevant department for investigation. After reviewing the details, the team determines whether the complaint is valid and if a refund is deemed appropriate.\n\nThere are two main conditions:\nIf the complaint is invalid, or if it is valid but a refund is not deemed appropriate, the team notifies the customer of the outcome. In this scenario, the complaint is closed and marked as resolved after the customer is notified.\nAlternatively, if the complaint is valid and a refund is deemed appropriate, the case is forwarded to the financial team. The financial team then processes the reimbursement. The complaint is marked as resolved once the customer receives the refund.\n\nAfter the complaint is marked as resolved, customers can provide feedback on their satisfaction.",
+    "time_to_completion_seconds": 143.54
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Complaint and Assign Department)\n1:task:(Log Complaint and Assign Department) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Invalid OR Valid, No Refund| 3:task:(Notify Customer of Outcome)\n3:task:(Notify Customer of Outcome) --> 4:task:(Close Complaint and Mark Resolved)\n4:task:(Close Complaint and Mark Resolved) --> 8:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Valid AND Refund Appropriate| 5:task:(Forward Case to Financial Team)\n5:task:(Forward Case to Financial Team) --> 6:task:(Process Reimbursement)\n6:task:(Process Reimbursement) --> 7:task:(Mark Complaint Resolved)\n7:task:(Mark Complaint Resolved) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> 9:task:(Collect Customer Feedback)\n9:task:(Collect Customer Feedback) --> 10:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Complaint and Assign Department</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Invalid OR Valid, No Refund\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Notify Customer of Outcome</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Close Complaint and Mark Resolved</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Valid AND Refund Appropriate\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Forward Case to Financial Team</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Process Reimbursement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Mark Complaint Resolved</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Collect Customer Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log and Assign Complaint)\n1:task:(Log and Assign Complaint) --> 2:task:(Review Complaint Details)\n2:task:(Review Complaint Details) --> 3:task:(Notify Customer of Validity)\n3:task:(Notify Customer of Validity) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Invalid| 8:task:(Notify Customer of Invalid Complaint)\n8:task:(Notify Customer of Invalid Complaint) --> 9:task:(Close Complaint)\n9:task:(Close Complaint) --> 14:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Valid| 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Refund Appropriate| 6:task:(Forward Case to Financial Team)\n6:task:(Forward Case to Financial Team) --> 7:task:(Process Reimbursement)\n7:task:(Process Reimbursement) --> 14:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Refund Not Appropriate| 10:task:(Notify Customer of Outcome)\n10:task:(Notify Customer of Outcome) --> 9:task:(Close Complaint)\n14:exclusivegateway:{x} --> 11:task:(Mark Complaint as Resolved)\n11:task:(Mark Complaint as Resolved) --> 12:task:(Provide Feedback)\n12:task:(Provide Feedback) --> 13:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log and Assign Complaint</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Review Complaint Details</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Notify Customer of Validity</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Invalid\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Notify Customer of Invalid Complaint</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Close Complaint</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <otherwise eid=\"e3\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n        <alternative condition=\"Refund Appropriate\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a17\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Forward Case to Financial Team</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a19\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Process Reimbursement</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Refund Not Appropriate\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Notify Customer of Outcome</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a12\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Close Complaint</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </otherwise>\n  </choose>\n  <call id=\"a27\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Mark Complaint as Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a29\" endpoint=\"\" a:alt_id=\"12\">\n    <parameters>\n      <label>Provide Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

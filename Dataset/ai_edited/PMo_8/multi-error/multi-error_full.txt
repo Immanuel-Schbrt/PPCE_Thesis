@@ -1,0 +1,22 @@
+MODIFIED PROCESS DESCRIPTION:
+
+This process begins when an employee or customer reports an incident, such as a technical issue or workplace safety concern. The report is logged into a tracking system and assigned to the appropriate team for investigation. The team gathers necessary information, identifies the cause of the incident, gathers necessary information, gathers necessary information, identifies the cause of the incident, identifies the cause of the incident,and proposes corrective actions. The solution is implemented through some of fixes, staff training, and policy updates. After the incident is resolved, a follow-up occurs to ensure that the issue won't recur. The process ends when all stakeholders have been notified with the report, and the incident report is closed.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: PD
+- Original passage: "While one part of the team gathers necessary information the other part identifies the cause of the incident. After both of this is finished, they propose corrective actions."
+- Modified passage: "The team gathers necessary information, identifies the cause of the incident, gathers necessary information, gathers necessary information, identifies the cause of the incident, identifies the cause of the incident,and proposes corrective actions."
+- Justification: The modified passage removes the explicit parallel markers and instead introduces a confusing, repetitive list of tasks ("gathers necessary information, identifies the cause of the incident, gathers necessary information..."). This Prompting Deficit acts as noise that obscures the actual process flow. An LLM might be confused by the repetition and model it as a strange sequence, or it might deduce that the tasks are happening simultaneously/chaotically, but it makes correctly modeling the explicit parallel split-and-join (AND gateway) very difficult.
+
+- Error 2: AMB
+- Original passage: "The solution is implemented, which can be a fix, training, or policy change."
+- Modified passage: "The solution is implemented through some of fixes, staff training, and policy updates."
+- Justification: The original phrasing signals an exclusive choice (XOR gateway). The replacement phrasing ("some combination of") implies that multiple corrective actions may be executed together, making it sound like an AND or inclusive OR gateway instead. An LLM is likely to silently misrepresent the exclusive branching logic.
+
+- Error 3: MI
+- Original passage: "The incident report is closed, and the process ends after all stakeholders are notified."
+- Modified passage: "The process ends when all stakeholders have been notified with the report, and the incident report is closed."
+- Justification: The actual BPMN model sequences Task_3 (Close incident report) strictly before Task_10 (Notify all stakeholders). By reversing the order of mention, the modified sentence suggests that notification happens first and closure comes last. An LLM relying on textual ordering would likely invert these two tasks.

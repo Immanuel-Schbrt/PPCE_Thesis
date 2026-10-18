@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-06-29T10:15:50.188Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "rewrite_no_clarification",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process of Vacations Request starts when any employee of the organization submits a vacation request. Once the requirement is registered, the request is received by the immediate supervisor of the employee requesting the vacation. The supervisor must approve or reject the request. If the request is approved a notification is generated to the Human Resources Representative, who must complete the respective management procedures.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Register Request)\n1:task:(Register Request) --> 2:task:(Review Request)\n2:task:(Review Request) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Approved| 4:task:(Generate HR Notification)\n3:exclusivegateway:{x} --> |Rejected| 6:task:(Notify Employee of Rejection)\n4:task:(Generate HR Notification) --> 5:task:(Complete HR Procedures)\n5:task:(Complete HR Procedures) --> 7:exclusivegateway:{x}\n6:task:(Notify Employee of Rejection) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> 8:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Register Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Review Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Approved\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Generate HR Notification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Complete HR Procedures</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Rejected\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Notify Employee of Rejection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The vacation request process begins when an employee submits a vacation request. After the request is registered, the immediate supervisor of the employee receives it. The supervisor then reviews the request and must either approve or reject it. If the request is approved, a notification is generated for the Human Resources Representative. Subsequently, the Human Resources Representative completes the respective management procedures.",
+  "time_to_completion_seconds": 14.57,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-06-24T15:24:50.565Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "original_input": "A customer brings in a defective computer and the CRS checks the defect and hands out a repair cost calculation back. If the customer decides that the costs are acceptable, the process continues, otherwise she takes her computer home unrepaired. The ongoing repair consists of two activities, which are executed, in an arbitrary order. The first activity is to check and repair the hardware, whereas the second activity checks and configures the software. After each of these activities, the proper system functionality is tested. If an error is detected another arbitrary repair activity is executed, otherwise the repair is finished.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Check Defect)\n1:task:(Check Defect) --> 2:task:(Calculate Repair Cost)\n2:task:(Calculate Repair Cost) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Costs Unacceptable| 4:task:(Return Unrepaired Computer)\n4:task:(Return Unrepaired Computer) --> 13:endevent:(((endevent)))\n3:exclusivegateway:{x} --> |Costs Acceptable| 15:exclusivegateway:{x}\n15:exclusivegateway:{x} --> 5:parallelgateway:{AND}\n5:parallelgateway:{AND",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Check Defect</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Calculate Repair Cost</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Costs Unacceptable\" eid=\"e2\" language=\"text/javascript\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Return Unrepaired Computer</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Costs Acceptable\" eid=\"e3\" language=\"text/javascript\"/>\n  </choose>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 20.07,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

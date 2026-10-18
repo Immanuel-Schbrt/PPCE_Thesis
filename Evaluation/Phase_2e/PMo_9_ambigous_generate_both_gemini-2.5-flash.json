@@ -1,0 +1,239 @@
+{
+  "timestamp": "2026-07-03T19:27:00.884Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0.86,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process starts with identifying an idea for a new product or improvement to an existing one. The R&D team conducts initial research and feasibility studies, followed by drafting design concepts after selecting a promising design, a prototype is built using available materials and resources. The prototype undergoes various tests to assess its functionality, safety, and market potential. Feedback from the testing phase is collected, and the prototype may be refined accordingly. If a refinement is needed, then the testing phase is reinitiated. The process ends when the prototype is either approved for further development or discarded.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The phrase 'after selecting a promising design, a prototype is built' implies a selection process. It's unclear what happens if no promising design is selected after drafting design concepts. Does the process stop, or is there an alternative path?",
+        "user_quote": "after selecting a promising design, a prototype is built",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The input specifies what happens if refinement *is* needed (loop back to testing). It does not explicitly state what happens if refinement is *not* needed, creating an incomplete exclusive gateway.",
+        "user_quote": "If a refinement is needed, then the testing phase is reinitiated.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The process ends with a decision to approve or discard the prototype. However, it's unclear *when* this decision is made in relation to the 'refinement needed' decision. Is it immediately after testing (if no refinement is needed), or is there an intermediate step?",
+        "user_quote": "The process ends when the prototype is either approved for further development or discarded.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If not clarified, the model might incorrectly assume that a promising design is always selected, leading directly to prototype building. This would miss a potential decision point or alternative flow (e.g., re-drafting designs or ending the process), leading to an incomplete or incorrect process model.",
+        "inference_options": "It is difficult to infer the correct path. Assuming a promising design is always selected would be a strong, potentially incorrect, inference. The system cannot determine if there's a loop, an end, or another path.",
+        "user_competence": "The user, as a domain expert, would know the specific procedure or outcome when no promising design is selected.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "This is a critical missing branch for an exclusive gateway. The process flow would be incomplete or ambiguous at this point, as the model would not know where to proceed if no refinement is needed. This would result in an invalid or incomplete process model.",
+        "inference_options": "There are very low inference options. The system cannot reasonably guess the next step in the process without explicit instruction.",
+        "user_competence": "The user, as a domain expert, would clearly know the next step in the process if no refinement is needed.",
+        "severity_score": 0.95
+      },
+      {
+        "id": 3,
+        "potential_impact": "The model might incorrectly sequence the final decision. It could place it immediately after the 'no refinement needed' path, or it might miss an intermediate task. This affects the overall structure and logical flow of the process, potentially misrepresenting the actual sequence of events.",
+        "inference_options": "While it's highly probable that this decision happens after the testing/refinement loop is complete (i.e., when no refinement is needed), it's not explicitly stated, and there could be an intermediate 'Evaluate Prototype' task. Inference is possible but with significant uncertainty.",
+        "user_competence": "The user, as a domain expert, would know the exact sequence of events leading to the final approval/discard decision.",
+        "severity_score": 0.9
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned 'after selecting a promising design, a prototype is built'. What happens if no promising design is selected after drafting design concepts?",
+        "options": [
+          {
+            "recommended_answer": "The R&D team refines the design concepts and tries again.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The process returns to the initial research and feasibility studies.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The process ends.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The process continues to build a prototype anyway, even if it's not ideal.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You stated, 'If a refinement is needed, then the testing phase is reinitiated.' What is the next step in the process if no refinement is needed after collecting feedback from the testing phase?",
+        "options": [
+          {
+            "recommended_answer": "The prototype is then approved for further development or discarded.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "The prototype undergoes further evaluation.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The process ends.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "You mentioned, 'The process ends when the prototype is either approved for further development or discarded.' When exactly is this decision made in the process flow? Is it immediately after testing if no refinement is needed, or is there an intermediate step?",
+        "options": [
+          {
+            "recommended_answer": "It is made immediately after testing, if no refinement is needed.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "There is an intermediate step, 'Evaluate Prototype', before this decision.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "It is made after the prototype has been refined and re-tested successfully.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 2,
+        "description": "The input specifies what happens if refinement *is* needed (loop back to testing). It does not explicitly state what happens if refinement is *not* needed, creating an incomplete exclusive gateway.",
+        "user_quote": "If a refinement is needed, then the testing phase is reinitiated.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "This is a critical missing branch for an exclusive gateway. The process flow would be incomplete or ambiguous at this point, as the model would not know where to proceed if no refinement is needed. This would result in an invalid or incomplete process model.",
+        "inference_options": "There are very low inference options. The system cannot reasonably guess the next step in the process without explicit instruction.",
+        "user_competence": "The user, as a domain expert, would clearly know the next step in the process if no refinement is needed.",
+        "severity_score": 0.95
+      },
+      "question": "You stated, 'If a refinement is needed, then the testing phase is reinitiated.' What is the next step in the process if no refinement is needed after collecting feedback from the testing phase?",
+      "recommendations": [
+        {
+          "recommended_answer": "The prototype is then approved for further development or discarded.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "The prototype undergoes further evaluation.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The process ends.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The prototype is then approved for further development or discarded.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The phrase 'after selecting a promising design, a prototype is built' implies a selection process. It's unclear what happens if no promising design is selected after drafting design concepts. Does the process stop, or is there an alternative path?",
+        "user_quote": "after selecting a promising design, a prototype is built",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If not clarified, the model might incorrectly assume that a promising design is always selected, leading directly to prototype building. This would miss a potential decision point or alternative flow (e.g., re-drafting designs or ending the process), leading to an incomplete or incorrect process model.",
+        "inference_options": "It is difficult to infer the correct path. Assuming a promising design is always selected would be a strong, potentially incorrect, inference. The system cannot determine if there's a loop, an end, or another path.",
+        "user_competence": "The user, as a domain expert, would know the specific procedure or outcome when no promising design is selected.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned 'after selecting a promising design, a prototype is built'. What happens if no promising design is selected after drafting design concepts?",
+      "recommendations": [
+        {
+          "recommended_answer": "The R&D team refines the design concepts and tries again.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The process returns to the initial research and feasibility studies.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The process ends.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The process continues to build a prototype anyway, even if it's not ideal.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The R&D team refines the design concepts and tries again.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The process ends with a decision to approve or discard the prototype. However, it's unclear *when* this decision is made in relation to the 'refinement needed' decision. Is it immediately after testing (if no refinement is needed), or is there an intermediate step?",
+        "user_quote": "The process ends when the prototype is either approved for further development or discarded.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "The model might incorrectly sequence the final decision. It could place it immediately after the 'no refinement needed' path, or it might miss an intermediate task. This affects the overall structure and logical flow of the process, potentially misrepresenting the actual sequence of events.",
+        "inference_options": "While it's highly probable that this decision happens after the testing/refinement loop is complete (i.e., when no refinement is needed), it's not explicitly stated, and there could be an intermediate 'Evaluate Prototype' task. Inference is possible but with significant uncertainty.",
+        "user_competence": "The user, as a domain expert, would know the exact sequence of events leading to the final approval/discard decision.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned, 'The process ends when the prototype is either approved for further development or discarded.' When exactly is this decision made in the process flow? Is it immediately after testing if no refinement is needed, or is there an intermediate step?",
+      "recommendations": [
+        {
+          "recommended_answer": "It is made immediately after testing, if no refinement is needed.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "There is an intermediate step, 'Evaluate Prototype', before this decision.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "It is made after the prototype has been refined and re-tested successfully.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "It is made immediately after testing, if no refinement is needed.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Research & Feasibility Study)\n2:task:(Conduct Research & Feasibility Study) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |No Promising Design| 3:task:(Draft Design Concepts)\n4:exclusivegateway:{x} --> |Promising Design Selected| 5:task:(Build Prototype)\n5:task:(Build Prototype) --> 6:task:(Conduct Prototype Testing)\n6:task:(Conduct Prototype Testing",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Research &amp; Feasibility Study</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"No Promising Design\" a:alt_id=\"4\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a6\" endpoint=\"\" a:alt_id=\"3\">\n      <parameters>\n        <label>Draft Design Concepts</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Build Prototype</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Conduct Prototype Testing</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "The process begins with identifying an idea for a new product or an improvement to an existing one.\nNext, the R&D team conducts initial research and feasibility studies.\nUpon completion of these studies, the R&D team drafts design concepts.\nAfter drafting the design concepts, a promising design is selected.\nIf no promising design is selected, the R&D team refines the design concepts and attempts the selection again.\nIf a promising design is selected, a prototype is built using available materials and resources.\nSubsequently, the prototype undergoes various tests to assess its functionality, safety, and market potential.\nAfter the tests are completed, feedback from the testing phase is collected.\nA decision is then made regarding whether refinement of the prototype is needed.\nIf refinement is needed, the testing phase is reinitiated.\nIf no refinement is needed, the prototype is immediately approved for further development or discarded, which concludes the process.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 102.56,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Research & Feasibility Study)\n2:task:(Conduct Research & Feasibility Study) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |No Promising Design| 3:task:(Draft Design Concepts)\n4:exclusivegateway:{x} --> |Promising Design Selected| 5:task:(Build Prototype)\n5:task:(Build Prototype) --> 6:task:(Conduct Prototype Testing)\n6:task:(Conduct Prototype Testing",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Research &amp; Feasibility Study</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"No Promising Design\" a:alt_id=\"4\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a6\" endpoint=\"\" a:alt_id=\"3\">\n      <parameters>\n        <label>Draft Design Concepts</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Build Prototype</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Conduct Prototype Testing</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 120.4
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Initial Research)\n2:task:(Conduct Initial Research) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:task:(Select Promising Design)\n4:task:(Select Promising Design) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |No Promising Design Selected| 6:task:(Refine Design Concepts)\n6:task:(Refine Design Concepts) --> 4:task:(Select Promising Design)\n5:exclusivegateway:{x} --> |Promising Design Selected| 7:task:(Build Prototype)\n7:task:(Build Prototype) --> 8:task:(Conduct Prototype Tests)\n8:task:(Conduct Prototype Tests) --> 9:task:(Collect Testing Feedback)\n9:task:(Collect Testing Feedback) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Refinement Needed| 8:task:(Conduct Prototype Tests)\n10:exclusivegateway:{x} --> |No Refinement Needed| 11:task:(Approve or Discard Prototype)\n11:task:(Approve or Discard Prototype) --> 12:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Initial Research</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Promising Design</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"No Promising Design Selected\" a:alt_id=\"5\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n      <parameters>\n        <label>Refine Design Concepts</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a8\" endpoint=\"\" a:alt_id=\"4\">\n      <parameters>\n        <label>Select Promising Design</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Build Prototype</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Conduct Prototype Tests</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Collect Testing Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Refinement Needed\" a:alt_id=\"10\" eid=\"e2\" language=\"text/x-ruby\">\n    <call id=\"a18\" endpoint=\"\" a:alt_id=\"8\">\n      <parameters>\n        <label>Conduct Prototype Tests</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a20\" endpoint=\"\" a:alt_id=\"9\">\n      <parameters>\n        <label>Collect Testing Feedback</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Approve or Discard Prototype</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "The process begins with identifying an idea for a new product or an improvement to an existing one.\nNext, the R&D team conducts initial research and feasibility studies.\nUpon completion of these studies, the R&D team drafts design concepts.\nAfter drafting the design concepts, a promising design is selected.\nIf no promising design is selected, the R&D team refines the design concepts and attempts the selection again.\nIf a promising design is selected, a prototype is built using available materials and resources.\nSubsequently, the prototype undergoes various tests to assess its functionality, safety, and market potential.\nAfter the tests are completed, feedback from the testing phase is collected.\nA decision is then made regarding whether refinement of the prototype is needed.\nIf refinement is needed, the testing phase is reinitiated.\nIf no refinement is needed, the prototype is immediately approved for further development or discarded, which concludes the process.",
+    "time_to_completion_seconds": 122.42
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Initial Research)\n2:task:(Conduct Initial Research) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:task:(Select Promising Design)\n4:task:(Select Promising Design) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |No Promising Design Selected| 6:task:(Refine Design Concepts)\n6:task:(Refine Design Concepts) --> 4:task:(Select Promising Design)\n5:exclusivegateway:{x} --> |Promising Design Selected| 7:task:(Build Prototype)\n7:task:(Build Prototype) --> 8:task:(Conduct Prototype Tests)\n8:task:(Conduct Prototype Tests) --> 9:task:(Collect Testing Feedback)\n9:task:(Collect Testing Feedback) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Refinement Needed| 8:task:(Conduct Prototype Tests)\n10:exclusivegateway:{x} --> |No Refinement Needed| 11:task:(Approve or Discard Prototype)\n11:task:(Approve or Discard Prototype) --> 12:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Initial Research</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Promising Design</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"No Promising Design Selected\" a:alt_id=\"5\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n      <parameters>\n        <label>Refine Design Concepts</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a8\" endpoint=\"\" a:alt_id=\"4\">\n      <parameters>\n        <label>Select Promising Design</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Build Prototype</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Conduct Prototype Tests</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Collect Testing Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Refinement Needed\" a:alt_id=\"10\" eid=\"e2\" language=\"text/x-ruby\">\n    <call id=\"a18\" endpoint=\"\" a:alt_id=\"8\">\n      <parameters>\n        <label>Conduct Prototype Tests</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a20\" endpoint=\"\" a:alt_id=\"9\">\n      <parameters>\n        <label>Collect Testing Feedback</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Approve or Discard Prototype</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Research & Feasibility Study)\n2:task:(Conduct Research & Feasibility Study) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |No Promising Design| 3:task:(Draft Design Concepts)\n4:exclusivegateway:{x} --> |Promising Design Selected| 5:task:(Build Prototype)\n5:task:(Build Prototype) --> 6:task:(Conduct Prototype Testing)\n6:task:(Conduct Prototype Testing",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Research &amp; Feasibility Study</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"No Promising Design\" a:alt_id=\"4\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a6\" endpoint=\"\" a:alt_id=\"3\">\n      <parameters>\n        <label>Draft Design Concepts</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Build Prototype</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Conduct Prototype Testing</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="UTF-8"?><definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:i18n="http://www.omg.org/spec/BPMN/non-normative/extensions/i18n/1.0" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" exporter="Signavio Process Editor, http://www.signavio.com" exporterVersion="26.23.0-20260607220452+5ff27af" expressionLanguage="http://www.w3.org/TR/XPath" id="Definitions_1" targetNamespace="http://www.omg.org/spec/BPMN/20100524/MODEL" typeLanguage="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://www.omg.org/spec/BPMN/2.0/20100501/BPMN20.xsd">
+   <process id="Process_1" isClosed="false" isExecutable="false" processType="None">
+      <extensionElements>
+         <signavio:signavioDiagramMetaData metaKey="revisionid" metaValue="76297071f2ad47439a1db97d4d0ad69c"/>
+      </extensionElements>
+      <startEvent id="StartEvent_1" isInterrupting="true" name="Storage management">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel align="left" ref="text_name" x="-39.0" y="32.0"/>
+         </extensionElements>
+         <outgoing>SequenceFlow_1</outgoing>
+      </startEvent>
+      <serviceTask completionQuantity="1" id="ServiceTask_1" implementation="##unspecified" isForCompensation="false" name="Read order" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_1</incoming>
+         <outgoing>SequenceFlow_2</outgoing>
+      </serviceTask>
+      <serviceTask completionQuantity="1" id="ServiceTask_2" implementation="##unspecified" isForCompensation="false" name="Check if product is in stock" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_15</incoming>
+         <outgoing>SequenceFlow_3</outgoing>
+      </serviceTask>
+      <exclusiveGateway gatewayDirection="Diverging" id="ExclusiveGateway_1" name="Is in stock?">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel ref="text_name" x="-8.0" y="-16.0"/>
+         </extensionElements>
+         <incoming>SequenceFlow_3</incoming>
+         <outgoing>SequenceFlow_5</outgoing>
+         <outgoing>SequenceFlow_4</outgoing>
+      </exclusiveGateway>
+      <exclusiveGateway gatewayDirection="Converging" id="ExclusiveGateway_5" name="">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_16</incoming>
+         <incoming>SequenceFlow_2</incoming>
+         <outgoing>SequenceFlow_15</outgoing>
+      </exclusiveGateway>
+      <manualTask completionQuantity="1" id="ManualTask_1" isForCompensation="false" name="Withdraw the Product from warehouse" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_4</incoming>
+         <outgoing>SequenceFlow_10</outgoing>
+      </manualTask>
+      <serviceTask completionQuantity="1" id="ServiceTask_3" implementation="##unspecified" isForCompensation="false" name="Reorder from wholesaler" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_5</incoming>
+         <outgoing>SequenceFlow_6</outgoing>
+      </serviceTask>
+      <serviceTask completionQuantity="1" id="ServiceTask_5" implementation="##unspecified" isForCompensation="false" name="Demand delivery delay penalty from the wholesaler" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_9</incoming>
+         <outgoing>SequenceFlow_8</outgoing>
+      </serviceTask>
+      <manualTask completionQuantity="1" id="ManualTask_2" isForCompensation="false" name="Register in stock management system" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_14</incoming>
+         <outgoing>SequenceFlow_11</outgoing>
+      </manualTask>
+      <exclusiveGateway gatewayDirection="Converging" id="ExclusiveGateway_4" name="">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_17</incoming>
+         <incoming>SequenceFlow_8</incoming>
+         <outgoing>SequenceFlow_14</outgoing>
+      </exclusiveGateway>
+      <serviceTask completionQuantity="1" id="ServiceTask_4" implementation="##unspecified" isForCompensation="false" name="Waiting until arrives (handling system)" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_6</incoming>
+         <outgoing>SequenceFlow_7</outgoing>
+      </serviceTask>
+      <exclusiveGateway gatewayDirection="Diverging" id="ExclusiveGateway_2" name="Arrived after more than ten days?">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel ref="text_name" x="-24.0" y="-37.0"/>
+         </extensionElements>
+         <incoming>SequenceFlow_7</incoming>
+         <outgoing>SequenceFlow_17</outgoing>
+         <outgoing>SequenceFlow_9</outgoing>
+      </exclusiveGateway>
+      <manualTask completionQuantity="1" id="ManualTask_3" isForCompensation="false" name="Check if the whole order is ready for shipment" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_10</incoming>
+         <incoming>SequenceFlow_11</incoming>
+         <outgoing>SequenceFlow_12</outgoing>
+      </manualTask>
+      <exclusiveGateway gatewayDirection="Diverging" id="ExclusiveGateway_3" name="Order is ready for shipment?">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel ref="text_name" x="-23.0" y="-33.0"/>
+         </extensionElements>
+         <incoming>SequenceFlow_12</incoming>
+         <outgoing>SequenceFlow_16</outgoing>
+         <outgoing>SequenceFlow_20</outgoing>
+      </exclusiveGateway>
+      <parallelGateway gatewayDirection="Diverging" id="ParallelGateway_1" name="">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_20</incoming>
+         <outgoing>SequenceFlow_19</outgoing>
+         <outgoing>SequenceFlow_23</outgoing>
+      </parallelGateway>
+      <manualTask completionQuantity="1" id="ManualTask_6" isForCompensation="false" name="Courier is requested" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_19</incoming>
+         <outgoing>SequenceFlow_22</outgoing>
+      </manualTask>
+      <manualTask completionQuantity="1" id="ManualTask_4" isForCompensation="false" name="Packing the products" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_23</incoming>
+         <outgoing>SequenceFlow_21</outgoing>
+      </manualTask>
+      <parallelGateway gatewayDirection="Converging" id="ParallelGateway_2" name="">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_22</incoming>
+         <incoming>SequenceFlow_21</incoming>
+         <outgoing>SequenceFlow_18</outgoing>
+      </parallelGateway>
+      <manualTask completionQuantity="1" id="ManualTask_5" isForCompensation="false" name="Shipping the order" startQuantity="1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffcc"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+         <incoming>SequenceFlow_18</incoming>
+         <outgoing>SequenceFlow_13</outgoing>
+      </manualTask>
+      <endEvent id="EndEvent_1" name="Order was shipped">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff"/>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel align="left" ref="text_name" x="-11.0" y="31.0"/>
+         </extensionElements>
+         <incoming>SequenceFlow_13</incoming>
+      </endEvent>
+      <sequenceFlow id="SequenceFlow_17" isImmediate="true" name="No" sourceRef="ExclusiveGateway_2" targetRef="ExclusiveGateway_4">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel align="left" ref="text_name" valign="top" x="1032.0" y="428.0"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_16" isImmediate="true" name="No" sourceRef="ExclusiveGateway_3" targetRef="ExclusiveGateway_5">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel align="left" ref="text_name" valign="top" x="1625.0" y="325.0"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_15" isImmediate="true" name="" sourceRef="ExclusiveGateway_5" targetRef="ServiceTask_2">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_10" isImmediate="true" name="" sourceRef="ManualTask_1" targetRef="ManualTask_3">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_9" isImmediate="true" name="Yes" sourceRef="ExclusiveGateway_2" targetRef="ServiceTask_5">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel align="left" ref="text_name" valign="top" x="1068.0" y="388.0"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_7" isImmediate="true" name="" sourceRef="ServiceTask_4" targetRef="ExclusiveGateway_2">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_6" isImmediate="true" name="" sourceRef="ServiceTask_3" targetRef="ServiceTask_4">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_5" isImmediate="true" name="No" sourceRef="ExclusiveGateway_1" targetRef="ServiceTask_3">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel align="left" ref="text_name" valign="top" x="591.0" y="323.0"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_4" isImmediate="true" name="Yes" sourceRef="ExclusiveGateway_1" targetRef="ManualTask_1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel align="left" ref="text_name" valign="top" x="635.0" y="279.0"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_3" isImmediate="true" name="" sourceRef="ServiceTask_2" targetRef="ExclusiveGateway_1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_2" isImmediate="true" name="" sourceRef="ServiceTask_1" targetRef="ExclusiveGateway_5">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_1" isImmediate="true" name="" sourceRef="StartEvent_1" targetRef="ServiceTask_1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_8" isImmediate="true" name="" sourceRef="ServiceTask_5" targetRef="ExclusiveGateway_4">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_14" isImmediate="true" name="" sourceRef="ExclusiveGateway_4" targetRef="ManualTask_2">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_11" isImmediate="true" name="" sourceRef="ManualTask_2" targetRef="ManualTask_3">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_12" isImmediate="true" name="" sourceRef="ManualTask_3" targetRef="ExclusiveGateway_3">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_20" isImmediate="true" name="Yes" sourceRef="ExclusiveGateway_3" targetRef="ParallelGateway_1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+            <signavio:signavioLabel align="left" ref="text_name" valign="top" x="1640.0" y="279.0"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_19" isImmediate="true" name="" sourceRef="ParallelGateway_1" targetRef="ManualTask_6">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_23" isImmediate="true" name="" sourceRef="ParallelGateway_1" targetRef="ManualTask_4">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_22" isImmediate="true" name="" sourceRef="ManualTask_6" targetRef="ParallelGateway_2">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_21" isImmediate="true" name="" sourceRef="ManualTask_4" targetRef="ParallelGateway_2">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_18" isImmediate="true" name="" sourceRef="ParallelGateway_2" targetRef="ManualTask_5">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_13" isImmediate="true" name="" sourceRef="ManualTask_5" targetRef="EndEvent_1">
+         <extensionElements>
+            <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000"/>
+         </extensionElements>
+      </sequenceFlow>
+   </process>
+   <bpmndi:BPMNDiagram id="sid-5f4ef7b0-7155-4556-b711-c53adb5a8f9c">
+      <bpmndi:BPMNPlane bpmnElement="Process_1" id="sid-549c4b92-8240-4148-9c5c-e0a6c5304738">
+         <bpmndi:BPMNShape bpmnElement="StartEvent_1" id="StartEvent_1_gui">
+            <omgdc:Bounds height="30.0" width="30.0" x="15.0" y="284.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="11.0" width="107.4857177734375" x="-24.0" y="316.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ServiceTask_1" id="ServiceTask_1_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="165.0" y="259.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="12.0" width="60.17143249511719" x="184.9142837524414" y="291.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ServiceTask_2" id="ServiceTask_2_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="410.0" y="259.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="24.0" width="88.71429443359375" x="415.6428527832031" y="285.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ExclusiveGateway_1" id="ExclusiveGateway_1_gui" isMarkerVisible="true">
+            <omgdc:Bounds height="40.0" width="40.0" x="593.0" y="279.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="62.485713958740234" x="585.0" y="263.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ExclusiveGateway_5" id="ExclusiveGateway_5_gui" isMarkerVisible="true">
+            <omgdc:Bounds height="40.0" width="40.0" x="310.0" y="279.0"/>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ManualTask_1" id="ManualTask_1_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="700.0" y="259.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="36.0" width="73.28571319580078" x="713.3571434020996" y="279.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ServiceTask_3" id="ServiceTask_3_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="700.0" y="361.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="24.0" width="72.5142822265625" x="713.7428588867188" y="387.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ServiceTask_5" id="ServiceTask_5_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="1100.0" y="361.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="48.0" width="89.4857177734375" x="1105.2571411132812" y="375.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ManualTask_2" id="ManualTask_2_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="1350.0" y="361.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="36.0" width="91.028564453125" x="1354.4857177734375" y="381.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ExclusiveGateway_4" id="ExclusiveGateway_4_gui" isMarkerVisible="true">
+            <omgdc:Bounds height="40.0" width="40.0" x="1250.0" y="380.0"/>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ServiceTask_4" id="ServiceTask_4_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="860.0" y="361.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="36.0" width="90.25714111328125" x="864.8714294433594" y="381.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ExclusiveGateway_2" id="ExclusiveGateway_2_gui" isMarkerVisible="true">
+            <omgdc:Bounds height="40.0" width="40.0" x="1000.0" y="381.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="185.14285278320312" x="976.0" y="344.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ManualTask_3" id="ManualTask_3_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="1470.0" y="259.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="48.0" width="76.37142944335938" x="1481.8142852783203" y="273.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ExclusiveGateway_3" id="ExclusiveGateway_3_gui" isMarkerVisible="true">
+            <omgdc:Bounds height="40.0" width="40.0" x="1600.0" y="279.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="156.60000610351562" x="1577.0" y="246.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ParallelGateway_1" id="ParallelGateway_1_gui">
+            <omgdc:Bounds height="40.0" width="40.0" x="1680.0" y="279.0"/>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ManualTask_6" id="ManualTask_6_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="1770.0" y="259.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="24.0" width="54.77142333984375" x="1792.6142883300781" y="285.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ManualTask_4" id="ManualTask_4_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="1771.0" y="361.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="24.0" width="61.71428680419922" x="1790.1428565979004" y="387.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ParallelGateway_2" id="ParallelGateway_2_gui">
+            <omgdc:Bounds height="40.0" width="40.0" x="1910.0" y="279.0"/>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="ManualTask_5" id="ManualTask_5_gui">
+            <omgdc:Bounds height="80.0" width="100.0" x="2020.0" y="259.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+               <omgdc:Bounds height="24.0" width="68.65714263916016" x="2035.67142868042" y="285.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNShape bpmnElement="EndEvent_1" id="EndEvent_1_gui">
+            <omgdc:Bounds height="26.0" width="26.0" x="2165.0" y="284.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="11.0" width="93.34285736083984" x="2154.0" y="315.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNShape>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_17" id="SequenceFlow_17_gui">
+            <omgdi:waypoint x="1020.0" y="421.0"/>
+            <omgdi:waypoint x="1020.0" y="500.0"/>
+            <omgdi:waypoint x="1270.0" y="500.0"/>
+            <omgdi:waypoint x="1270.0" y="420.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="14.6571044921875" x="1032.0" y="428.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_16" id="SequenceFlow_16_gui">
+            <omgdi:waypoint x="1620.0" y="319.0"/>
+            <omgdi:waypoint x="1620.0" y="570.0"/>
+            <omgdi:waypoint x="330.0" y="570.0"/>
+            <omgdi:waypoint x="330.0" y="319.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="14.6571044921875" x="1625.0" y="325.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_15" id="SequenceFlow_15_gui">
+            <omgdi:waypoint x="350.0" y="299.0"/>
+            <omgdi:waypoint x="410.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_10" id="SequenceFlow_10_gui">
+            <omgdi:waypoint x="800.0" y="299.0"/>
+            <omgdi:waypoint x="1470.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_9" id="SequenceFlow_9_gui">
+            <omgdi:waypoint x="1040.0" y="401.0"/>
+            <omgdi:waypoint x="1100.0" y="401.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="19.2857666015625" x="1068.0" y="388.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_7" id="SequenceFlow_7_gui">
+            <omgdi:waypoint x="960.0" y="401.0"/>
+            <omgdi:waypoint x="1000.0" y="401.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_6" id="SequenceFlow_6_gui">
+            <omgdi:waypoint x="800.0" y="401.0"/>
+            <omgdi:waypoint x="860.0" y="401.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_5" id="SequenceFlow_5_gui">
+            <omgdi:waypoint x="613.0" y="319.0"/>
+            <omgdi:waypoint x="613.0" y="401.0"/>
+            <omgdi:waypoint x="700.0" y="401.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="14.65716552734375" x="591.0" y="323.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_4" id="SequenceFlow_4_gui">
+            <omgdi:waypoint x="633.0" y="299.0"/>
+            <omgdi:waypoint x="700.0" y="299.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="19.28570556640625" x="635.0" y="279.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_3" id="SequenceFlow_3_gui">
+            <omgdi:waypoint x="510.0" y="299.0"/>
+            <omgdi:waypoint x="593.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_2" id="SequenceFlow_2_gui">
+            <omgdi:waypoint x="265.0" y="299.0"/>
+            <omgdi:waypoint x="310.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_1" id="SequenceFlow_1_gui">
+            <omgdi:waypoint x="45.0" y="299.0"/>
+            <omgdi:waypoint x="165.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_8" id="SequenceFlow_8_gui">
+            <omgdi:waypoint x="1200.0" y="401.0"/>
+            <omgdi:waypoint x="1250.0" y="400.2857142857143"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_14" id="SequenceFlow_14_gui">
+            <omgdi:waypoint x="1290.0" y="400.25"/>
+            <omgdi:waypoint x="1350.0" y="401.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_11" id="SequenceFlow_11_gui">
+            <omgdi:waypoint x="1450.0" y="401.0"/>
+            <omgdi:waypoint x="1520.0" y="401.0"/>
+            <omgdi:waypoint x="1520.0" y="339.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_12" id="SequenceFlow_12_gui">
+            <omgdi:waypoint x="1570.0" y="299.0"/>
+            <omgdi:waypoint x="1600.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_20" id="SequenceFlow_20_gui">
+            <omgdi:waypoint x="1640.0" y="299.0"/>
+            <omgdi:waypoint x="1680.0" y="299.0"/>
+            <bpmndi:BPMNLabel labelStyle="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+               <omgdc:Bounds height="12.0" width="19.2857666015625" x="1640.0" y="279.0"/>
+            </bpmndi:BPMNLabel>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_19" id="SequenceFlow_19_gui">
+            <omgdi:waypoint x="1720.0" y="299.0"/>
+            <omgdi:waypoint x="1770.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_23" id="SequenceFlow_23_gui">
+            <omgdi:waypoint x="1700.0" y="319.0"/>
+            <omgdi:waypoint x="1700.0" y="401.0"/>
+            <omgdi:waypoint x="1771.0" y="401.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_22" id="SequenceFlow_22_gui">
+            <omgdi:waypoint x="1870.0" y="299.0"/>
+            <omgdi:waypoint x="1910.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_21" id="SequenceFlow_21_gui">
+            <omgdi:waypoint x="1871.0" y="401.0"/>
+            <omgdi:waypoint x="1930.0" y="401.0"/>
+            <omgdi:waypoint x="1930.0" y="319.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_18" id="SequenceFlow_18_gui">
+            <omgdi:waypoint x="1950.0" y="299.0"/>
+            <omgdi:waypoint x="2020.0" y="299.0"/>
+         </bpmndi:BPMNEdge>
+         <bpmndi:BPMNEdge bpmnElement="SequenceFlow_13" id="SequenceFlow_13_gui">
+            <omgdi:waypoint x="2120.0" y="299.0"/>
+            <omgdi:waypoint x="2165.0" y="297.44827586206895"/>
+         </bpmndi:BPMNEdge>
+      </bpmndi:BPMNPlane>
+      <bpmndi:BPMNLabelStyle id="sid-42e2e60f-31fb-4598-a891-6b32a01be2b8">
+         <omgdc:Font isBold="false" isItalic="false" isStrikeThrough="false" isUnderline="false" name="Arial" size="11.0"/>
+      </bpmndi:BPMNLabelStyle>
+      <bpmndi:BPMNLabelStyle id="sid-2e8fde21-3b01-45e7-a2aa-400d23bc4fe2">
+         <omgdc:Font isBold="false" isItalic="false" isStrikeThrough="false" isUnderline="false" name="Arial" size="12.0"/>
+      </bpmndi:BPMNLabelStyle>
+   </bpmndi:BPMNDiagram>
+</definitions>

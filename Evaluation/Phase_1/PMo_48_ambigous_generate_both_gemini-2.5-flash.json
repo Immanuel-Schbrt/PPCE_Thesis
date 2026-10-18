@@ -1,0 +1,151 @@
+{
+  "timestamp": "2026-06-29T10:58:55.271Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: App For Participating at the Vienna Night Run If you want to participate at the Vienna Night Run, you need to select a starting block first. After that, you train by running for 5km and measuring the time simultaneously. If you can do it in less than 25 minutes, you are good. If not, you need to train again and check until you have achieved this goal. After that, you can get your starting number. Depending on when your work day ends, you have to find out whether you can go there from home, or need to leave directly from work. Depending on the timing, you either go there from home or leave directly from work. While running at the Night Run, you run and drink at the same time. In the end, you receive your final running time.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The phrasing regarding the decision on how to travel to the Night Run is ambiguous. It's unclear if 'finding out' is a distinct activity or part of the decision-making process itself.",
+        "user_quote": "Depending on when your work day ends, you have to find out whether you can go there from home, or need to leave directly from work. Depending on the timing, you either go there from home or leave directly from work.",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The description 'run and drink at the same time' is ambiguous regarding whether these are two distinct parallel activities or a single combined activity.",
+        "user_quote": "While running at the Night Run, you run and drink at the same time.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If 'finding out' is misinterpreted (e.g., modeled as a task when it's part of the decision, or vice-versa), the process model will incorrectly represent the sequence and nature of activities, potentially adding an unnecessary task or omitting a crucial one.",
+        "inference_options": "It is difficult to infer the correct interpretation. 'Finding out' could be an active task (e.g., checking a schedule) or simply the cognitive process of making a choice. The subsequent sentence describes the outcomes, not the decision-making process itself.",
+        "user_competence": "The user, as a domain expert, knows whether 'finding out' involves a concrete action or is merely the moment of decision.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 2,
+        "potential_impact": "If 'run' and 'drink' are modeled as a single task when they are intended to be distinct parallel activities, or vice-versa, the model will not accurately reflect the concurrency and granularity of the process during the Night Run.",
+        "inference_options": "While 'at the same time' strongly suggests parallelism, BPMN allows for complex tasks that encompass multiple sub-activities. Without explicit clarification, the system might default to a single task, potentially losing important detail.",
+        "user_competence": "The user, as a domain expert, knows if these are truly separate, concurrent actions or a single combined activity.",
+        "severity_score": 0.6
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "Regarding the part where you decide how to get to the Night Run: Is 'finding out whether you can go there from home, or need to leave directly from work' a separate activity you perform, or is it simply the moment you make the decision about how to travel?",
+        "options": [
+          {
+            "recommended_answer": "It is a separate activity I perform before deciding.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "It is the moment I make the decision; there isn't a separate 'finding out' activity.",
+            "confidence": 0.6
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You mentioned 'While running at the Night Run, you run and drink at the same time.' Are 'running' and 'drinking' two distinct activities that happen simultaneously, or do you consider them as one combined activity during the Night Run?",
+        "options": [
+          {
+            "recommended_answer": "They are two distinct activities that happen at the same time.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "They are one combined activity.",
+            "confidence": 0.3
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The phrasing regarding the decision on how to travel to the Night Run is ambiguous. It's unclear if 'finding out' is a distinct activity or part of the decision-making process itself.",
+        "user_quote": "Depending on when your work day ends, you have to find out whether you can go there from home, or need to leave directly from work. Depending on the timing, you either go there from home or leave directly from work.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If 'finding out' is misinterpreted (e.g., modeled as a task when it's part of the decision, or vice-versa), the process model will incorrectly represent the sequence and nature of activities, potentially adding an unnecessary task or omitting a crucial one.",
+        "inference_options": "It is difficult to infer the correct interpretation. 'Finding out' could be an active task (e.g., checking a schedule) or simply the cognitive process of making a choice. The subsequent sentence describes the outcomes, not the decision-making process itself.",
+        "user_competence": "The user, as a domain expert, knows whether 'finding out' involves a concrete action or is merely the moment of decision.",
+        "severity_score": 0.7
+      },
+      "question": "Regarding the part where you decide how to get to the Night Run: Is 'finding out whether you can go there from home, or need to leave directly from work' a separate activity you perform, or is it simply the moment you make the decision about how to travel?",
+      "recommendations": [
+        {
+          "recommended_answer": "It is the moment I make the decision; there isn't a separate 'finding out' activity.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "It is a separate activity I perform before deciding.",
+          "confidence": 0.4
+        }
+      ],
+      "answer": "It is a separate activity I perform before deciding.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The description 'run and drink at the same time' is ambiguous regarding whether these are two distinct parallel activities or a single combined activity.",
+        "user_quote": "While running at the Night Run, you run and drink at the same time.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If 'run' and 'drink' are modeled as a single task when they are intended to be distinct parallel activities, or vice-versa, the model will not accurately reflect the concurrency and granularity of the process during the Night Run.",
+        "inference_options": "While 'at the same time' strongly suggests parallelism, BPMN allows for complex tasks that encompass multiple sub-activities. Without explicit clarification, the system might default to a single task, potentially losing important detail.",
+        "user_competence": "The user, as a domain expert, knows if these are truly separate, concurrent actions or a single combined activity.",
+        "severity_score": 0.6
+      },
+      "question": "You mentioned 'While running at the Night Run, you run and drink at the same time.' Are 'running' and 'drinking' two distinct activities that happen simultaneously, or do you consider them as one combined activity during the Night Run?",
+      "recommendations": [
+        {
+          "recommended_answer": "They are two distinct activities that happen at the same time.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "They are one combined activity.",
+          "confidence": 0.3
+        }
+      ],
+      "answer": "They are two distinct activities that happen at the same time.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train and Measure Time)\n2:task:(Train and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Time < 25 min| 4:task:(Obtain Starting Number)\n3:exclusivegateway:{x} --> |Time >= 25 min| 2:task:(Train and Measure Time)\n4:task:(Obtain Starting Number) --> 5:task:(Determine Travel Method)\n5:task:(Determine Travel Method) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Travel from Home| 7:task:(Travel from Home)\n6:exclusivegateway:{x} --> |Leave from Work| 8:task:(Leave Directly from Work)\n7:task:(Travel from Home) --> 9:exclusivegateway:{x}\n8:task:(Leave Directly from Work) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Run)\n10:parallelgateway:{AND} --> 12:task:(Drink)\n11:task:(Run) --> 13:parallelgateway:{AND}\n12:task:(Drink) --> 13:parallelgateway:{AND}\n13:parallelgateway:{AND} --> 14:task:(Receive Final Running Time)\n14:task:(Receive Final Running Time) --> 15:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Time &gt;= 25 min\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Obtain Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Determine Travel Method</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e2\">\n    <alternative condition=\"Travel from Home\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Travel from Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Leave from Work\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Leave Directly from Work</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"10\" eid=\"e5\">\n    <parallel_branch eid=\"e6\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Drink</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Receive Final Running Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "Title: App For Participating at the Vienna Night Run\nTo participate in the Vienna Night Run, first select a starting block. After selecting a starting block, train by running 5km and simultaneously measuring your time. If the time is not less than 25 minutes, you must train again and check your time until this goal is achieved. Once the training goal is met, obtain your starting number. Next, determine whether you can travel to the Night Run from home or if you need to leave directly from work, based on your workday's end time. After determining this, either travel from home or leave directly from work, depending on the timing. During the Night Run, you will perform two distinct activities in parallel: run and drink. Finally, receive your final running time.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 107.37,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> 3:task:(Train 5km and Measure Time)\n3:task:(Train 5km and Measure Time) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Time < 25 min| 5:task:(Get Starting Number)\n4:exclusivegateway:{x} --> |Time >= 25 min| 2:exclusivegateway:{x}\n5:task:(Get Starting Number) --> 6:task:(Find Out Travel Option)\n",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"post_test\" condition=\"true\" eid=\"e1\">\n    <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n      <parameters>\n        <label>Train 5km and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Find Out Travel Option</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 126.25
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train and Measure Time)\n2:task:(Train and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Time < 25 min| 4:task:(Obtain Starting Number)\n3:exclusivegateway:{x} --> |Time >= 25 min| 2:task:(Train and Measure Time)\n4:task:(Obtain Starting Number) --> 5:task:(Determine Travel Method)\n5:task:(Determine Travel Method) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Travel from Home| 7:task:(Travel from Home)\n6:exclusivegateway:{x} --> |Leave from Work| 8:task:(Leave Directly from Work)\n7:task:(Travel from Home) --> 9:exclusivegateway:{x}\n8:task:(Leave Directly from Work) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Run)\n10:parallelgateway:{AND} --> 12:task:(Drink)\n11:task:(Run) --> 13:parallelgateway:{AND}\n12:task:(Drink) --> 13:parallelgateway:{AND}\n13:parallelgateway:{AND} --> 14:task:(Receive Final Running Time)\n14:task:(Receive Final Running Time) --> 15:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Time &gt;= 25 min\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Obtain Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Determine Travel Method</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e2\">\n    <alternative condition=\"Travel from Home\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Travel from Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Leave from Work\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Leave Directly from Work</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"10\" eid=\"e5\">\n    <parallel_branch eid=\"e6\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Drink</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Receive Final Running Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "Title: App For Participating at the Vienna Night Run\nTo participate in the Vienna Night Run, first select a starting block. After selecting a starting block, train by running 5km and simultaneously measuring your time. If the time is not less than 25 minutes, you must train again and check your time until this goal is achieved. Once the training goal is met, obtain your starting number. Next, determine whether you can travel to the Night Run from home or if you need to leave directly from work, based on your workday's end time. After determining this, either travel from home or leave directly from work, depending on the timing. During the Night Run, you will perform two distinct activities in parallel: run and drink. Finally, receive your final running time.",
+    "time_to_completion_seconds": 128.79
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train and Measure Time)\n2:task:(Train and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Time < 25 min| 4:task:(Obtain Starting Number)\n3:exclusivegateway:{x} --> |Time >= 25 min| 2:task:(Train and Measure Time)\n4:task:(Obtain Starting Number) --> 5:task:(Determine Travel Method)\n5:task:(Determine Travel Method) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Travel from Home| 7:task:(Travel from Home)\n6:exclusivegateway:{x} --> |Leave from Work| 8:task:(Leave Directly from Work)\n7:task:(Travel from Home) --> 9:exclusivegateway:{x}\n8:task:(Leave Directly from Work) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Run)\n10:parallelgateway:{AND} --> 12:task:(Drink)\n11:task:(Run) --> 13:parallelgateway:{AND}\n12:task:(Drink) --> 13:parallelgateway:{AND}\n13:parallelgateway:{AND} --> 14:task:(Receive Final Running Time)\n14:task:(Receive Final Running Time) --> 15:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Time &gt;= 25 min\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Obtain Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Determine Travel Method</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e2\">\n    <alternative condition=\"Travel from Home\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Travel from Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Leave from Work\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Leave Directly from Work</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"10\" eid=\"e5\">\n    <parallel_branch eid=\"e6\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Drink</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Receive Final Running Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> 3:task:(Train 5km and Measure Time)\n3:task:(Train 5km and Measure Time) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Time < 25 min| 5:task:(Get Starting Number)\n4:exclusivegateway:{x} --> |Time >= 25 min| 2:exclusivegateway:{x}\n5:task:(Get Starting Number) --> 6:task:(Find Out Travel Option)\n",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"post_test\" condition=\"true\" eid=\"e1\">\n    <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n      <parameters>\n        <label>Train 5km and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Find Out Travel Option</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

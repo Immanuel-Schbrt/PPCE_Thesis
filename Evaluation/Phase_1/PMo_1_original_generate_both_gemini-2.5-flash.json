@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-06-30T15:31:31.027Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins when a potential customer inquires about a product or service. Sales staff or customer support collects relevant information and addresses any concerns or questions, at the same time. If the customer is interested, they are guided through selecting the appropriate product or service. Else, the process ends. Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement. The order is then recorded in the system, and the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The phrase 'at the same time' indicates parallel tasks, but it's not explicitly stated if both tasks must be completed before proceeding, or if they can proceed independently. Also, the merge point for these parallel paths before the next decision is not clear.",
+        "user_quote": "Sales staff or customer support collects relevant information and addresses any concerns or questions, at the same time.",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The process describes what happens 'after approval from the customer' for the quote, but it doesn't specify what happens if the customer does not approve the quote. This leaves an incomplete decision path.",
+        "user_quote": "Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The use of 'and' in 'The order is then recorded in the system, and the customer receives confirmation of their order' could imply sequential or parallel execution for these two tasks.",
+        "user_quote": "The order is then recorded in the system, and the customer receives confirmation of their order.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If not clarified, the model might incorrectly represent the concurrency of these tasks (e.g., sequential instead of parallel) or omit the necessary merge point, leading to an invalid or inaccurate process flow.",
+        "inference_options": "It can be inferred that the tasks are parallel, but the exact merge condition (do both have to finish?) is not clear. Therefore, inference options are low for the merge condition.",
+        "user_competence": "The user, as a domain expert, can clarify whether both tasks must be completed before the process can move forward.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 2,
+        "potential_impact": "The model will have an incomplete decision gateway, leading to an invalid or inaccurate process flow that doesn't account for a common business scenario (quote rejection).",
+        "inference_options": "There is no information in the input to infer the alternative path if the quote is not approved.",
+        "user_competence": "The user, as a domain expert, knows what happens in their business process if a quote is rejected.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 3,
+        "potential_impact": "The model might incorrectly represent the order or concurrency of these two tasks, leading to an inaccurate process flow.",
+        "inference_options": "The word 'then' suggests sequential, but 'and' could imply parallel. It is ambiguous, making inference difficult.",
+        "user_competence": "The user, as a domain expert, knows if these steps happen one after another or simultaneously.",
+        "severity_score": 0.6
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "Regarding the collection of information and addressing concerns, do both 'collects relevant information' and 'addresses any concerns or questions' need to be fully completed before the process can move forward to check if the customer is interested?",
+        "options": [
+          {
+            "recommended_answer": "Yes, both must be completed.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "No, they can proceed independently, and the process moves forward as soon as one is done.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You mentioned that 'after approval from the customer, the process moves to order placement'. What happens if the customer does not approve the quote?",
+        "options": [
+          {
+            "recommended_answer": "The process ends.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The sales representative revises the quote.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The customer is contacted for clarification.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "You stated, 'The order is then recorded in the system, and the customer receives confirmation of their order.' Do these two actions, 'recorded in the system' and 'receives confirmation', happen one after the other, or can they happen at the same time?",
+        "options": [
+          {
+            "recommended_answer": "They happen one after the other.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "They can happen at the same time.",
+            "confidence": 0.4
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 2,
+        "description": "The process describes what happens 'after approval from the customer' for the quote, but it doesn't specify what happens if the customer does not approve the quote. This leaves an incomplete decision path.",
+        "user_quote": "Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "The model will have an incomplete decision gateway, leading to an invalid or inaccurate process flow that doesn't account for a common business scenario (quote rejection).",
+        "inference_options": "There is no information in the input to infer the alternative path if the quote is not approved.",
+        "user_competence": "The user, as a domain expert, knows what happens in their business process if a quote is rejected.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned that 'after approval from the customer, the process moves to order placement'. What happens if the customer does not approve the quote?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process ends.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The sales representative revises the quote.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The customer is contacted for clarification.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "The process ends.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The phrase 'at the same time' indicates parallel tasks, but it's not explicitly stated if both tasks must be completed before proceeding, or if they can proceed independently. Also, the merge point for these parallel paths before the next decision is not clear.",
+        "user_quote": "Sales staff or customer support collects relevant information and addresses any concerns or questions, at the same time.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If not clarified, the model might incorrectly represent the concurrency of these tasks (e.g., sequential instead of parallel) or omit the necessary merge point, leading to an invalid or inaccurate process flow.",
+        "inference_options": "It can be inferred that the tasks are parallel, but the exact merge condition (do both have to finish?) is not clear. Therefore, inference options are low for the merge condition.",
+        "user_competence": "The user, as a domain expert, can clarify whether both tasks must be completed before the process can move forward.",
+        "severity_score": 0.7
+      },
+      "question": "Regarding the collection of information and addressing concerns, do both 'collects relevant information' and 'addresses any concerns or questions' need to be fully completed before the process can move forward to check if the customer is interested?",
+      "recommendations": [
+        {
+          "recommended_answer": "Yes, both must be completed.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "No, they can proceed independently, and the process moves forward as soon as one is done.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Yes, both must be completed.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The use of 'and' in 'The order is then recorded in the system, and the customer receives confirmation of their order' could imply sequential or parallel execution for these two tasks.",
+        "user_quote": "The order is then recorded in the system, and the customer receives confirmation of their order.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "The model might incorrectly represent the order or concurrency of these two tasks, leading to an inaccurate process flow.",
+        "inference_options": "The word 'then' suggests sequential, but 'and' could imply parallel. It is ambiguous, making inference difficult.",
+        "user_competence": "The user, as a domain expert, knows if these steps happen one after another or simultaneously.",
+        "severity_score": 0.6
+      },
+      "question": "You stated, 'The order is then recorded in the system, and the customer receives confirmation of their order.' Do these two actions, 'recorded in the system' and 'receives confirmation', happen one after the other, or can they happen at the same time?",
+      "recommendations": [
+        {
+          "recommended_answer": "They happen one after the other.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "They can happen at the same time.",
+          "confidence": 0.4
+        }
+      ],
+      "answer": "They happen one after the other.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns/Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns/Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Product/Service Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 7:task:(",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns/Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Interested\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Product/Service Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Customer Not Interested\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label/>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "This process begins when a potential customer inquires about a product or service. Sales staff or customer support performs two tasks in parallel: collecting relevant information and addressing any concerns or questions. Both of these tasks must be completed.\n\nAfter these tasks are completed, a decision is made based on customer interest. If the customer is interested, they are guided through selecting the appropriate product or service. Otherwise, the process ends.\n\nNext, the sales representative provides a quote. A decision is then made based on the customer's approval of the quote. If the customer approves the quote, the process moves to order placement. If the customer does not approve the quote, the process ends.\n\nWhen the process moves to order placement, the order is recorded in the system. After the order is recorded, the customer receives confirmation of their order. The process ends when the order has been successfully placed and confirmed.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 99.2,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns or Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns or Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Customer through Product Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 7:endevent:(((endevent)))\n6:task:(Guide Customer through Product Selection) --> 8:task:(Provide Quote)\n8:task:(Provide Quote) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |Quote Approved| 10:task:(Record Order in System)\n9:exclusivegateway:{x} --> |Quote Not Approved| 7:endevent:(((endevent)))\n10:task:(Record Order in System) --> 11:task:(Send Order Confirmation)\n11:task:(Send Order Confirmation) --> 12:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns or Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Not Interested\" eid=\"e9\" language=\"text/x-ruby\"/>\n    <otherwise eid=\"e5\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Customer through Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Provide Quote</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"9\" eid=\"e6\">\n        <alternative condition=\"Quote Approved\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Record Order in System</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Send Order Confirmation</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Quote Not Approved\" eid=\"e8\" language=\"text/x-ruby\"/>\n      </choose>\n    </otherwise>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 123.45
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns/Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns/Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Product/Service Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 7:task:(",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns/Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Interested\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Product/Service Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Customer Not Interested\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label/>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "rewritten_description": "This process begins when a potential customer inquires about a product or service. Sales staff or customer support performs two tasks in parallel: collecting relevant information and addressing any concerns or questions. Both of these tasks must be completed.\n\nAfter these tasks are completed, a decision is made based on customer interest. If the customer is interested, they are guided through selecting the appropriate product or service. Otherwise, the process ends.\n\nNext, the sales representative provides a quote. A decision is then made based on the customer's approval of the quote. If the customer approves the quote, the process moves to order placement. If the customer does not approve the quote, the process ends.\n\nWhen the process moves to order placement, the order is recorded in the system. After the order is recorded, the customer receives confirmation of their order. The process ends when the order has been successfully placed and confirmed.",
+    "time_to_completion_seconds": 125.6
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns/Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns/Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Product/Service Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 7:task:(",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns/Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Interested\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Product/Service Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Customer Not Interested\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label/>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns or Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns or Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Customer through Product Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 7:endevent:(((endevent)))\n6:task:(Guide Customer through Product Selection) --> 8:task:(Provide Quote)\n8:task:(Provide Quote) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |Quote Approved| 10:task:(Record Order in System)\n9:exclusivegateway:{x} --> |Quote Not Approved| 7:endevent:(((endevent)))\n10:task:(Record Order in System) --> 11:task:(Send Order Confirmation)\n11:task:(Send Order Confirmation) --> 12:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns or Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Not Interested\" eid=\"e9\" language=\"text/x-ruby\"/>\n    <otherwise eid=\"e5\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Customer through Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Provide Quote</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"9\" eid=\"e6\">\n        <alternative condition=\"Quote Approved\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Record Order in System</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Send Order Confirmation</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Quote Not Approved\" eid=\"e8\" language=\"text/x-ruby\"/>\n      </choose>\n    </otherwise>\n  </choose>\n</description>\n"
+}

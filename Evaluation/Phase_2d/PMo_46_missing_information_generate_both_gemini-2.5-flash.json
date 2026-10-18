@@ -1,0 +1,311 @@
+{
+  "timestamp": "2026-07-02T13:17:56.333Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Storage management First, the order is read from the automatic order management system. Then, it's checked if the first product from the order is in stock. If it's in stock then it's withdrawn from the warehouse. Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler. After the ordered product has arrived it's registered in the stock management system. Finally, it's checked if the whole order is ready for shipment. If the order is ready for shipment, a courier is requested and the products are packed simultaneously and finally shipped. If it isn't then the next product from the order is selected and the process starts again with checking if this order is in stock or not.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The process flow for when a product is not in stock is not explicitly defined. While subsequent sentences imply a path where the product needs to arrive, the initial decision point lacks a clear 'not in stock' branch.",
+        "user_quote": "Then, it's checked if the first product from the order is in stock. If it's in stock then it's withdrawn from the warehouse.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The process flow after a delivery delay penalty is demanded is unclear. It's not specified what happens next in the process.",
+        "user_quote": "Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The process flow for when a product arrives within 10 days (i.e., no penalty is demanded) is not explicitly stated.",
+        "user_quote": "Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler.",
+        "category": "MI"
+      },
+      {
+        "id": 4,
+        "description": "It is ambiguous whether the task 'registered in the stock management system' applies to all products (both in-stock and out-of-stock) or only to products that were out of stock and had to arrive.",
+        "user_quote": "After the ordered product has arrived it's registered in the stock management system.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "Without clarifying this, the model would be incomplete, lacking a crucial branch for a common scenario. The system might incorrectly assume a single path or misinterpret subsequent steps.",
+        "inference_options": "Some inference is possible (product needs to arrive), but the exact sequence and tasks for this path are not fully specified from the decision point.",
+        "user_competence": "The user, as a domain expert, would know the exact procedure for handling out-of-stock products.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "The process flow would be left hanging after the penalty, leading to an incomplete or logically flawed model. It's critical to know if the process continues, ends, or takes another specific action.",
+        "inference_options": "There is no information in the text to infer what happens after the penalty is demanded.",
+        "user_competence": "The user, as a domain expert, would know the subsequent steps in the business process after a penalty is issued.",
+        "severity_score": 0.95
+      },
+      {
+        "id": 3,
+        "potential_impact": "The model might incorrectly apply the penalty path or miss a distinct, simpler path for products that arrive promptly. This could misrepresent the actual business process.",
+        "inference_options": "It's reasonable to infer that if no penalty is demanded, the process proceeds to the next logical step (e.g., registration). However, this is an inference, not an explicit statement.",
+        "user_competence": "The user, as a domain expert, would know the specific steps taken when a product arrives within the expected timeframe.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 4,
+        "potential_impact": "Incorrectly placing this task (e.g., applying it universally when it's specific, or vice-versa) would misrepresent the actual process flow and the scope of the task.",
+        "inference_options": "Given its placement after the 'Note' about product arrival, it's more likely to apply to products that had to arrive. However, it's not explicitly stated that products withdrawn from stock are not registered here.",
+        "user_competence": "The user, as a domain expert, would know precisely when and for which products this registration step occurs.",
+        "severity_score": 0.6
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned that if a product is in stock, it's withdrawn from the warehouse. What happens if the first product from the order is *not* in stock?",
+        "options": [
+          {
+            "recommended_answer": "The process waits for the product to arrive.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The order is cancelled.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "An alternative product is selected.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "The process ends.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You stated that if it was necessary to wait more than 10 days for the product's arrival, a delivery delay penalty is demanded. What happens in the process immediately after this penalty is demanded?",
+        "options": [
+          {
+            "recommended_answer": "The process continues to wait for the product to arrive.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "The process ends for this product/order.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The order is cancelled.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "Another action is taken (e.g., contacting the customer).",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "You mentioned a penalty is demanded if waiting for a product's arrival takes more than 10 days. What happens if the product arrives within 10 days (i.e., no penalty is demanded)?",
+        "options": [
+          {
+            "recommended_answer": "The product is registered in the stock management system.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The process waits for other products in the order.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "The process ends for this product.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "You mentioned that 'After the ordered product has arrived it's registered in the stock management system.' Does this registration step apply to all products, or only to those that were out of stock and had to arrive?",
+        "options": [
+          {
+            "recommended_answer": "It applies to all products, regardless of whether they were in stock or had to arrive.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "It only applies to products that were out of stock and had to arrive.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "Products that were in stock and withdrawn are registered in a different system.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 2,
+        "description": "The process flow after a delivery delay penalty is demanded is unclear. It's not specified what happens next in the process.",
+        "user_quote": "Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "The process flow would be left hanging after the penalty, leading to an incomplete or logically flawed model. It's critical to know if the process continues, ends, or takes another specific action.",
+        "inference_options": "There is no information in the text to infer what happens after the penalty is demanded.",
+        "user_competence": "The user, as a domain expert, would know the subsequent steps in the business process after a penalty is issued.",
+        "severity_score": 0.95
+      },
+      "question": "You stated that if it was necessary to wait more than 10 days for the product's arrival, a delivery delay penalty is demanded. What happens in the process immediately after this penalty is demanded?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process continues to wait for the product to arrive.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "The process ends for this product/order.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The order is cancelled.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "Another action is taken (e.g., contacting the customer).",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process continues to wait for the product to arrive.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The process flow for when a product is not in stock is not explicitly defined. While subsequent sentences imply a path where the product needs to arrive, the initial decision point lacks a clear 'not in stock' branch.",
+        "user_quote": "Then, it's checked if the first product from the order is in stock. If it's in stock then it's withdrawn from the warehouse.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "Without clarifying this, the model would be incomplete, lacking a crucial branch for a common scenario. The system might incorrectly assume a single path or misinterpret subsequent steps.",
+        "inference_options": "Some inference is possible (product needs to arrive), but the exact sequence and tasks for this path are not fully specified from the decision point.",
+        "user_competence": "The user, as a domain expert, would know the exact procedure for handling out-of-stock products.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned that if a product is in stock, it's withdrawn from the warehouse. What happens if the first product from the order is *not* in stock?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process waits for the product to arrive.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The order is cancelled.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "An alternative product is selected.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "The process ends.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "it's reordered from the wholesaler",
+      "resolution_method": "user_freetext"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The process flow for when a product arrives within 10 days (i.e., no penalty is demanded) is not explicitly stated.",
+        "user_quote": "Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "The model might incorrectly apply the penalty path or miss a distinct, simpler path for products that arrive promptly. This could misrepresent the actual business process.",
+        "inference_options": "It's reasonable to infer that if no penalty is demanded, the process proceeds to the next logical step (e.g., registration). However, this is an inference, not an explicit statement.",
+        "user_competence": "The user, as a domain expert, would know the specific steps taken when a product arrives within the expected timeframe.",
+        "severity_score": 0.7
+      },
+      "question": "You mentioned a penalty is demanded if waiting for a product's arrival takes more than 10 days. What happens if the product arrives within 10 days (i.e., no penalty is demanded)?",
+      "recommendations": [
+        {
+          "recommended_answer": "The product is registered in the stock management system.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The process waits for other products in the order.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "The process ends for this product.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The product is registered in the stock management system.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 4,
+        "description": "It is ambiguous whether the task 'registered in the stock management system' applies to all products (both in-stock and out-of-stock) or only to products that were out of stock and had to arrive.",
+        "user_quote": "After the ordered product has arrived it's registered in the stock management system.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "Incorrectly placing this task (e.g., applying it universally when it's specific, or vice-versa) would misrepresent the actual process flow and the scope of the task.",
+        "inference_options": "Given its placement after the 'Note' about product arrival, it's more likely to apply to products that had to arrive. However, it's not explicitly stated that products withdrawn from stock are not registered here.",
+        "user_competence": "The user, as a domain expert, would know precisely when and for which products this registration step occurs.",
+        "severity_score": 0.6
+      },
+      "question": "You mentioned that 'After the ordered product has arrived it's registered in the stock management system.' Does this registration step apply to all products, or only to those that were out of stock and had to arrive?",
+      "recommendations": [
+        {
+          "recommended_answer": "It only applies to products that were out of stock and had to arrive.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "It applies to all products, regardless of whether they were in stock or had to arrive.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "Products that were in stock and withdrawn are registered in a different system.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "It only applies to products that were out of stock and had to arrive.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order)\n1:task:(Read Order) --> 2:task:(Initialize Product Loop)\n2:task:(Initialize Product Loop) --> 3:task:(Select Next Product)\n3:task:(Select Next Product) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |More Products| 5:task:(Check Product Stock)\n5:task:(Check Product Stock) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |In Stock| 7:task:(Withdraw Product from Warehouse)\n7:task:(Withdraw Product from Warehouse) --> 15:exclusive",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Product Loop</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Check Product Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Withdraw Product from Warehouse</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "The storage management process begins by reading the order from the automatic order management system.\n\nFor each product specified in the order, a check is performed to determine if it is in stock.\nIf the product is in stock, it is immediately withdrawn from the warehouse.\nIf the product is not in stock, it is reordered from the wholesaler. The process then waits for the reordered product to arrive.\nDuring this waiting period, if the product's arrival takes more than 10 days, a delivery delay penalty is automatically demanded from the wholesaler. Regardless of whether a penalty was demanded, the process continues to wait for the product to arrive.\nOnce the reordered product has arrived, it is registered in the stock management system. This registration task applies exclusively to products that were initially out of stock and subsequently arrived.\n\nAfter a product has been either withdrawn from the warehouse or has arrived and been registered, a check is performed to determine if the entire order is ready for shipment.\nIf the order is not yet ready for shipment, the next product from the order is selected, and the process loops back to check its stock status.\nIf the entire order is ready for shipment, a courier is requested, and the products are packed in parallel. Following these actions, the products are shipped.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 122.77,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order)\n1:task:(Read Order) --> 2:task:(Initialize Order Status)\n2:task:(Initialize Order Status) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Order Not Ready| 4:task:(Select Next Product)\n4:task:(Select Next Product) --> 5:task:(Check Product in Stock)\n5:task:(Check Product in Stock) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |In Stock| 7:task:(Withdraw Product from Warehouse)\n7:task:(Withdraw Product from Warehouse) --> 14:",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Order Status</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Check Product in Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Withdraw Product from Warehouse</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 139.62
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order)\n1:task:(Read Order) --> 2:task:(Initialize Product Loop)\n2:task:(Initialize Product Loop) --> 3:task:(Select Next Product)\n3:task:(Select Next Product) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |More Products| 5:task:(Check Product Stock)\n5:task:(Check Product Stock) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |In Stock| 7:task:(Withdraw Product from Warehouse)\n7:task:(Withdraw Product from Warehouse) --> 15:exclusive",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Product Loop</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Check Product Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Withdraw Product from Warehouse</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "The storage management process begins by reading the order from the automatic order management system.\n\nFor each product specified in the order, a check is performed to determine if it is in stock.\nIf the product is in stock, it is immediately withdrawn from the warehouse.\nIf the product is not in stock, it is reordered from the wholesaler. The process then waits for the reordered product to arrive.\nDuring this waiting period, if the product's arrival takes more than 10 days, a delivery delay penalty is automatically demanded from the wholesaler. Regardless of whether a penalty was demanded, the process continues to wait for the product to arrive.\nOnce the reordered product has arrived, it is registered in the stock management system. This registration task applies exclusively to products that were initially out of stock and subsequently arrived.\n\nAfter a product has been either withdrawn from the warehouse or has arrived and been registered, a check is performed to determine if the entire order is ready for shipment.\nIf the order is not yet ready for shipment, the next product from the order is selected, and the process loops back to check its stock status.\nIf the entire order is ready for shipment, a courier is requested, and the products are packed in parallel. Following these actions, the products are shipped.",
+    "time_to_completion_seconds": 157.49
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order)\n1:task:(Read Order) --> 2:task:(Initialize Product Loop)\n2:task:(Initialize Product Loop) --> 3:task:(Select Next Product)\n3:task:(Select Next Product) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |More Products| 5:task:(Check Product Stock)\n5:task:(Check Product Stock) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |In Stock| 7:task:(Withdraw Product from Warehouse)\n7:task:(Withdraw Product from Warehouse) --> 15:exclusive",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Product Loop</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Check Product Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Withdraw Product from Warehouse</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order)\n1:task:(Read Order) --> 2:task:(Initialize Order Status)\n2:task:(Initialize Order Status) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Order Not Ready| 4:task:(Select Next Product)\n4:task:(Select Next Product) --> 5:task:(Check Product in Stock)\n5:task:(Check Product in Stock) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |In Stock| 7:task:(Withdraw Product from Warehouse)\n7:task:(Withdraw Product from Warehouse) --> 14:",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Order Status</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Check Product in Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Withdraw Product from Warehouse</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

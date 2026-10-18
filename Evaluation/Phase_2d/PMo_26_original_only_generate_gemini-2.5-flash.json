@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-03T07:30:33.952Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Becoming A Parent Create a process that support in planning, taking and extending a maternity leave. * Fetch information about potential models (months duration, split between parents) * Collect relevant information about financial support * Let parent select model * Decide if to apply for financial support and act on the decision * Prepare necessary documents * Notify Social Security and employer in time * Check necessary information from companies is gathered * Maybe prepare necessary documents again * Start leave * At the end of the period let parent decide about extension and gather more information",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Fetch Leave Models Info)\n1:parallelgateway:{AND} --> 3:task:(Collect Financial Support Info)\n2:task:(Fetch Leave Models Info) --> 4:parallelgateway:{AND}\n3:task:(Collect Financial Support Info) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:task:(Select Leave Model)\n5:task:(Select Leave Model) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Apply for Financial Support| 7:task:(Apply for Financial",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Fetch Leave Models Info</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Collect Financial Support Info</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Select Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Apply for Financial</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 18.5,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

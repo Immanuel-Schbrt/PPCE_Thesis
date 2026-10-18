@@ -1,0 +1,175 @@
+{
+  "timestamp": "2026-07-04T07:55:24.583Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0.86,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins when an employee or customer reports an incident, such as a technical issue or workplace safety concern. The report is logged into a tracking system and assigned to the appropriate team for investigation. The team gathers necessary information, identifies the cause of the incident, gathers necessary information, gathers necessary information, identifies the cause of the incident, identifies the cause of the incident,and proposes corrective actions. The solution is implemented through some of fixes, staff training, and policy updates. After the incident is resolved, a follow-up occurs to ensure that the issue won't recur. The process ends when all stakeholders have been notified with the report, and the incident report is closed.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "It is unclear whether 'fixes', 'staff training', and 'policy updates' are always performed together, or if a selection is made from these options when implementing the solution. This impacts the process flow logic.",
+        "user_quote": "The solution is implemented through some of fixes, staff training, and policy updates.",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The temporal sequence and dependencies between the 'follow-up', 'notifying stakeholders', and 'closing the incident report' tasks are not clearly defined. Also, the exact point at which the incident is considered 'resolved' is vague.",
+        "user_quote": "After the incident is resolved, a follow-up occurs to ensure that the issue won't recur. The process ends when all stakeholders have been notified with the report, and the incident report is closed.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If the system incorrectly assumes an 'AND' gateway (all options always performed) when an 'XOR' or 'OR' gateway (a selection is made) is intended, or vice-versa, the generated process model will fundamentally misrepresent the decision logic and flow of the solution implementation.",
+        "inference_options": "The phrase 'some of' is inherently ambiguous and does not provide sufficient context to infer whether all options are always performed, or if a choice is made. Without further input, any assumption would be speculative.",
+        "user_competence": "The user, as a domain expert, will know precisely how solutions are implemented in their process, including whether all listed actions are mandatory or if a selection is made based on specific criteria.",
+        "severity_score": 0.95
+      },
+      {
+        "id": 2,
+        "potential_impact": "The lack of a clear sequence for the final tasks ('follow-up', 'notifying stakeholders', 'closing incident report') could lead to an incorrect process flow, potentially misplacing tasks, or omitting necessary gateways (e.g., parallel gateways if tasks can occur concurrently). The vague definition of 'resolved' could also lead to incorrect task ordering.",
+        "inference_options": "While 'After the incident is resolved' most logically refers to the completion of the solution implementation, the exact order or parallelism of the subsequent 'follow-up', 'notifying stakeholders', and 'closing incident report' tasks cannot be reliably inferred from the current description.",
+        "user_competence": "The user, as a domain expert, has direct knowledge of the precise order and dependencies of these final steps in their incident resolution process.",
+        "severity_score": 0.9
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "When implementing the solution, are 'fixes', 'staff training', and 'policy updates' always carried out, or is a selection made from these options?",
+        "options": [
+          {
+            "recommended_answer": "All three (fixes, staff training, and policy updates) are always carried out.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "Only one of these options (fixes, staff training, or policy updates) is chosen and carried out.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "One or more of these options (fixes, staff training, or policy updates) can be chosen and carried out, depending on the situation.",
+            "confidence": 0.3
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "Could you clarify the sequence of the final steps? Specifically, when does the 'follow-up' occur relative to 'notifying stakeholders' and 'closing the incident report'?",
+        "options": [
+          {
+            "recommended_answer": "The follow-up occurs first, then stakeholders are notified, and finally the incident report is closed.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "Stakeholders are notified and the incident report is closed after the follow-up is completed.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "Notifying stakeholders and closing the incident report happen in parallel, and both must be completed after the follow-up.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The follow-up, notifying stakeholders, and closing the incident report can happen in any order, or in parallel, as long as all are completed before the process ends.",
+            "confidence": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "It is unclear whether 'fixes', 'staff training', and 'policy updates' are always performed together, or if a selection is made from these options when implementing the solution. This impacts the process flow logic.",
+        "user_quote": "The solution is implemented through some of fixes, staff training, and policy updates.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If the system incorrectly assumes an 'AND' gateway (all options always performed) when an 'XOR' or 'OR' gateway (a selection is made) is intended, or vice-versa, the generated process model will fundamentally misrepresent the decision logic and flow of the solution implementation.",
+        "inference_options": "The phrase 'some of' is inherently ambiguous and does not provide sufficient context to infer whether all options are always performed, or if a choice is made. Without further input, any assumption would be speculative.",
+        "user_competence": "The user, as a domain expert, will know precisely how solutions are implemented in their process, including whether all listed actions are mandatory or if a selection is made based on specific criteria.",
+        "severity_score": 0.95
+      },
+      "question": "When implementing the solution, are 'fixes', 'staff training', and 'policy updates' always carried out, or is a selection made from these options?",
+      "recommendations": [
+        {
+          "recommended_answer": "Only one of these options (fixes, staff training, or policy updates) is chosen and carried out.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "All three (fixes, staff training, and policy updates) are always carried out.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "One or more of these options (fixes, staff training, or policy updates) can be chosen and carried out, depending on the situation.",
+          "confidence": 0.3
+        }
+      ],
+      "answer": "Only one of these options (fixes, staff training, or policy updates) is chosen and carried out.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The temporal sequence and dependencies between the 'follow-up', 'notifying stakeholders', and 'closing the incident report' tasks are not clearly defined. Also, the exact point at which the incident is considered 'resolved' is vague.",
+        "user_quote": "After the incident is resolved, a follow-up occurs to ensure that the issue won't recur. The process ends when all stakeholders have been notified with the report, and the incident report is closed.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "The lack of a clear sequence for the final tasks ('follow-up', 'notifying stakeholders', 'closing incident report') could lead to an incorrect process flow, potentially misplacing tasks, or omitting necessary gateways (e.g., parallel gateways if tasks can occur concurrently). The vague definition of 'resolved' could also lead to incorrect task ordering.",
+        "inference_options": "While 'After the incident is resolved' most logically refers to the completion of the solution implementation, the exact order or parallelism of the subsequent 'follow-up', 'notifying stakeholders', and 'closing incident report' tasks cannot be reliably inferred from the current description.",
+        "user_competence": "The user, as a domain expert, has direct knowledge of the precise order and dependencies of these final steps in their incident resolution process.",
+        "severity_score": 0.9
+      },
+      "question": "Could you clarify the sequence of the final steps? Specifically, when does the 'follow-up' occur relative to 'notifying stakeholders' and 'closing the incident report'?",
+      "recommendations": [
+        {
+          "recommended_answer": "The follow-up occurs first, then stakeholders are notified, and finally the incident report is closed.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "Stakeholders are notified and the incident report is closed after the follow-up is completed.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "Notifying stakeholders and closing the incident report happen in parallel, and both must be completed after the follow-up.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The follow-up, notifying stakeholders, and closing the incident report can happen in any order, or in parallel, as long as all are completed before the process ends.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "First the follow up, then the report is closed and then the stakeholders are notified.",
+      "resolution_method": "user_freetext"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign Incident to Team)\n2:task:(Assign Incident to Team) --> 3:task:(Investigate Incident)\n3:task:(Investigate Incident) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Apply Fixes| 5:task:(Apply Fixes)\n4:exclusivegateway:{x} --> |Conduct Training| 6:task:(Conduct Staff Training)\n4:exclusivegateway:{x} --> |Update Policy| 7:task:(Implement Policy Updates)\n5:task:(Apply Fixes) --> 8:exclusivegateway:{x}\n6:task:(Conduct Staff Training) --> 8:exclusivegateway:{x}\n7:task:(Implement Policy Updates) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> 9:task:(Perform Follow-up)\n9:task:(Perform Follow-up) --> 10:task:(Close Incident Report)\n10:task:(Close Incident Report) --> 11:task:(Notify Stakeholders)\n11:task:(Notify Stakeholders) --> 12:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign Incident to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Investigate Incident</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Apply Fixes\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Apply Fixes</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Conduct Training\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Conduct Staff Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Update Policy\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Implement Policy Updates</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "The process begins when an employee or customer reports an incident, such as a technical issue or workplace safety concern. First, the incident report is logged into a tracking system and then assigned to the appropriate team for investigation. The assigned team gathers necessary information, identifies the cause of the incident, and proposes corrective actions. To implement the solution, an exclusive choice is made from the proposed corrective actions: either fixes are applied, staff training is conducted, or policy updates are implemented. After the incident is resolved through the chosen action, a follow-up task is performed to ensure that the issue will not recur. Once the follow-up is completed, the incident report is closed. Subsequently, all stakeholders are notified of the incident report's resolution. The process ends after all stakeholders have been notified.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 144.15,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign to Team)\n2:task:(Assign to Team) --> 3:task:(Investigate Incident and Propose Actions)\n3:task:(Investigate Incident and Propose Actions) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Implement Fixes| 5:task:(Implement Fixes)\n4:exclusivegateway:{x} --> |Conduct Staff Training| 6:task:(Conduct Staff Training)\n4:exclusivegateway:{x} --> |Update Policies| 7:task:(Update Policies)\n5:task:(Implement Fixes) --> 8:exclusivegateway:{x}\n6:task:(Conduct Staff Training) --> 8:exclusivegateway:{x}\n7:task:(Update Policies) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> 9:task:(Perform Follow-up)\n9:task:(Perform Follow-up) --> 10:task:(Close Incident Report)\n10:task:(Close Incident Report) --> 11:task:(Notify Stakeholders)\n11:task:(Notify Stakeholders) --> 12:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Investigate Incident and Propose Actions</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Implement Fixes\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Implement Fixes</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Conduct Staff Training\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Conduct Staff Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Update Policies\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Update Policies</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 152.55
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign Incident to Team)\n2:task:(Assign Incident to Team) --> 3:task:(Investigate Incident)\n3:task:(Investigate Incident) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Apply Fixes| 5:task:(Apply Fixes)\n4:exclusivegateway:{x} --> |Conduct Training| 6:task:(Conduct Staff Training)\n4:exclusivegateway:{x} --> |Update Policy| 7:task:(Implement Policy Updates)\n5:task:(Apply Fixes) --> 8:exclusivegateway:{x}\n6:task:(Conduct Staff Training) --> 8:exclusivegateway:{x}\n7:task:(Implement Policy Updates) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> 9:task:(Perform Follow-up)\n9:task:(Perform Follow-up) --> 10:task:(Close Incident Report)\n10:task:(Close Incident Report) --> 11:task:(Notify Stakeholders)\n11:task:(Notify Stakeholders) --> 12:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign Incident to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Investigate Incident</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Apply Fixes\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Apply Fixes</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Conduct Training\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Conduct Staff Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Update Policy\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Implement Policy Updates</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "The process begins when an employee or customer reports an incident, such as a technical issue or workplace safety concern. First, the incident report is logged into a tracking system and then assigned to the appropriate team for investigation. The assigned team gathers necessary information, identifies the cause of the incident, and proposes corrective actions. To implement the solution, an exclusive choice is made from the proposed corrective actions: either fixes are applied, staff training is conducted, or policy updates are implemented. After the incident is resolved through the chosen action, a follow-up task is performed to ensure that the issue will not recur. Once the follow-up is completed, the incident report is closed. Subsequently, all stakeholders are notified of the incident report's resolution. The process ends after all stakeholders have been notified.",
+    "time_to_completion_seconds": 161.53
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign Incident to Team)\n2:task:(Assign Incident to Team) --> 3:task:(Investigate Incident)\n3:task:(Investigate Incident) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Apply Fixes| 5:task:(Apply Fixes)\n4:exclusivegateway:{x} --> |Conduct Training| 6:task:(Conduct Staff Training)\n4:exclusivegateway:{x} --> |Update Policy| 7:task:(Implement Policy Updates)\n5:task:(Apply Fixes) --> 8:exclusivegateway:{x}\n6:task:(Conduct Staff Training) --> 8:exclusivegateway:{x}\n7:task:(Implement Policy Updates) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> 9:task:(Perform Follow-up)\n9:task:(Perform Follow-up) --> 10:task:(Close Incident Report)\n10:task:(Close Incident Report) --> 11:task:(Notify Stakeholders)\n11:task:(Notify Stakeholders) --> 12:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign Incident to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Investigate Incident</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Apply Fixes\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Apply Fixes</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Conduct Training\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Conduct Staff Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Update Policy\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Implement Policy Updates</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign to Team)\n2:task:(Assign to Team) --> 3:task:(Investigate Incident and Propose Actions)\n3:task:(Investigate Incident and Propose Actions) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Implement Fixes| 5:task:(Implement Fixes)\n4:exclusivegateway:{x} --> |Conduct Staff Training| 6:task:(Conduct Staff Training)\n4:exclusivegateway:{x} --> |Update Policies| 7:task:(Update Policies)\n5:task:(Implement Fixes) --> 8:exclusivegateway:{x}\n6:task:(Conduct Staff Training) --> 8:exclusivegateway:{x}\n7:task:(Update Policies) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> 9:task:(Perform Follow-up)\n9:task:(Perform Follow-up) --> 10:task:(Close Incident Report)\n10:task:(Close Incident Report) --> 11:task:(Notify Stakeholders)\n11:task:(Notify Stakeholders) --> 12:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Investigate Incident and Propose Actions</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Implement Fixes\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Implement Fixes</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Conduct Staff Training\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Conduct Staff Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Update Policies\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Update Policies</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

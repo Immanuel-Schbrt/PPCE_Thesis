@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-01T15:37:23.819Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "rewrite_no_clarification",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The IP checks the request of the INQ. The INQ transmits the transaction data request to the IP. The IP answers the question of the INQ depending on the outcome of the examination.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Transmit Request)\n1:task:(Transmit Request) --> 2:task:(Check Request)\n2:task:(Check Request) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Outcome Positive| 4:task:(Provide Positive Answer)\n3:exclusivegateway:{x} --> |Outcome Negative| 5:task:(Provide Negative Answer)\n4:task:(Provide Positive Answer) --> 6:exclusivegateway:{x}\n5:task:(Provide Negative Answer) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> 7:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Transmit Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Check Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Outcome Positive\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Provide Positive Answer</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Outcome Negative\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Provide Negative Answer</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The INQ transmits the transaction data request to the IP. After receiving the request, the IP checks it. Depending on the outcome of this examination, the IP answers the question of the INQ.",
+  "time_to_completion_seconds": 8.81,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

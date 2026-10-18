@@ -1,0 +1,134 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>Enter info here</info>
+    <modeltype>Signavio</modeltype>
+    <theme>preset</theme>
+  </attributes>
+  <description>
+    <description xmlns="http://cpee.org/ns/description/1.0"
+      xmlns:a="http://cpee.org/ns/annotation/1.0">
+      <call id="a1" endpoint="" a:alt_id="ServiceTask_1">
+        <parameters>
+          <label>Read order</label>
+          <method/>
+          <type>:serviceTask</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <loop mode="post_test" condition="true">
+        <call id="a2" endpoint="" a:alt_id="ServiceTask_2">
+          <parameters>
+            <label>Check if product is in stock</label>
+            <method/>
+            <type>:serviceTask</type>
+            <arguments/>
+          </parameters>
+        </call>
+        <choose mode="exclusive" a:alt_id="ExclusiveGateway_1">
+          <alternative condition="">
+            <call id="a6" endpoint="" a:alt_id="ServiceTask_3">
+              <parameters>
+                <label>Reorder from wholesaler</label>
+                <method/>
+                <type>:serviceTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+            <call id="a10" endpoint="" a:alt_id="ServiceTask_4">
+              <parameters>
+                <label>Waiting until arrives (handling system)</label>
+                <method/>
+                <type>:serviceTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+            <choose mode="exclusive" a:alt_id="ExclusiveGateway_2">
+              <alternative condition=""/>
+              <alternative condition="">
+                <call id="a7" endpoint="" a:alt_id="ServiceTask_5">
+                  <parameters>
+                    <label>Demand delivery delay penalty from the wholesaler</label>
+                    <method/>
+                    <type>:serviceTask</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+              </alternative>
+            </choose>
+            <call id="a8" endpoint="" a:alt_id="ManualTask_2">
+              <parameters>
+                <label>Register in stock management system</label>
+                <method/>
+                <type>:manualTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </alternative>
+          <alternative condition="">
+            <call id="a5" endpoint="" a:alt_id="ManualTask_1">
+              <parameters>
+                <label>Withdraw the Product from warehouse</label>
+                <method/>
+                <type>:manualTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </alternative>
+        </choose>
+        <call id="a12" endpoint="" a:alt_id="ManualTask_3">
+          <parameters>
+            <label>Check if the whole order is ready for shipment</label>
+            <method/>
+            <type>:manualTask</type>
+            <arguments/>
+          </parameters>
+        </call>
+      </loop>
+      <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_1">
+        <parallel_branch>
+          <call id="a15" endpoint="" a:alt_id="ManualTask_6">
+            <parameters>
+              <label>Courier is requested</label>
+              <method/>
+              <type>:manualTask</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </parallel_branch>
+        <parallel_branch>
+          <call id="a16" endpoint="" a:alt_id="ManualTask_4">
+            <parameters>
+              <label>Packing the products</label>
+              <method/>
+              <type>:manualTask</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </parallel_branch>
+      </parallel>
+      <call id="a18" endpoint="" a:alt_id="ManualTask_5">
+        <parameters>
+          <label>Shipping the order</label>
+          <method/>
+          <type>:manualTask</type>
+          <arguments/>
+        </parameters>
+      </call>
+    </description>
+  </description>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+  </transformation>
+</testset>

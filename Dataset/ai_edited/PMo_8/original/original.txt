@@ -1,0 +1,7 @@
+This process begins when an employee or customer reports an incident.
+The report is logged into a tracking system and then assigned to the appropriate team for investigation.
+While one part of the team gathers necessary information the other part identifies the cause of the incident.
+After both of this is finished, they propose corrective actions.
+The solution is implemented, which can be a fix, training, or policy change.
+After the incident is resolved, a follow-up occurs.
+The incident report is closed, and the process ends after all stakeholders are notified.

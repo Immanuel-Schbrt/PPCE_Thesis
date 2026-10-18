@@ -1,0 +1,110 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>Plain Instance</info>
+    <modeltype>Signavio</modeltype>
+    <theme>preset</theme>
+  </attributes>
+  <description>
+    <description xmlns="http://cpee.org/ns/description/1.0"
+      xmlns:a="http://cpee.org/ns/annotation/1.0">
+      <call id="a2" endpoint="" a:alt_id="sid-592B5BDF-D9EC-4DC0-A044-9DA68194785C">
+        <parameters>
+          <label>Alarm Rings</label>
+          <method/>
+          <arguments/>
+        </parameters>
+      </call>
+      <call id="a3" endpoint="" a:alt_id="sid-720B9DAE-D8E1-4796-81F1-F73B848D0D14">
+        <parameters>
+          <label>Turn off Alarm</label>
+          <method/>
+          <arguments/>
+        </parameters>
+      </call>
+      <choose label="weekday?" mode="exclusive" a:alt_id="sid-1D77965E-6330-4F70-97CC-BAB8C183BD3C" eid="e1">
+        <alternative condition="" eid="e7"/>
+        <otherwise eid="e2">
+          <call id="a5" endpoint="" a:alt_id="sid-98B47016-8BDB-460F-94CC-7FD314EB908A">
+            <parameters>
+              <label>Take a cold shower</label>
+              <method/>
+              <arguments/>
+            </parameters>
+          </call>
+          <parallel wait="-1" cancel="last" a:alt_id="sid-11634C0C-ABEE-4090-8A03-1E3D71AE6DC7" eid="e3">
+            <parallel_branch eid="e4">
+              <call id="a7" endpoint="" a:alt_id="sid-4E7A1AFF-E117-4068-83DC-DCEF42F5CA03">
+                <parameters>
+                  <label>Boil Water</label>
+                  <method/>
+                  <arguments/>
+                </parameters>
+              </call>
+            </parallel_branch>
+            <parallel_branch eid="e5">
+              <call id="a8" endpoint="" a:alt_id="sid-726781F8-C49E-4D6C-A733-BD7F8B75BB22">
+                <parameters>
+                  <label>Select Outfit</label>
+                  <method/>
+                  <arguments/>
+                </parameters>
+              </call>
+            </parallel_branch>
+          </parallel>
+          <call id="a14" endpoint="" a:alt_id="sid-908BFEF5-D6BF-4623-95E4-A64848E0615E">
+            <parameters>
+              <label>Prepare and Drink Coffee</label>
+              <method/>
+              <arguments/>
+            </parameters>
+          </call>
+          <loop mode="post_test" condition="true" eid="e6">
+            <call id="a11" endpoint="" a:alt_id="sid-151A0ED9-ED01-476B-A268-26958DD0C1DE">
+              <parameters>
+                <label>self pep talk</label>
+                <method/>
+                <arguments/>
+              </parameters>
+            </call>
+            <call id="a12" endpoint="" a:alt_id="sid-C90C61B0-47BC-4705-82EA-17CC4BBAD1EB">
+              <parameters>
+                <label>3 Jumping Jacks</label>
+                <method/>
+                <arguments/>
+              </parameters>
+            </call>
+          </loop>
+          <call id="a16" endpoint="" a:alt_id="sid-50E59BC5-2695-4B64-8C8F-BD47B74FD973">
+            <parameters>
+              <label>Eat Breakfast</label>
+              <method/>
+              <arguments/>
+            </parameters>
+          </call>
+          <call id="a15" endpoint="" a:alt_id="sid-B549AB36-9F9E-4350-9B7D-16512989D317">
+            <parameters>
+              <label>Brush Teeth</label>
+              <method/>
+              <arguments/>
+            </parameters>
+          </call>
+        </otherwise>
+      </choose>
+    </description>
+  </description>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+  </transformation>
+</testset>

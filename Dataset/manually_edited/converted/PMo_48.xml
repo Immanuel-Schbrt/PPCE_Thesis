@@ -1,0 +1,143 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>Enter info here</info>
+    <modeltype>Signavio</modeltype>
+    <theme>preset</theme>
+  </attributes>
+  <description>
+    <description xmlns="http://cpee.org/ns/description/1.0"
+      xmlns:a="http://cpee.org/ns/annotation/1.0">
+      <call id="a2" endpoint="" a:alt_id="UserTask_1">
+        <parameters>
+          <label>select a starting block</label>
+          <method/>
+          <type>:userTask</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <loop mode="pre_test" condition="true">
+        <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_1">
+          <parallel_branch>
+            <call id="a5" endpoint="" a:alt_id="ServiceTask_1">
+              <parameters>
+                <label>measure the time</label>
+                <method/>
+                <type>:serviceTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </parallel_branch>
+          <parallel_branch>
+            <call id="a3" endpoint="" a:alt_id="ManualTask_1">
+              <parameters>
+                <label>run for 5km</label>
+                <method/>
+                <type>:manualTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </parallel_branch>
+        </parallel>
+        <choose mode="exclusive" a:alt_id="ExclusiveGateway_1">
+          <alternative condition="">
+            <call id="a9" endpoint="" a:alt_id="ManualTask_2">
+              <parameters>
+                <label>train</label>
+                <method/>
+                <type>:manualTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </alternative>
+          <alternative condition="">
+            <call id="a10" endpoint="" a:alt_id="UserTask_2">
+              <parameters>
+                <label>get your starting number</label>
+                <method/>
+                <type>:userTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+            <call id="a19" endpoint="" a:alt_id="ServiceTask_3">
+              <parameters>
+                <label>calculate time between starting time and the end of workday</label>
+                <method/>
+                <type>:serviceTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+            <choose mode="exclusive" a:alt_id="ExclusiveGateway_3">
+              <alternative condition="">
+                <call id="a12" endpoint="" a:alt_id="ManualTask_3">
+                  <parameters>
+                    <label>go to home</label>
+                    <method/>
+                    <type>:manualTask</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+              </alternative>
+              <alternative condition=""/>
+            </choose>
+            <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_3">
+              <parallel_branch>
+                <call id="a20" endpoint="" a:alt_id="ServiceTask_4">
+                  <parameters>
+                    <label>measure the time</label>
+                    <method/>
+                    <type>:serviceTask</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+              </parallel_branch>
+              <parallel_branch>
+                <call id="a16" endpoint="" a:alt_id="ManualTask_5">
+                  <parameters>
+                    <label>drink</label>
+                    <method/>
+                    <type>:manualTask</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+              </parallel_branch>
+              <parallel_branch>
+                <call id="a13" endpoint="" a:alt_id="ManualTask_4">
+                  <parameters>
+                    <label>run</label>
+                    <method/>
+                    <type>:manualTask</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+              </parallel_branch>
+            </parallel>
+            <call id="a18" endpoint="" a:alt_id="ServiceTask_2">
+              <parameters>
+                <label>receive your final running time</label>
+                <method/>
+                <type>:serviceTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+            <escape a:alt_id="-1"/>
+          </alternative>
+        </choose>
+      </loop>
+    </description>
+  </description>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+  </transformation>
+</testset>

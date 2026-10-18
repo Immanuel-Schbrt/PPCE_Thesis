@@ -1,0 +1,126 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>Enter info here</info>
+    <modeltype>Signavio</modeltype>
+    <theme>preset</theme>
+  </attributes>
+  <description>
+    <description xmlns="http://cpee.org/ns/description/1.0"
+      xmlns:a="http://cpee.org/ns/annotation/1.0">
+      <choose mode="exclusive" a:alt_id="ExclusiveGateway_1">
+        <alternative condition="">
+          <call id="a2" endpoint="" a:alt_id="Task_2">
+            <parameters>
+              <label>Customer places order online</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </alternative>
+        <alternative condition="">
+          <call id="a18" endpoint="" a:alt_id="Task_4">
+            <parameters>
+              <label>Customer places order over the phone</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </alternative>
+      </choose>
+      <call id="a4" endpoint="" a:alt_id="Task_7">
+        <parameters>
+          <label>Generate and send order confirmation</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_1">
+        <parallel_branch>
+          <call id="a6" endpoint="" a:alt_id="Task_9">
+            <parameters>
+              <label>Generate shipping label</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </parallel_branch>
+        <parallel_branch>
+          <call id="a19" endpoint="" a:alt_id="Task_6">
+            <parameters>
+              <label>Pick and pack items</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </parallel_branch>
+      </parallel>
+      <call id="a8" endpoint="" a:alt_id="Task_3">
+        <parameters>
+          <label>Hand over order to logistics provider</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <call id="a9" endpoint="" a:alt_id="Task_10">
+        <parameters>
+          <label>Send tracking information to customer</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <loop mode="post_test" condition="true">
+        <call id="a11" endpoint="" a:alt_id="Task_5">
+          <parameters>
+            <label>Monitor shipment</label>
+            <method/>
+            <type>:task</type>
+            <arguments/>
+          </parameters>
+        </call>
+      </loop>
+      <call id="a13" endpoint="" a:alt_id="Task_1">
+        <parameters>
+          <label>Successful delivery</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <choose mode="exclusive" a:alt_id="ExclusiveGateway_3">
+        <alternative condition="">
+          <call id="a15" endpoint="" a:alt_id="Task_8">
+            <parameters>
+              <label>Process customer feedback or returns</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </alternative>
+        <alternative condition=""/>
+      </choose>
+    </description>
+  </description>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+  </transformation>
+</testset>

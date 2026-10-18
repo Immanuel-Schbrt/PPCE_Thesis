@@ -1,0 +1,279 @@
+{
+  "timestamp": "2026-06-29T11:07:47.826Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: App For Participating at the Vienna Night Run If you want to participate at the Vienna Night Run, you need to select a starting block first. After that, you train by running for 5km and measuring the time simultaneously. If you can do it in less than 25 minutes, you are good. If not, you need to train. After that, you can get your starting number. Depending on when your work day ends, you have to find out whether you can go there from home, or need to leave directly from work. If more than one hour is left between your starting time and the end of your workday, you can go there from home. Else, you need to leave directly from work. While running at the Night Run, you run and drink at the same time. In the end, you receive your final running time.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The description of the training phase lacks clarity regarding the loop condition and the subsequent flow after achieving the target time. It's unclear if 'you are good' means proceeding to the next step, and if 'you need to train' implies looping back to the training task.",
+        "user_quote": "If you can do it in less than 25 minutes, you are good. If not, you need to train.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The phrase 'After that' is ambiguous regarding which preceding event it refers to, specifically whether it follows the completion of the training loop or a specific outcome within it.",
+        "user_quote": "After that, you can get your starting number.",
+        "category": "AMB"
+      },
+      {
+        "id": 3,
+        "description": "After the decision point regarding how to get to the run (from home or directly from work), it is not specified whether these alternative paths merge back into a common flow or continue separately.",
+        "user_quote": "If more than one hour is left between your starting time and the end of your workday, you can go there from home. Else, you need to leave directly from work.",
+        "category": "MI"
+      },
+      {
+        "id": 4,
+        "description": "The phrase 'you run and drink at the same time' could be interpreted as two distinct, concurrent activities or as a description of a single, more complex activity.",
+        "user_quote": "While running at the Night Run, you run and drink at the same time.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "This issue critically impacts the process flow logic for the training phase. Without clarification, the model might incorrectly represent a loop, create a dead-end, or misinterpret the sequence of activities, leading to an invalid or unintended process model.",
+        "inference_options": "It is not possible to infer the exact loop behavior or the subsequent flow after 'you are good' without user input, as multiple interpretations are plausible.",
+        "user_competence": "The user, as a domain expert, will know the intended behavior of the training process and when it is considered complete.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "Misinterpreting 'After that' would lead to an incorrect sequence of tasks in the process model, placing 'get your starting number' at the wrong point relative to the training phase, thereby distorting the overall process flow.",
+        "inference_options": "The phrase 'After that' is highly ambiguous in this context, as it could refer to the immediate preceding clause or the completion of the entire preceding logical block (the training decision/loop).",
+        "user_competence": "The user has clear knowledge of the chronological order of steps in their process.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 3,
+        "potential_impact": "If the merge point is not clarified, the process model will either show an unmerged divergent flow, which is often incorrect for alternative paths, or incorrectly assume a merge, potentially leading to subsequent tasks being executed at the wrong time or in the wrong context.",
+        "inference_options": "While it's common for alternative paths to merge, it cannot be definitively inferred without explicit confirmation, especially since the next described activity ('While running at the Night Run') doesn't explicitly state it follows both paths.",
+        "user_competence": "The user understands the logical progression of their process after making a decision, including whether different paths converge.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 4,
+        "potential_impact": "Interpreting 'run and drink at the same time' as a single task when it's meant to be parallel activities would obscure the true concurrency of the process. Conversely, modeling them as parallel when they are a single conceptual task would add unnecessary complexity. This impacts the level of detail and accuracy of the process model.",
+        "inference_options": "The phrase 'at the same time' strongly suggests parallelism, but it could also be a descriptive detail of a single, complex task. It's difficult to infer the user's exact intent regarding BPMN elements without clarification.",
+        "user_competence": "The user knows whether these actions are distinct and concurrent or part of a unified activity in their real-world process.",
+        "severity_score": 0.6
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "What happens after you have trained and achieved a time of less than 25 minutes? And if you need to train again, do you repeat the 5km run and time measurement?",
+        "options": [
+          {
+            "recommended_answer": "If I achieve less than 25 minutes, I proceed to the next step. If not, I repeat the 5km training run and measurement until I achieve it.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "If I achieve less than 25 minutes, I proceed to the next step. If not, I train once more, and then proceed regardless of the time.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "If I achieve less than 25 minutes, I proceed to the next step. If not, the process ends.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "After training, I always proceed to the next step, regardless of the time.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "When exactly do you get your starting number? Is it immediately after you have completed the training phase (i.e., after you are 'good' with your 5km time)?",
+        "options": [
+          {
+            "recommended_answer": "Yes, I get my starting number immediately after I've completed the training phase and achieved a time of less than 25 minutes.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "No, I get my starting number at a different point in the process.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "After you have decided whether to go from home or directly from work, do both paths lead to the same next step, or do they diverge further?",
+        "options": [
+          {
+            "recommended_answer": "Both paths lead to the same next step.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The paths lead to different subsequent steps.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "When you 'run and drink at the same time' during the Night Run, are these two distinct activities that happen concurrently, or are they part of a single, combined activity of 'Participating in the Night Run'?",
+        "options": [
+          {
+            "recommended_answer": "They are two distinct activities that happen at the same time.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "They are part of a single, combined activity.",
+            "confidence": 0.4
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The description of the training phase lacks clarity regarding the loop condition and the subsequent flow after achieving the target time. It's unclear if 'you are good' means proceeding to the next step, and if 'you need to train' implies looping back to the training task.",
+        "user_quote": "If you can do it in less than 25 minutes, you are good. If not, you need to train.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "This issue critically impacts the process flow logic for the training phase. Without clarification, the model might incorrectly represent a loop, create a dead-end, or misinterpret the sequence of activities, leading to an invalid or unintended process model.",
+        "inference_options": "It is not possible to infer the exact loop behavior or the subsequent flow after 'you are good' without user input, as multiple interpretations are plausible.",
+        "user_competence": "The user, as a domain expert, will know the intended behavior of the training process and when it is considered complete.",
+        "severity_score": 0.9
+      },
+      "question": "What happens after you have trained and achieved a time of less than 25 minutes? And if you need to train again, do you repeat the 5km run and time measurement?",
+      "recommendations": [
+        {
+          "recommended_answer": "If I achieve less than 25 minutes, I proceed to the next step. If not, I repeat the 5km training run and measurement until I achieve it.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "If I achieve less than 25 minutes, I proceed to the next step. If not, I train once more, and then proceed regardless of the time.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "If I achieve less than 25 minutes, I proceed to the next step. If not, the process ends.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "After training, I always proceed to the next step, regardless of the time.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "If I achieve less than 25 minutes, I proceed to the next step. If not, I repeat the 5km training run and measurement until I achieve it.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The phrase 'After that' is ambiguous regarding which preceding event it refers to, specifically whether it follows the completion of the training loop or a specific outcome within it.",
+        "user_quote": "After that, you can get your starting number.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "Misinterpreting 'After that' would lead to an incorrect sequence of tasks in the process model, placing 'get your starting number' at the wrong point relative to the training phase, thereby distorting the overall process flow.",
+        "inference_options": "The phrase 'After that' is highly ambiguous in this context, as it could refer to the immediate preceding clause or the completion of the entire preceding logical block (the training decision/loop).",
+        "user_competence": "The user has clear knowledge of the chronological order of steps in their process.",
+        "severity_score": 0.8
+      },
+      "question": "When exactly do you get your starting number? Is it immediately after you have completed the training phase (i.e., after you are 'good' with your 5km time)?",
+      "recommendations": [
+        {
+          "recommended_answer": "Yes, I get my starting number immediately after I've completed the training phase and achieved a time of less than 25 minutes.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "No, I get my starting number at a different point in the process.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "Yes, I get my starting number immediately after I've completed the training phase and achieved a time of less than 25 minutes.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "After the decision point regarding how to get to the run (from home or directly from work), it is not specified whether these alternative paths merge back into a common flow or continue separately.",
+        "user_quote": "If more than one hour is left between your starting time and the end of your workday, you can go there from home. Else, you need to leave directly from work.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "If the merge point is not clarified, the process model will either show an unmerged divergent flow, which is often incorrect for alternative paths, or incorrectly assume a merge, potentially leading to subsequent tasks being executed at the wrong time or in the wrong context.",
+        "inference_options": "While it's common for alternative paths to merge, it cannot be definitively inferred without explicit confirmation, especially since the next described activity ('While running at the Night Run') doesn't explicitly state it follows both paths.",
+        "user_competence": "The user understands the logical progression of their process after making a decision, including whether different paths converge.",
+        "severity_score": 0.7
+      },
+      "question": "After you have decided whether to go from home or directly from work, do both paths lead to the same next step, or do they diverge further?",
+      "recommendations": [
+        {
+          "recommended_answer": "Both paths lead to the same next step.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The paths lead to different subsequent steps.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "Both paths lead to the same next step.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 4,
+        "description": "The phrase 'you run and drink at the same time' could be interpreted as two distinct, concurrent activities or as a description of a single, more complex activity.",
+        "user_quote": "While running at the Night Run, you run and drink at the same time.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "Interpreting 'run and drink at the same time' as a single task when it's meant to be parallel activities would obscure the true concurrency of the process. Conversely, modeling them as parallel when they are a single conceptual task would add unnecessary complexity. This impacts the level of detail and accuracy of the process model.",
+        "inference_options": "The phrase 'at the same time' strongly suggests parallelism, but it could also be a descriptive detail of a single, complex task. It's difficult to infer the user's exact intent regarding BPMN elements without clarification.",
+        "user_competence": "The user knows whether these actions are distinct and concurrent or part of a unified activity in their real-world process.",
+        "severity_score": 0.6
+      },
+      "question": "When you 'run and drink at the same time' during the Night Run, are these two distinct activities that happen concurrently, or are they part of a single, combined activity of 'Participating in the Night Run'?",
+      "recommendations": [
+        {
+          "recommended_answer": "They are two distinct activities that happen at the same time.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "They are part of a single, combined activity.",
+          "confidence": 0.4
+        }
+      ],
+      "answer": "They are two distinct activities that happen at the same time.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train by Running 5km and Measure Time)\n2:task:(Train by Running 5km and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Less than 25 min| 4:task:(Get Starting Number)\n3:exclusivegateway:{x} --> |25 min or more| 2:task:(Train by Running 5km and Measure Time)\n4:task:(Get Starting Number) --> 5:task:(Determine Travel Method)\n5:task:(Determine Travel Method) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |More than 1 hour left| 7:task:(Go from Home)\n6:exclusivegateway:{x} --> |1 hour or less left| 8:task:(Leave Directly from Work)\n7:task:(Go from Home) --> 9:exclusivegateway:{x}\n8:task:(Leave Directly from Work) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Run at Night Run)\n10:parallelgateway:{AND} --> 12:task:(Drink at Night Run)\n11:task:(Run at Night Run) --> 13:parallelgateway:{AND}\n12:task:(Drink at Night Run) --> 13:parallelgateway:{AND}\n13:parallelgateway:{AND} --> 14:task:(Receive Final Running Time)\n14:task:(Receive Final Running Time) --> 15:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train by Running 5km and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"25 min or more\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train by Running 5km and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Determine Travel Method</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e2\">\n    <alternative condition=\"More than 1 hour left\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Go from Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"1 hour or less left\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Leave Directly from Work</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"10\" eid=\"e5\">\n    <parallel_branch eid=\"e6\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Run at Night Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Drink at Night Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Receive Final Running Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "To participate in the Vienna Night Run, the process begins by selecting a starting block. After selecting a starting block, you train by running for 5km and measuring the time. If the time is less than 25 minutes, you proceed. Otherwise, you repeat the 5km training run and measurement until a time of less than 25 minutes is achieved. Once the training phase is completed and a time of less than 25 minutes has been achieved, you get your starting number. Next, you determine how to travel to the run. This depends on the time remaining between your starting time and the end of your workday. If more than one hour is left, you can go from home. Otherwise, you must leave directly from work. Both travel paths then lead to the next common step. During the Night Run, two distinct activities occur in parallel: you run and you drink. Finally, you receive your final running time.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 115.99,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train by Running 5km and Measure Time)\n2:task:(Train by Running 5km and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Less than 25 min| 4:task:(Get Starting Number)\n3:exclusivegateway:{x} --> |25 min or more| 2:task:(Train by Running 5km and Measure Time)\n4:task:(Get Starting Number) --> 5:task:(Determine Travel Method)\n5:task:(Determine Travel Method) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |More than 1 hour left| 7:task:(Go from Home)\n6:exclusivegateway:{x} --> |1 hour or less left| 8:task:(Leave Directly from Work)\n7:task:(Go from Home) --> 9:exclusivegateway:{x}\n8:task:(Leave Directly from Work) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Run at Night Run)\n10:parallelgateway:{AND} --> 12:task:(Drink at Night Run)\n11:task:(Run at Night Run) --> 13:parallelgateway:{AND}\n12:task:(Drink at Night Run) --> 13:parallelgateway:{AND}\n13:parallelgateway:{AND} --> 14:task:(Receive Final Running Time)\n14:task:(Receive Final Running Time) --> 15:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train by Running 5km and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"25 min or more\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train by Running 5km and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Determine Travel Method</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e2\">\n    <alternative condition=\"More than 1 hour left\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Go from Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"1 hour or less left\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Leave Directly from Work</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"10\" eid=\"e5\">\n    <parallel_branch eid=\"e6\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Run at Night Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Drink at Night Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Receive Final Running Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 125.58
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train 5km and Measure Time)\n2:task:(Train 5km and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Time >= 25 min| 2:task:(Train 5km and Measure Time)\n3:exclusivegateway:{x} --> |Time < 25 min| 4:task:(Get Starting Number)\n4:task:(Get Starting Number) --> 5:task:(Determine Travel Method)\n5:task:(Determine Travel Method) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Time > 1 hour| 7:task:(Travel from Home)\n6:exclusivegateway:{x} --> |Time <= 1 hour| 8:task:(Travel from Work)\n7:task:(Travel from Home) --> 9:exclusivegateway:{x}\n8:task:(Travel from Work) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Run)\n10:parallelgateway:{AND} --> 12:task:(Drink)\n11:task:(Run) --> 13:parallelgateway:{AND}\n12:task:(Drink) --> 13:parallelgateway:{AND}\n13:parallelgateway:{AND} --> 14:task:(Receive Final Running Time)\n14:task:(Receive Final Running Time) --> 15:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train 5km and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Time &gt;= 25 min\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train 5km and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Determine Travel Method</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e2\">\n    <alternative condition=\"Time &gt; 1 hour\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Travel from Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Time &lt;= 1 hour\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Travel from Work</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"10\" eid=\"e5\">\n    <parallel_branch eid=\"e6\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Drink</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Receive Final Running Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "To participate in the Vienna Night Run, the process begins by selecting a starting block. After selecting a starting block, you train by running for 5km and measuring the time. If the time is less than 25 minutes, you proceed. Otherwise, you repeat the 5km training run and measurement until a time of less than 25 minutes is achieved. Once the training phase is completed and a time of less than 25 minutes has been achieved, you get your starting number. Next, you determine how to travel to the run. This depends on the time remaining between your starting time and the end of your workday. If more than one hour is left, you can go from home. Otherwise, you must leave directly from work. Both travel paths then lead to the next common step. During the Night Run, two distinct activities occur in parallel: you run and you drink. Finally, you receive your final running time.",
+    "time_to_completion_seconds": 140.35
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train 5km and Measure Time)\n2:task:(Train 5km and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Time >= 25 min| 2:task:(Train 5km and Measure Time)\n3:exclusivegateway:{x} --> |Time < 25 min| 4:task:(Get Starting Number)\n4:task:(Get Starting Number) --> 5:task:(Determine Travel Method)\n5:task:(Determine Travel Method) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Time > 1 hour| 7:task:(Travel from Home)\n6:exclusivegateway:{x} --> |Time <= 1 hour| 8:task:(Travel from Work)\n7:task:(Travel from Home) --> 9:exclusivegateway:{x}\n8:task:(Travel from Work) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Run)\n10:parallelgateway:{AND} --> 12:task:(Drink)\n11:task:(Run) --> 13:parallelgateway:{AND}\n12:task:(Drink) --> 13:parallelgateway:{AND}\n13:parallelgateway:{AND} --> 14:task:(Receive Final Running Time)\n14:task:(Receive Final Running Time) --> 15:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train 5km and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Time &gt;= 25 min\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train 5km and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Determine Travel Method</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e2\">\n    <alternative condition=\"Time &gt; 1 hour\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Travel from Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Time &lt;= 1 hour\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Travel from Work</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"10\" eid=\"e5\">\n    <parallel_branch eid=\"e6\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Drink</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Receive Final Running Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train by Running 5km and Measure Time)\n2:task:(Train by Running 5km and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Less than 25 min| 4:task:(Get Starting Number)\n3:exclusivegateway:{x} --> |25 min or more| 2:task:(Train by Running 5km and Measure Time)\n4:task:(Get Starting Number) --> 5:task:(Determine Travel Method)\n5:task:(Determine Travel Method) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |More than 1 hour left| 7:task:(Go from Home)\n6:exclusivegateway:{x} --> |1 hour or less left| 8:task:(Leave Directly from Work)\n7:task:(Go from Home) --> 9:exclusivegateway:{x}\n8:task:(Leave Directly from Work) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Run at Night Run)\n10:parallelgateway:{AND} --> 12:task:(Drink at Night Run)\n11:task:(Run at Night Run) --> 13:parallelgateway:{AND}\n12:task:(Drink at Night Run) --> 13:parallelgateway:{AND}\n13:parallelgateway:{AND} --> 14:task:(Receive Final Running Time)\n14:task:(Receive Final Running Time) --> 15:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train by Running 5km and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"25 min or more\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train by Running 5km and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Determine Travel Method</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e2\">\n    <alternative condition=\"More than 1 hour left\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Go from Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"1 hour or less left\" eid=\"e4\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Leave Directly from Work</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"10\" eid=\"e5\">\n    <parallel_branch eid=\"e6\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Run at Night Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e7\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Drink at Night Run</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Receive Final Running Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

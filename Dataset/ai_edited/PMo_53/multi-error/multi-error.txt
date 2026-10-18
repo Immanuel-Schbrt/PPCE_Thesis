@@ -1,0 +1,1 @@
+The MSPN sends a dismissal to the MSPO. In line with current procedures, all dismissals are subject to standard processing timelines. The MSPO can reject and confirm the dismissal of the MSPN. The MSPO reviews the dismissal.

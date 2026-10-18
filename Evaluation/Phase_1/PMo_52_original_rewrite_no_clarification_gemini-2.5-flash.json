@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-01T15:18:40.994Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "rewrite_no_clarification",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process starts. First the MPON sents the dismissal to the MPOO. Then the MPOO reviews the dismissal. After this, the MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON. After this decision, the process ends.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Send Dismissal)\n1:task:(Send Dismissal) --> 2:task:(Review Dismissal)\n2:task:(Review Dismissal) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Opposes Dismissal| 4:task:(Oppose Dismissal)\n3:exclusivegateway:{x} --> |Confirms Dismissal| 5:task:(Confirm Dismissal)\n4:task:(Oppose Dismissal) --> 6:exclusivegateway:{x}\n5:task:(Confirm Dismissal) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> 7:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Send Dismissal</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Review Dismissal</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Opposes Dismissal\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Oppose Dismissal</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Confirms Dismissal\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Confirm Dismissal</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins. The MPON sends the dismissal to the MPOO. Subsequently, the MPOO reviews the dismissal. After this review, the MPOO makes a decision: either the MPOO opposes the dismissal of the MPON, or the MPOO confirms the dismissal of the MPON. Following this decision, the process concludes.",
+  "time_to_completion_seconds": 10.12,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

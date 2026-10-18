@@ -1,0 +1,31 @@
+MODIFIED PROCESS DESCRIPTION:
+
+This process begins with monitoring inventory levels in a warehouse or store.
+When stock reaches a predefined threshold, an automated alert or manual check signals the need to reorder.
+The procurement team then places an order with suppliers, considering factors like cost, delivery time, and supplier reliability.
+Once the order is placed, the inventory system updates with expected delivery dates.
+Upon receiving the stock, it is recorded in the system and inspected for quality and placed on shelves or in storage at the same time.
+The process ends when the inventory levels are updated after the restock is complete.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: MI
+- Original passage: "This process begins with monitoring inventory levels in a warehouse or store. This is done continously."
+- Modified passage: "This process begins with monitoring inventory levels in a warehouse or store."
+- Justification: The missing sentence "This is done continously." removes the explicit signal for a continuous loop or continuous monitoring event. This causes an LLM to miss the looping behavior or periodic trigger entirely.
+
+---
+
+- Error 2: PD
+- Original passage: "The procurement team then places an order with suppliers."
+- Modified passage: "The procurement team then places an order with suppliers, considering factors like cost, delivery time, and supplier reliability."
+- Justification: The added phrase introduces contextual noise that has no corresponding BPMN element. It reads like a relevant business consideration, making it easy for an LLM to silently absorb it as process logic — potentially generating a spurious task or data object.
+
+---
+
+- Error 3: AMB
+- Original passage: "it is recorded in the system, while inspected for quality, and then placed on shelves or in storage."
+- Modified passage: "it is inspected for quality, recorded in the system, and placed on shelves or in storage."
+- Justification: In the BPMN model, recording and inspecting are concurrent tasks, indicated by "while" in the original. The modified text uses a comma-separated list that ambiguates the relationship, making it sound like a purely sequential chain of three tasks. An LLM might omit the AND-split and AND-join gateways entirely.

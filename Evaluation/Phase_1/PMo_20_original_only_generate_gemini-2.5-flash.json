@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-01T14:34:33.446Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The Evanstonian is an upscale independent hotel. When a guest calls room service at The Evanstonian, the room-service manager takes down the order. She then submits an order ticket to the kitchen to begin preparing the food. She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. Eighty percent of room-service orders include wine or some other alcoholic beverage. Finally, she assigns the order to the waiter. While the kitchen and the sommelier are doing their tasks, the waiter readies a cart (i.e., puts a tablecloth on the cart and gathers silverware). The waiter is also responsible for nonalcoholic drinks. Once the food, wine, and cart are ready, the waiter delivers it to the guest's room. After returning to the room-service station, the waiter debits the guest's account. The waiter may wait to do the billing if he has another order to prepare or deliver.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Take Down Order)\n  1:task:(Take Down Order) --> 2:task:(Submit Order to Kitchen)\n  2:task:(Submit Order to Kitchen) --> 3:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Has Wine/Alcohol| 4:task:(Manager Orders Wine/Alcohol)\n  3:exclusivegateway:{x} --> |No Wine/Alcohol| 5:exclusivegateway:{x}\n  4:task:(Manager Orders Wine/Alcohol) --> 5:exclusivegateway:{x}\n  5:exclusivegateway:{x} --> 6:task:(Assign Order to Waiter",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Submit Order to Kitchen</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Has Wine/Alcohol\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Manager Orders Wine/Alcohol</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Wine/Alcohol\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Assign Order to Waiter</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 18.92,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

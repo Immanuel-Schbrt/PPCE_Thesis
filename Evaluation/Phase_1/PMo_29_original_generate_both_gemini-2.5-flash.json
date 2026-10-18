@@ -1,0 +1,359 @@
+{
+  "timestamp": "2026-07-03T07:47:22.348Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Work and Live in Austria Please check the requirements for working and living in Austria. The following applies to third-country nationals seeking to combine gainful employment with residence in Austria. Rot-Weiss-Rot Card Requirements Eligibility for a Rot-Weiss-Rot Card must first be established. Since the applicable requirements differ depending on personal circumstances, applicants must identify and verify the requirements for the category that applies to them; these categories include, among others: graduates of an Austrian higher education institution, independent key employees, start-up founders, other key employees, particularly highly qualified people, and skilled workers in shortage occupations. Only one of these categories needs to be fulfilled for the application to proceed. Once the requirements for the applicable category have been confirmed, and before an application can be lodged, it must be determined whether all supporting documents are already available or still need to be prepared; where documents are missing, they must be compiled and prepared for submission with the Rot-Weiss-Rot Card application. Supporting documentation The following items are generally required and can be obtained and compiled independently of one another: proof of Austrian health insurance coverage, together with the corresponding documentation of that coverage a residence permit application documentation proving sufficient means of subsistence (financial independence) for the duration of the intended stay a birth certificate a passport photo (portrait format, 35 x 45 mm) in accordance with the specified passport photo criteria confirmation that the applicant's travel document is currently valid; a travel document valid in Austria, with a validity period exceeding the duration of the intended stay by at least three months and with at least two empty pages, that was issued within the last ten years. Where the travel document does not meet this requirement, a new passport must be requested before proceeding suitable accommodation: a suitable apartment must be found, and its rent negotiated with the landlord. Where negotiations are successful, a rental contract is signed; where they are not successful, the matter must be escalated (e.g. to a relocation service or by continuing the search) before proceeding Submission and review Once all of the above documentation has been compiled, it is submitted to the relevant agency (→ BMEIA or competent immigration authority) for review. The agency's automated system checks whether the submitted documentation fulfills the applicable requirements. Where the review confirms that a bank account is required as part of the application (for example, to prove financial means or, for start-up founders, to provide business capital), a bank account must be requested via the bank's website; the bank then creates the account and sends an email confirmation. Should this process not be completed successfully, it must be escalated (e.g. by way of an in-person appointment at the bank). Where no bank account is required, this step is not necessary and the process continues without it. Visa validity and renewal Independently of the Rot-Weiss-Rot Card process, general principles and requirements apply for the issue of visas, and the validity of an existing visa or residence title must be checked on a recurring basis, e.g. every x months, and renewed before it lapses, for as long as continued residence is intended. The requirements are as follows: visa application form a travel document valid in Austria, with a validity period exceeding the duration of the visa by at least three months and with at least two empty pages, that was issued within the last ten years a passport photo (portrait format, 35 x 45 mm) in accordance with the specified passport photo criteria presentation of a fully comprehensive travel health insurance policy for the planned duration of the stay (amount of cover: 30.000 Euro, valid for the entire Schengen area) proof of sufficient means of subsistence for the duration of the intended stay and for the return journey to the country of origin or residence other evidence requested by the relevant authorities (hotel reservations, invitations, booking confirmations, return flight ticket, proof of gainful employment etc.) - as these are adapted to local standards and coordinated with other Schengen representations, the evidence to be provided may vary depending on location absence of other grounds for refusal (residence prohibition, alert issued by a Schengen country) Depending on the circumstances, additional documents may be requested. Please contact the representation in advance for more information. Generally speaking, all visa types are issued by representation offices (→ BMEIA) abroad or, in specific exceptional cases, by certain border control posts or, where extension of the visa is permitted, by the state police headquarters. Schengen visas must be issued by the representation office of the country in which the main travel destination of the visa applicant is located. If the applicant intends to spend an equal amount of time in several countries (for example, when touring), the competent representation office is that of the country in whose territory the main travel destination is located, on the basis of the length and purpose of the stay. If it is not possible to determine a main travel destination, the member country of first entry into the Schengen area is responsible for issuing the visa. Territorial competence for applications for category A and C visas falls to the representation office in the consular district where the legal place of residence of the applicant is located. A representation office may claim exceptional competence for applications from third-country nationals legally residing but not registered in their district if the applicant can provide justification as to why they had to submit their application to that particular consulate. Type D visas, however, must be applied for at the competent Austrian representation. The provisions of Section 8 of the FPG apply to type D visas. In accordance with these provisions, the territorial competence for carrying out official actions in relation to visas is determined on the basis of the foreign national's place of residence (i.e. their centre of interest, verifiable by means of e.g. registration forms, residence permit, visa). A list of all representation offices (addresses, telephone numbers, opening hours, special requirements for issuing visas etc.) can be found on the website of the Federal Ministry of European and International Affairs.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The user's input describes two distinct processes: the 'Rot-Weiss-Rot Card' application and 'Visa validity and renewal.' The latter is explicitly stated to be 'Independently of the Rot-Weiss-Rot Card process.' It's unclear if the user wants a single combined process model, two separate models, or if the visa section is merely background information.",
+        "user_quote": "Title: Work and Live in Austria Please check the requirements for working and living in Austria. The following applies to third-country nationals seeking to combine gainful employment with residence in Austria. ... Independently of the Rot-Weiss-Rot Card process, general principles and requirements apply for the issue of visas, and the validity of an existing visa or residence title must be checked on a recurring basis, e.g. every x months, and renewed before it lapses, for as long as continued residence is intended.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The process describes finding suitable accommodation and negotiating rent. If negotiations are unsuccessful, the matter 'must be escalated (e.g. to a relocation service or by continuing the search) before proceeding.' It's unclear if 'escalated' means a retry of finding accommodation, a different path, or if the process cannot proceed without successful accommodation.",
+        "user_quote": "suitable accommodation: a suitable apartment must be found, and its rent negotiated with the landlord. Where negotiations are successful, a rental contract is signed; where they are not successful, the matter must be escalated (e.g. to a relocation service or by continuing the search) before proceeding",
+        "category": "AMB"
+      },
+      {
+        "id": 3,
+        "description": "If the bank account creation process is not successful, it 'must be escalated (e.g. by way of an in-person appointment at the bank).' Similar to the accommodation issue, it's unclear if this escalation leads to a retry of the bank account request, an alternative method, or if the process cannot proceed without a successful bank account.",
+        "user_quote": "Should this process not be completed successfully, it must be escalated (e.g. by way of an in-person appointment at the bank).",
+        "category": "AMB"
+      },
+      {
+        "id": 4,
+        "description": "The 'Visa validity and renewal' section lists requirements for visas and describes who issues them, but it does not detail the actual process steps for an initial visa application, only for its recurring renewal. The user's overall goal is 'Work and Live in Austria,' which would typically involve obtaining an initial visa.",
+        "user_quote": "Independently of the Rot-Weiss-Rot Card process, general principles and requirements apply for the issue of visas, and the validity of an existing visa or residence title must be checked on a recurring basis, e.g. every x months, and renewed before it lapses, for as long as continued residence is intended. The requirements are as follows: visa application form...",
+        "category": "MI"
+      },
+      {
+        "id": 5,
+        "description": "Regarding the compilation of supporting documents, the text states they 'can be obtained and compiled independently of one another.' However, it also mentions that if a travel document doesn't meet requirements, a new passport 'must be requested before proceeding.' This 'before proceeding' is ambiguous. Does it mean before proceeding with other document compilation tasks (implying a dependency) or before proceeding with the overall application submission (allowing other documents to be compiled in parallel)?",
+        "user_quote": "The following items are generally required and can be obtained and compiled independently of one another: ... confirmation that the applicant's travel document is currently valid; ... Where the travel document does not meet this requirement, a new passport must be requested before proceeding",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If only one process is modeled, the user's intent might be partially missed. If both are combined incorrectly, the model will be confusing and inaccurate. If two separate models are created without explicit instruction, it might not align with the user's expectation of 'a new BPMN process model' (singular).",
+        "inference_options": "The text explicitly states 'independently,' making it difficult to infer a combined flow without making assumptions.",
+        "user_competence": "The user, as a domain expert, knows whether these are two separate concerns or part of a larger, integrated process from their perspective.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "The model might incorrectly terminate the process or create an infinite loop if the user intends a specific alternative path or a limited number of retries.",
+        "inference_options": "'before proceeding' strongly suggests a loop back to finding accommodation, but the 'escalated' part could imply a different task or actor.",
+        "user_competence": "The user knows the actual business rule for what happens if accommodation isn't found immediately.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 3,
+        "potential_impact": "Similar to accommodation, incorrect termination or an unintended loop could result if the escalation path is not correctly interpreted.",
+        "inference_options": "'escalated' implies a retry or alternative way to achieve the same outcome, but the exact flow is not specified.",
+        "user_competence": "The user knows the actual business rule for what happens if a bank account isn't opened immediately.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 4,
+        "potential_impact": "If the user expects the initial visa application process to be modeled, and it's missing, the model will be incomplete and not fully capture the user's intent for 'Work and Live in Austria'.",
+        "inference_options": "The text only provides requirements and renewal details, not the initial application steps.",
+        "user_competence": "The user knows if the initial visa application is a critical part of their 'Work and Live in Austria' process.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 5,
+        "potential_impact": "Incorrect sequencing of parallel tasks could misrepresent the actual process flow and dependencies, leading to an inaccurate model.",
+        "inference_options": "'Independently' suggests parallel, but 'before proceeding' suggests a dependency. It's a contradiction that needs clarification.",
+        "user_competence": "The user knows if obtaining a new passport blocks other document gathering.",
+        "severity_score": 0.6
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "The text describes both the 'Rot-Weiss-Rot Card' application and 'Visa validity and renewal,' noting that they are independent. For the process model, should these be treated as one combined process, or two separate processes?",
+        "options": [
+          {
+            "recommended_answer": "Model them as one combined process.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "Model the 'Rot-Weiss-Rot Card' application as the main process, and the 'Visa validity and renewal' as a separate, independent process.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "Only model the 'Rot-Weiss-Rot Card' application process.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "Regarding finding suitable accommodation, if rent negotiations are unsuccessful and the matter is escalated, what is the next step in the process? Does the process loop back to finding new accommodation, or does it follow a different path?",
+        "options": [
+          {
+            "recommended_answer": "The process loops back to finding suitable accommodation until a rental contract is signed.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "The process continues with a specific alternative task, such as engaging a relocation service, which then leads to finding accommodation.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The process cannot proceed without suitable accommodation, and this path represents a potential end or suspension of the application.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "When a bank account creation process is not completed successfully and must be escalated, what is the next step? Does the process loop back to requesting a bank account, or does it follow a different path to ensure a bank account is eventually opened?",
+        "options": [
+          {
+            "recommended_answer": "The process loops back to requesting a bank account until it is successfully created.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "The process continues with a specific alternative task, such as an in-person appointment, which then leads to bank account creation.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The process cannot proceed without a bank account, and this path represents a potential end or suspension of the application.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "The text provides details for 'Visa validity and renewal' but does not explicitly outline the process steps for obtaining an initial visa. Is the initial visa application process part of the scope you want to model, and if so, what are its main steps?",
+        "options": [
+          {
+            "recommended_answer": "Yes, the initial visa application process should be modeled. Its main steps are [User would fill this in].",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "No, the initial visa application process is outside the scope of this model.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The initial visa application process is covered by the 'Rot-Weiss-Rot Card' application process.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "addresses_issue": 5,
+        "question": "Regarding the compilation of supporting documents, the text states they 'can be obtained and compiled independently of one another.' However, it also mentions that if a travel document doesn't meet requirements, a new passport 'must be requested before proceeding.' Does requesting a new passport block the compilation of other supporting documents, or can other documents still be compiled in parallel while the new passport is being requested?",
+        "options": [
+          {
+            "recommended_answer": "Requesting a new passport must be completed before any other supporting documents can be compiled.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "Other supporting documents can still be compiled in parallel while a new passport is being requested.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The overall application submission is blocked until the new passport is obtained, but other documents can be gathered in the meantime.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The user's input describes two distinct processes: the 'Rot-Weiss-Rot Card' application and 'Visa validity and renewal.' The latter is explicitly stated to be 'Independently of the Rot-Weiss-Rot Card process.' It's unclear if the user wants a single combined process model, two separate models, or if the visa section is merely background information.",
+        "user_quote": "Title: Work and Live in Austria Please check the requirements for working and living in Austria. The following applies to third-country nationals seeking to combine gainful employment with residence in Austria. ... Independently of the Rot-Weiss-Rot Card process, general principles and requirements apply for the issue of visas, and the validity of an existing visa or residence title must be checked on a recurring basis, e.g. every x months, and renewed before it lapses, for as long as continued residence is intended.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If only one process is modeled, the user's intent might be partially missed. If both are combined incorrectly, the model will be confusing and inaccurate. If two separate models are created without explicit instruction, it might not align with the user's expectation of 'a new BPMN process model' (singular).",
+        "inference_options": "The text explicitly states 'independently,' making it difficult to infer a combined flow without making assumptions.",
+        "user_competence": "The user, as a domain expert, knows whether these are two separate concerns or part of a larger, integrated process from their perspective.",
+        "severity_score": 0.9
+      },
+      "question": "The text describes both the 'Rot-Weiss-Rot Card' application and 'Visa validity and renewal,' noting that they are independent. For the process model, should these be treated as one combined process, or two separate processes?",
+      "recommendations": [
+        {
+          "recommended_answer": "Model the 'Rot-Weiss-Rot Card' application as the main process, and the 'Visa validity and renewal' as a separate, independent process.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "Model them as one combined process.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "Only model the 'Rot-Weiss-Rot Card' application process.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Model the 'Rot-Weiss-Rot Card' application as the main process, and the 'Visa validity and renewal' as a separate, independent process.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 4,
+        "description": "The 'Visa validity and renewal' section lists requirements for visas and describes who issues them, but it does not detail the actual process steps for an initial visa application, only for its recurring renewal. The user's overall goal is 'Work and Live in Austria,' which would typically involve obtaining an initial visa.",
+        "user_quote": "Independently of the Rot-Weiss-Rot Card process, general principles and requirements apply for the issue of visas, and the validity of an existing visa or residence title must be checked on a recurring basis, e.g. every x months, and renewed before it lapses, for as long as continued residence is intended. The requirements are as follows: visa application form...",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "If the user expects the initial visa application process to be modeled, and it's missing, the model will be incomplete and not fully capture the user's intent for 'Work and Live in Austria'.",
+        "inference_options": "The text only provides requirements and renewal details, not the initial application steps.",
+        "user_competence": "The user knows if the initial visa application is a critical part of their 'Work and Live in Austria' process.",
+        "severity_score": 0.8
+      },
+      "question": "The text provides details for 'Visa validity and renewal' but does not explicitly outline the process steps for obtaining an initial visa. Is the initial visa application process part of the scope you want to model, and if so, what are its main steps?",
+      "recommendations": [
+        {
+          "recommended_answer": "Yes, the initial visa application process should be modeled. Its main steps are [User would fill this in].",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "No, the initial visa application process is outside the scope of this model.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The initial visa application process is covered by the 'Rot-Weiss-Rot Card' application process.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Yes, the initial visa application process should be modeled. Its main steps are [User would fill this in].",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The process describes finding suitable accommodation and negotiating rent. If negotiations are unsuccessful, the matter 'must be escalated (e.g. to a relocation service or by continuing the search) before proceeding.' It's unclear if 'escalated' means a retry of finding accommodation, a different path, or if the process cannot proceed without successful accommodation.",
+        "user_quote": "suitable accommodation: a suitable apartment must be found, and its rent negotiated with the landlord. Where negotiations are successful, a rental contract is signed; where they are not successful, the matter must be escalated (e.g. to a relocation service or by continuing the search) before proceeding",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "The model might incorrectly terminate the process or create an infinite loop if the user intends a specific alternative path or a limited number of retries.",
+        "inference_options": "'before proceeding' strongly suggests a loop back to finding accommodation, but the 'escalated' part could imply a different task or actor.",
+        "user_competence": "The user knows the actual business rule for what happens if accommodation isn't found immediately.",
+        "severity_score": 0.7
+      },
+      "question": "Regarding finding suitable accommodation, if rent negotiations are unsuccessful and the matter is escalated, what is the next step in the process? Does the process loop back to finding new accommodation, or does it follow a different path?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process loops back to finding suitable accommodation until a rental contract is signed.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "The process continues with a specific alternative task, such as engaging a relocation service, which then leads to finding accommodation.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The process cannot proceed without suitable accommodation, and this path represents a potential end or suspension of the application.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process loops back to finding suitable accommodation until a rental contract is signed.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "If the bank account creation process is not successful, it 'must be escalated (e.g. by way of an in-person appointment at the bank).' Similar to the accommodation issue, it's unclear if this escalation leads to a retry of the bank account request, an alternative method, or if the process cannot proceed without a successful bank account.",
+        "user_quote": "Should this process not be completed successfully, it must be escalated (e.g. by way of an in-person appointment at the bank).",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "Similar to accommodation, incorrect termination or an unintended loop could result if the escalation path is not correctly interpreted.",
+        "inference_options": "'escalated' implies a retry or alternative way to achieve the same outcome, but the exact flow is not specified.",
+        "user_competence": "The user knows the actual business rule for what happens if a bank account isn't opened immediately.",
+        "severity_score": 0.7
+      },
+      "question": "When a bank account creation process is not completed successfully and must be escalated, what is the next step? Does the process loop back to requesting a bank account, or does it follow a different path to ensure a bank account is eventually opened?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process loops back to requesting a bank account until it is successfully created.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "The process continues with a specific alternative task, such as an in-person appointment, which then leads to bank account creation.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The process cannot proceed without a bank account, and this path represents a potential end or suspension of the application.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process loops back to requesting a bank account until it is successfully created.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 5,
+        "description": "Regarding the compilation of supporting documents, the text states they 'can be obtained and compiled independently of one another.' However, it also mentions that if a travel document doesn't meet requirements, a new passport 'must be requested before proceeding.' This 'before proceeding' is ambiguous. Does it mean before proceeding with other document compilation tasks (implying a dependency) or before proceeding with the overall application submission (allowing other documents to be compiled in parallel)?",
+        "user_quote": "The following items are generally required and can be obtained and compiled independently of one another: ... confirmation that the applicant's travel document is currently valid; ... Where the travel document does not meet this requirement, a new passport must be requested before proceeding",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 5,
+        "potential_impact": "Incorrect sequencing of parallel tasks could misrepresent the actual process flow and dependencies, leading to an inaccurate model.",
+        "inference_options": "'Independently' suggests parallel, but 'before proceeding' suggests a dependency. It's a contradiction that needs clarification.",
+        "user_competence": "The user knows if obtaining a new passport blocks other document gathering.",
+        "severity_score": 0.6
+      },
+      "question": "Regarding the compilation of supporting documents, the text states they 'can be obtained and compiled independently of one another.' However, it also mentions that if a travel document doesn't meet requirements, a new passport 'must be requested before proceeding.' Does requesting a new passport block the compilation of other supporting documents, or can other documents still be compiled in parallel while the new passport is being requested?",
+      "recommendations": [
+        {
+          "recommended_answer": "Other supporting documents can still be compiled in parallel while a new passport is being requested.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "Requesting a new passport must be completed before any other supporting documents can be compiled.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The overall application submission is blocked until the new passport is obtained, but other documents can be gathered in the meantime.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Other supporting documents can still be compiled in parallel while a new passport is being requested.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n  0:startevent:((Start RWR Card Application)) --> 1:task:(Identify & Verify Category Requirements)\n  1:task:(Identify & Verify Category Requirements) --> 2:task:(Determine Document Availability)\n  2:task:(Determine Document Availability) --> 3:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Missing Docs| 4:parallelgateway:{AND}\n  3:exclusivegateway:{x} --> |No Missing Docs| 19:exclusivegateway:{x}\n\n  4:parallelgateway:{AND} --> 5:task:(Obtain Health Insurance Proof)\n  4:parallelgateway:{AND} --> 6:task:(Prepare Residence Permit Application)\n",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify &amp; Verify Category Requirements</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Determine Document Availability</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Missing Docs\" eid=\"e2\" language=\"text/x-ruby\">\n      <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"4\" eid=\"e3\">\n        <parallel_branch eid=\"e4\">\n          <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n            <parameters>\n              <label>Obtain Health Insurance Proof</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n        <parallel_branch eid=\"e5\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Prepare Residence Permit Application</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n      </parallel>\n    </alternative>\n    <alternative condition=\"No Missing Docs\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process for working and living in Austria for third-country nationals involves two independent main processes: the Rot-Weiss-Rot Card Application and the Visa Application and Renewal.\n\nRot-Weiss-Rot Card Application Process:\nThe process begins by establishing eligibility for a Rot-Weiss-Rot Card. Applicants must identify and verify the requirements for the category that applies to them, such as graduates of an Austrian higher education institution, independent key employees, start-up founders, other key employees, particularly highly qualified people, or skilled workers in shortage occupations. Only one of these categories needs to be fulfilled.\n\nOnce the requirements for the applicable category have been confirmed, the next task is to determine whether all supporting documents are already available or still need to be prepared. If documents are missing, they must be compiled and prepared for submission with the Rot-Weiss-Rot Card application. The compilation of these supporting documents can be performed in parallel. The generally required documents include:\n- Proof of Austrian health insurance coverage, together with corresponding documentation.\n- A residence permit application.\n- Documentation proving sufficient means of subsistence (financial independence) for the duration of the intended stay.\n- A birth certificate.\n- A passport photo (portrait format, 35 x 45 mm) in accordance with specified criteria.\n- Confirmation that the applicant's travel document is currently valid. If the travel document does not meet the requirements (e.g., validity period, empty pages, issue date), a new passport must be requested. This task can be performed in parallel with the compilation of other supporting documents.\n- Suitable accommodation: A suitable apartment must be found, and its rent negotiated with the landlord. If negotiations are successful, a rental contract is signed. If negotiations are not successful, the matter must be escalated (e.g., to a relocation service or by continuing the search), and the process loops back to finding suitable accommodation until a rental contract is successfully signed.\n\nAfter all the required documentation has been compiled, it is submitted to the relevant agency (BMEIA or competent immigration authority) for review. The agency's automated system then checks whether the submitted documentation fulfills the applicable requirements.\nIf the review confirms that a bank account is required as part of the application (e.g., to prove financial means or provide business capital for start-up founders), a bank account must be requested via the bank's website. The bank then creates the account and sends an email confirmation. Should this process not be completed successfully, it must be escalated (e.g., by way of an in-person appointment at the bank), and the process loops back to requesting a bank account until it is successfully created. If no bank account is required, this step is not necessary, and the process continues without it. The Rot-Weiss-Rot Card application process concludes once the bank account is successfully established (if required) or after the automated system check (if no bank account is required).\n\nVisa Application and Renewal Process:\nThis process is independent of the Rot-Weiss-Rot Card application.\nThe process for obtaining an initial visa involves gathering the necessary documents and submitting them to the competent representation office. The general requirements for visa issuance are:\n- A visa application form.\n- A travel document valid in Austria, with a validity period exceeding the duration of the visa by at least three months and with at least two empty pages, issued within the last ten years.\n- A passport photo (portrait format, 35 x 45 mm) in accordance with specified criteria.\n- Presentation of a fully comprehensive travel health insurance policy for the planned duration of the stay (amount of cover: 30,000 Euro, valid for the entire Schengen area).\n- Proof of sufficient means of subsistence for the duration of the intended stay and for the return journey to the country of origin or residence.\n- Other evidence requested by the relevant authorities (e.g., hotel reservations, invitations, booking confirmations, return flight ticket, proof of gainful employment), which may vary depending on location.\n- Absence of other grounds for refusal (e.g., residence prohibition, alert issued by a Schengen country).\nDepending on the circumstances, additional documents may be requested.\nGenerally, all visa types are issued by representation offices abroad or, in specific exceptional cases, by certain border control posts or, where extension is permitted, by the state police headquarters. Schengen visas must be issued by the representation office of the country in which the main travel destination of the applicant is located. If a main travel destination cannot be determined, the member country of first entry into the Schengen area is responsible. Territorial competence for Category A and C visas falls to the representation office in the consular district of the applicant's legal place of residence. Type D visas, however, must be applied for at the competent Austrian representation, with territorial competence determined by the foreign national's place of residence.\n\nIndependently of the initial visa application, the validity of an existing visa or residence title must be checked on a recurring basis (e.g., every x months) and renewed before it lapses, for as long as continued residence is intended.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 128.55,
+  "append_output": {
+    "mermaid": "graph LR\n  0:startevent:((Start RWR Card Application)) --> 1:task:(Identify & Verify Category Requirements)\n  1:task:(Identify & Verify Category Requirements) --> 2:task:(Determine Document Availability)\n  2:task:(Determine Document Availability) --> 3:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Missing Docs| 4:parallelgateway:{AND}\n  3:exclusivegateway:{x} --> |No Missing Docs| 19:exclusivegateway:{x}\n\n  4:parallelgateway:{AND} --> 5:task:(Obtain Health Insurance Proof)\n  4:parallelgateway:{AND} --> 6:task:(Prepare Residence Permit Application)\n",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify &amp; Verify Category Requirements</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Determine Document Availability</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Missing Docs\" eid=\"e2\" language=\"text/x-ruby\">\n      <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"4\" eid=\"e3\">\n        <parallel_branch eid=\"e4\">\n          <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n            <parameters>\n              <label>Obtain Health Insurance Proof</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n        <parallel_branch eid=\"e5\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Prepare Residence Permit Application</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n      </parallel>\n    </alternative>\n    <alternative condition=\"No Missing Docs\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 147.3
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Establish Eligibility for RWR Card)\n  1:task:(Establish Eligibility for RWR Card) --> 2:task:(Determine Document Availability)\n  2:task:(Determine Document Availability) --> 3:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Documents Available| 4:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Documents Missing| 5:parallelgateway:{AND}\n\n  5:parallelgateway:{AND} --> 6:task:(Compile Health Insurance Proof)\n  6:task:(Compile Health Insurance Proof) --> 14:parallelgateway:{AND}\n\n  5:parallel",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Establish Eligibility for RWR Card</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Determine Document Availability</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Documents Available\" eid=\"e2\" language=\"text/x-ruby\"/>\n    <alternative condition=\"Documents Missing\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Compile Health Insurance Proof</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process for working and living in Austria for third-country nationals involves two independent main processes: the Rot-Weiss-Rot Card Application and the Visa Application and Renewal.\n\nRot-Weiss-Rot Card Application Process:\nThe process begins by establishing eligibility for a Rot-Weiss-Rot Card. Applicants must identify and verify the requirements for the category that applies to them, such as graduates of an Austrian higher education institution, independent key employees, start-up founders, other key employees, particularly highly qualified people, or skilled workers in shortage occupations. Only one of these categories needs to be fulfilled.\n\nOnce the requirements for the applicable category have been confirmed, the next task is to determine whether all supporting documents are already available or still need to be prepared. If documents are missing, they must be compiled and prepared for submission with the Rot-Weiss-Rot Card application. The compilation of these supporting documents can be performed in parallel. The generally required documents include:\n- Proof of Austrian health insurance coverage, together with corresponding documentation.\n- A residence permit application.\n- Documentation proving sufficient means of subsistence (financial independence) for the duration of the intended stay.\n- A birth certificate.\n- A passport photo (portrait format, 35 x 45 mm) in accordance with specified criteria.\n- Confirmation that the applicant's travel document is currently valid. If the travel document does not meet the requirements (e.g., validity period, empty pages, issue date), a new passport must be requested. This task can be performed in parallel with the compilation of other supporting documents.\n- Suitable accommodation: A suitable apartment must be found, and its rent negotiated with the landlord. If negotiations are successful, a rental contract is signed. If negotiations are not successful, the matter must be escalated (e.g., to a relocation service or by continuing the search), and the process loops back to finding suitable accommodation until a rental contract is successfully signed.\n\nAfter all the required documentation has been compiled, it is submitted to the relevant agency (BMEIA or competent immigration authority) for review. The agency's automated system then checks whether the submitted documentation fulfills the applicable requirements.\nIf the review confirms that a bank account is required as part of the application (e.g., to prove financial means or provide business capital for start-up founders), a bank account must be requested via the bank's website. The bank then creates the account and sends an email confirmation. Should this process not be completed successfully, it must be escalated (e.g., by way of an in-person appointment at the bank), and the process loops back to requesting a bank account until it is successfully created. If no bank account is required, this step is not necessary, and the process continues without it. The Rot-Weiss-Rot Card application process concludes once the bank account is successfully established (if required) or after the automated system check (if no bank account is required).\n\nVisa Application and Renewal Process:\nThis process is independent of the Rot-Weiss-Rot Card application.\nThe process for obtaining an initial visa involves gathering the necessary documents and submitting them to the competent representation office. The general requirements for visa issuance are:\n- A visa application form.\n- A travel document valid in Austria, with a validity period exceeding the duration of the visa by at least three months and with at least two empty pages, issued within the last ten years.\n- A passport photo (portrait format, 35 x 45 mm) in accordance with specified criteria.\n- Presentation of a fully comprehensive travel health insurance policy for the planned duration of the stay (amount of cover: 30,000 Euro, valid for the entire Schengen area).\n- Proof of sufficient means of subsistence for the duration of the intended stay and for the return journey to the country of origin or residence.\n- Other evidence requested by the relevant authorities (e.g., hotel reservations, invitations, booking confirmations, return flight ticket, proof of gainful employment), which may vary depending on location.\n- Absence of other grounds for refusal (e.g., residence prohibition, alert issued by a Schengen country).\nDepending on the circumstances, additional documents may be requested.\nGenerally, all visa types are issued by representation offices abroad or, in specific exceptional cases, by certain border control posts or, where extension is permitted, by the state police headquarters. Schengen visas must be issued by the representation office of the country in which the main travel destination of the applicant is located. If a main travel destination cannot be determined, the member country of first entry into the Schengen area is responsible. Territorial competence for Category A and C visas falls to the representation office in the consular district of the applicant's legal place of residence. Type D visas, however, must be applied for at the competent Austrian representation, with territorial competence determined by the foreign national's place of residence.\n\nIndependently of the initial visa application, the validity of an existing visa or residence title must be checked on a recurring basis (e.g., every x months) and renewed before it lapses, for as long as continued residence is intended.",
+    "time_to_completion_seconds": 168.26
+  },
+  "rewrite_mermaid": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Establish Eligibility for RWR Card)\n  1:task:(Establish Eligibility for RWR Card) --> 2:task:(Determine Document Availability)\n  2:task:(Determine Document Availability) --> 3:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Documents Available| 4:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Documents Missing| 5:parallelgateway:{AND}\n\n  5:parallelgateway:{AND} --> 6:task:(Compile Health Insurance Proof)\n  6:task:(Compile Health Insurance Proof) --> 14:parallelgateway:{AND}\n\n  5:parallel",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Establish Eligibility for RWR Card</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Determine Document Availability</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Documents Available\" eid=\"e2\" language=\"text/x-ruby\"/>\n    <alternative condition=\"Documents Missing\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Compile Health Insurance Proof</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n  0:startevent:((Start RWR Card Application)) --> 1:task:(Identify & Verify Category Requirements)\n  1:task:(Identify & Verify Category Requirements) --> 2:task:(Determine Document Availability)\n  2:task:(Determine Document Availability) --> 3:exclusivegateway:{x}\n  3:exclusivegateway:{x} --> |Missing Docs| 4:parallelgateway:{AND}\n  3:exclusivegateway:{x} --> |No Missing Docs| 19:exclusivegateway:{x}\n\n  4:parallelgateway:{AND} --> 5:task:(Obtain Health Insurance Proof)\n  4:parallelgateway:{AND} --> 6:task:(Prepare Residence Permit Application)\n",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify &amp; Verify Category Requirements</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Determine Document Availability</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Missing Docs\" eid=\"e2\" language=\"text/x-ruby\">\n      <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"4\" eid=\"e3\">\n        <parallel_branch eid=\"e4\">\n          <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n            <parameters>\n              <label>Obtain Health Insurance Proof</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n        <parallel_branch eid=\"e5\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Prepare Residence Permit Application</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n      </parallel>\n    </alternative>\n    <alternative condition=\"No Missing Docs\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n"
+}

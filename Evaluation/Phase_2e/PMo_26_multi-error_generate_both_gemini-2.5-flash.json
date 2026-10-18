@@ -1,0 +1,255 @@
+{
+  "timestamp": "2026-07-04T07:20:11.324Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0.86,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Becoming A Parent Create a process that support in planning, taking and extending a maternity leave. * Fetch information about potential models (months duration, split between parents) * Collect relevant information * Let parent select model * Prepare necessary documents * Notify Social Security and employer in time * Gather information from companies * Start leave * At the end of the period let parent decide about extension and gather more information",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The task 'Collect relevant information' is vague. It's unclear what specific information needs to be collected and for what purpose within the process.",
+        "user_quote": "Collect relevant information",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The task 'Gather information from companies' is vague. It's unclear what specific information needs to be gathered, from which companies, and how this relates to other information gathering steps.",
+        "user_quote": "Gather information from companies",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The description of the decision point 'let parent decide about extension' is incomplete. It does not specify the conditions for the decision outcomes (e.g., 'extend' vs. 'not extend') nor the subsequent actions for each path, especially regarding 'gather more information'.",
+        "user_quote": "At the end of the period let parent decide about extension and gather more information",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If unresolved, the system would model a generic task, potentially misrepresenting the user's specific intent for this information gathering step, leading to an inaccurate process model.",
+        "inference_options": "It is not possible to reasonably infer the specific type or purpose of 'relevant information' from the given context.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to specify what information is relevant.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If unresolved, the system would model a generic task, failing to capture the specific type of information or the relevant companies, and potentially misinterpreting its relation to other information gathering tasks in the process.",
+        "inference_options": "It is not possible to reasonably infer the specific type of information or the companies involved from the given context.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to specify what information is needed from which companies.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 3,
+        "potential_impact": "If unresolved, the system would be unable to correctly model the decision gateway and its subsequent paths, leading to a fundamentally flawed process flow that does not match the user's intent regarding the extension of the leave and related information gathering.",
+        "inference_options": "It is not possible to reasonably infer the specific outcomes of the decision or the conditional execution of 'gather more information' from the given context.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to describe the possible decisions and their consequences.",
+        "severity_score": 0.95
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "What specific type of relevant information needs to be collected in the step 'Collect relevant information'?",
+        "options": [
+          {
+            "recommended_answer": "Information about the parent's personal circumstances relevant for the leave application.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "Information about the selected maternity leave model's requirements.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "General information about maternity leave regulations and entitlements.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "Information from the employer regarding their specific policies.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "What kind of information needs to be gathered from companies, and which companies are you referring to in the step 'Gather information from companies'?",
+        "options": [
+          {
+            "recommended_answer": "Information about the employer's specific maternity leave policies and benefits.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "Information from insurance companies regarding maternity benefits.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "Information from other companies about best practices for maternity leave.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "Information from companies that provide childcare services.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "Regarding the decision about extending the leave, what are the possible outcomes, and what actions follow each outcome, especially concerning 'gather more information'?",
+        "options": [
+          {
+            "recommended_answer": "The parent decides to extend the leave, and then 'gather more information' occurs. If they decide not to extend, the process concludes.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "The parent decides to extend the leave, and then 'gather more information' occurs. If they decide not to extend, they return to work.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "Regardless of whether the parent extends the leave or not, 'gather more information' occurs. Then, if extended, the process continues; otherwise, it concludes.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The parent decides to extend or not. No further information is gathered, and the process concludes after the decision.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 3,
+        "description": "The description of the decision point 'let parent decide about extension' is incomplete. It does not specify the conditions for the decision outcomes (e.g., 'extend' vs. 'not extend') nor the subsequent actions for each path, especially regarding 'gather more information'.",
+        "user_quote": "At the end of the period let parent decide about extension and gather more information",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "If unresolved, the system would be unable to correctly model the decision gateway and its subsequent paths, leading to a fundamentally flawed process flow that does not match the user's intent regarding the extension of the leave and related information gathering.",
+        "inference_options": "It is not possible to reasonably infer the specific outcomes of the decision or the conditional execution of 'gather more information' from the given context.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to describe the possible decisions and their consequences.",
+        "severity_score": 0.95
+      },
+      "question": "Regarding the decision about extending the leave, what are the possible outcomes, and what actions follow each outcome, especially concerning 'gather more information'?",
+      "recommendations": [
+        {
+          "recommended_answer": "The parent decides to extend the leave, and then 'gather more information' occurs. If they decide not to extend, the process concludes.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "The parent decides to extend the leave, and then 'gather more information' occurs. If they decide not to extend, they return to work.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "Regardless of whether the parent extends the leave or not, 'gather more information' occurs. Then, if extended, the process continues; otherwise, it concludes.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The parent decides to extend or not. No further information is gathered, and the process concludes after the decision.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The parent decides to extend the leave, and then 'gather more information' occurs. If they decide not to extend, the process concludes.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The task 'Collect relevant information' is vague. It's unclear what specific information needs to be collected and for what purpose within the process.",
+        "user_quote": "Collect relevant information",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If unresolved, the system would model a generic task, potentially misrepresenting the user's specific intent for this information gathering step, leading to an inaccurate process model.",
+        "inference_options": "It is not possible to reasonably infer the specific type or purpose of 'relevant information' from the given context.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to specify what information is relevant.",
+        "severity_score": 0.9
+      },
+      "question": "What specific type of relevant information needs to be collected in the step 'Collect relevant information'?",
+      "recommendations": [
+        {
+          "recommended_answer": "Information about the parent's personal circumstances relevant for the leave application.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "Information about the selected maternity leave model's requirements.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "General information about maternity leave regulations and entitlements.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "Information from the employer regarding their specific policies.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Collect relevant information about financial support",
+      "resolution_method": "user_freetext"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The task 'Gather information from companies' is vague. It's unclear what specific information needs to be gathered, from which companies, and how this relates to other information gathering steps.",
+        "user_quote": "Gather information from companies",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If unresolved, the system would model a generic task, failing to capture the specific type of information or the relevant companies, and potentially misinterpreting its relation to other information gathering tasks in the process.",
+        "inference_options": "It is not possible to reasonably infer the specific type of information or the companies involved from the given context.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to specify what information is needed from which companies.",
+        "severity_score": 0.9
+      },
+      "question": "What kind of information needs to be gathered from companies, and which companies are you referring to in the step 'Gather information from companies'?",
+      "recommendations": [
+        {
+          "recommended_answer": "Information about the employer's specific maternity leave policies and benefits.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "Information from insurance companies regarding maternity benefits.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "Information from other companies about best practices for maternity leave.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "Information from companies that provide childcare services.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Neccesary documents from employer and social security",
+      "resolution_method": "user_freetext"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Maternity Leave Models Info)\n1:task:(Fetch Maternity Leave Models Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Maternity Leave Model)\n3:task:(Select Maternity Leave Model) --> 4:task:(Prepare Documents)\n4:task:(Prepare Documents) --> 5:parallelgateway:{AND}\n5:parallelgateway:{AND} --> 6:task:(Notify Social Security)\n5:parallelgateway:{AND} --> 7:task:(Notify Employer)\n6:task:(Notify Social Security) --> 8:parallelgateway:{AND}\n7:task:(Notify Employer) --> 8:parallelgateway:{AND}\n8:parallelgateway:{AND} --> 9:task:(Gather Documents from Employer and Social Security)\n9:task:(Gather Documents from Employer and Social Security) --> 10:task:(Start Maternity Leave)\n10:task:(Start Maternity Leave) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Extend Leave| 12:task:(Gather More Information for Extension)\n12:task:(Gather More Information for Extension) --> 13:task:(Extend Maternity Leave)\n13:task:(Extend Maternity Leave) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Do Not Extend Leave| 14:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Maternity Leave Models Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Maternity Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Prepare Documents</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Notify Social Security</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Notify Employer</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Gather Documents from Employer and Social Security</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Start Maternity Leave</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Extend Leave\" a:alt_id=\"11\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n      <parameters>\n        <label>Gather More Information for Extension</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n      <parameters>\n        <label>Extend Maternity Leave</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n</description>\n",
+  "rewritten_description": "The process supports planning, taking, and extending a maternity leave.\n\nThe process begins by fetching information about potential maternity leave models, including their duration in months and how the leave can be split between parents. Next, collect relevant information about financial support. Afterward, the parent selects a preferred maternity leave model.\n\nOnce the model is selected, prepare the necessary documents. Then, notify Social Security and the employer in time about the upcoming leave. Following the notification, gather necessary documents from the employer and Social Security.\n\nSubsequently, the parent starts the maternity leave.\n\nAt the end of the maternity leave period, the parent decides whether to extend the leave. If the parent decides to extend the leave, then gather more information. If the parent decides not to extend the leave, the process concludes.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 217.63,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Leave Models Info)\n1:task:(Fetch Leave Models Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Leave Model)\n3:task:(Select Leave Model) --> 4:task:(Prepare Documents)\n4:task:(Prepare Documents) --> 5:task:(Notify Social Security and Employer)\n5:task:(Notify Social Security and Employer) --> 6:task:(Gather Docs from Employer/SS)\n6:task:(Gather Docs from Employer/SS) --> 7:task:(Start Leave)\n7:task:(Start Leave) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Decide to Extend| 9:task:(Gather More Information)\n9:task:(Gather More Information) --> 10:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Decide Not to Extend| 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Leave Models Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Prepare Documents</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Notify Social Security and Employer</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Gather Docs from Employer/SS</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Start Leave</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e1\">\n    <alternative condition=\"Decide to Extend\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Gather More Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Decide Not to Extend\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 226.06
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Maternity Leave Models Info)\n1:task:(Fetch Maternity Leave Models Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Maternity Leave Model)\n3:task:(Select Maternity Leave Model) --> 4:task:(Prepare Documents)\n4:task:(Prepare Documents) --> 5:parallelgateway:{AND}\n5:parallelgateway:{AND} --> 6:task:(Notify Social Security)\n5:parallelgateway:{AND} --> 7:task:(Notify Employer)\n6:task:(Notify Social Security) --> 8:parallelgateway:{AND}\n7:task:(Notify Employer) --> 8:parallelgateway:{AND}\n8:parallelgateway:{AND} --> 9:task:(Gather Documents from Employer and Social Security)\n9:task:(Gather Documents from Employer and Social Security) --> 10:task:(Start Maternity Leave)\n10:task:(Start Maternity Leave) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Extend Leave| 12:task:(Gather More Information for Extension)\n12:task:(Gather More Information for Extension) --> 13:task:(Extend Maternity Leave)\n13:task:(Extend Maternity Leave) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Do Not Extend Leave| 14:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Maternity Leave Models Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Maternity Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Prepare Documents</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Notify Social Security</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Notify Employer</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Gather Documents from Employer and Social Security</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Start Maternity Leave</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Extend Leave\" a:alt_id=\"11\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n      <parameters>\n        <label>Gather More Information for Extension</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n      <parameters>\n        <label>Extend Maternity Leave</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n</description>\n",
+    "rewritten_description": "The process supports planning, taking, and extending a maternity leave.\n\nThe process begins by fetching information about potential maternity leave models, including their duration in months and how the leave can be split between parents. Next, collect relevant information about financial support. Afterward, the parent selects a preferred maternity leave model.\n\nOnce the model is selected, prepare the necessary documents. Then, notify Social Security and the employer in time about the upcoming leave. Following the notification, gather necessary documents from the employer and Social Security.\n\nSubsequently, the parent starts the maternity leave.\n\nAt the end of the maternity leave period, the parent decides whether to extend the leave. If the parent decides to extend the leave, then gather more information. If the parent decides not to extend the leave, the process concludes.",
+    "time_to_completion_seconds": 234.67
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Maternity Leave Models Info)\n1:task:(Fetch Maternity Leave Models Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Maternity Leave Model)\n3:task:(Select Maternity Leave Model) --> 4:task:(Prepare Documents)\n4:task:(Prepare Documents) --> 5:parallelgateway:{AND}\n5:parallelgateway:{AND} --> 6:task:(Notify Social Security)\n5:parallelgateway:{AND} --> 7:task:(Notify Employer)\n6:task:(Notify Social Security) --> 8:parallelgateway:{AND}\n7:task:(Notify Employer) --> 8:parallelgateway:{AND}\n8:parallelgateway:{AND} --> 9:task:(Gather Documents from Employer and Social Security)\n9:task:(Gather Documents from Employer and Social Security) --> 10:task:(Start Maternity Leave)\n10:task:(Start Maternity Leave) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Extend Leave| 12:task:(Gather More Information for Extension)\n12:task:(Gather More Information for Extension) --> 13:task:(Extend Maternity Leave)\n13:task:(Extend Maternity Leave) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Do Not Extend Leave| 14:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Maternity Leave Models Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Maternity Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Prepare Documents</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Notify Social Security</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Notify Employer</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Gather Documents from Employer and Social Security</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Start Maternity Leave</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Extend Leave\" a:alt_id=\"11\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n      <parameters>\n        <label>Gather More Information for Extension</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n      <parameters>\n        <label>Extend Maternity Leave</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Leave Models Info)\n1:task:(Fetch Leave Models Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Leave Model)\n3:task:(Select Leave Model) --> 4:task:(Prepare Documents)\n4:task:(Prepare Documents) --> 5:task:(Notify Social Security and Employer)\n5:task:(Notify Social Security and Employer) --> 6:task:(Gather Docs from Employer/SS)\n6:task:(Gather Docs from Employer/SS) --> 7:task:(Start Leave)\n7:task:(Start Leave) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Decide to Extend| 9:task:(Gather More Information)\n9:task:(Gather More Information) --> 10:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Decide Not to Extend| 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Leave Models Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Prepare Documents</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Notify Social Security and Employer</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Gather Docs from Employer/SS</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Start Leave</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e1\">\n    <alternative condition=\"Decide to Extend\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Gather More Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Decide Not to Extend\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n"
+}

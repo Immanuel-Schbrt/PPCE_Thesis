@@ -1,0 +1,27 @@
+MODIFIED PROCESS DESCRIPTION:
+
+This process starts with a department outlining its objectives for the upcoming period, such as hiring, equipment needs, or marketing efforts. The team drafts a plan that includes cost estimates and justifications for the budget requested. Feedback is provided after the finance department performs a detailed review to assess the budget's feasibility, which can only happen if the plan was first reviewed in a strategic alignment meeting to ensure it aligns with broader organizational goals. The plan is adjusted, as well as documented and approved. This step is necessary in case the plan undergoes several rounds of reviewing and feedback collection. The department begins implementing its plan and the process ends when the budget is distributed. However, this distribution and official allocation to the department only occurs once the final version of the budget is approved.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: PD
+- Original passage: "This process starts with a department outlining its objectives for the upcoming period. The team drafts a plan."
+- Modified passage: "This process starts with a department outlining its objectives for the upcoming period, such as hiring, equipment needs, or marketing efforts. The team drafts a plan that includes cost estimates and justifications for the budget requested."
+- Justification: The inserted phrases provide domain-specific context that reads naturally but carries no actionable process logic and corresponds to no BPMN elements. This Prompting Deficit acts as noise that can distract an LLM into attempting to model abstract concepts like "hiring, equipment needs" or "cost estimates" as spurious tasks or sub-processes.
+
+- Error 2: AMB
+- Original passage: "The plan is first reviewed in a strategic alignment meeting to ensure it aligns with broader organizational goals. Following this, the finance department performs a detailed review to assess the budget's feasibility. Then feedback is provided."
+- Modified passage: "Feedback is provided after the finance department performs a detailed review to assess the budget's feasibility, which can only happen if the plan was first reviewed in a strategic alignment meeting to ensure it aligns with broader organizational goals."
+- Justification: The text presents a sequence of three tasks (Alignment meeting -> Finance review -> Feedback) in reverse textual order. An LLM relies heavily on textual sequence to infer process flow. This inverse presentation creates ambiguity and logically irritates the parsing, causing the LLM to potentially model the sequence backwards or fail to connect them properly.
+
+- Error 3: AMB
+- Original passage: "The plan may undergo several rounds of reviewing and feedback collection, after the plan is adjusted, as well as documented and approved."
+- Modified passage: "The plan is adjusted, as well as documented and approved. This step is necessary in case the plan undergoes several rounds of reviewing and feedback collection."
+- Justification: The adjustment and approval tasks (which are the consequences of the feedback) are stated before the condition (the review/feedback rounds) is established. Presenting the loop's actions before its condition is confusing and might cause an LLM to place the adjustment outside of the loop or misinterpret the gateway logic.
+
+- Error 4: AMB
+- Original passage: "Once the final version of the budget is approved, the budget is officially allocated to the department. The process ends when the budget is distributed, and the department begins implementing its plan."
+- Modified passage: "The department begins implementing its plan and the process ends when the budget is distributed. However, this distribution and official allocation to the department only occurs once the final version of the budget is approved."
+- Justification: The final steps (implementation, ending, distribution) are presented before their prerequisite (final budget approval and allocation). This non-linear textual structure destroys the clear sequential flow, creating ambiguity. The LLM has all the information but must reconstruct the timeline against the reading order, often leading to sequence flow errors.

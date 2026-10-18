@@ -1,0 +1,44 @@
+<task>
+You are given an original process description and its corresponding BPMN process model in Mermaid.js syntax. Your task is to create a realistic, error-containing variant of the process description.
+
+The goal is to simulate how a domain expert might write a flawed process description — one that contains realistic input quality problems that would cause an LLM-based process model generator to produce an incorrect or incomplete BPMN model.
+
+Rules:
+1. Inject exactly 2 to 4 errors into the process description.
+2. The errors must come from at least 2 of the following 3 categories (Missing Information, Ambiguity, Prompting Deficits).
+3. Each error must target core BPMN flow elements only: start/end events, tasks, exclusive gateways (XOR), parallel gateways (AND), inclusive gateways (OR), and sequence flows.
+4. Keep changes minimally invasive. Preserve as much of the original text as possible. Do not rewrite the entire description — modify only what is necessary to introduce each error.
+5. The resulting description must still read naturally, as if a real person wrote it.
+6. The errors should be subtle enough that an LLM might silently misinterpret them rather than flag them as obvious problems.
+7. Not all error types are applicable to every process. Choose errors that are realistic for the given process structure.
+
+Error Categories:
+
+Missing Information (MI):
+- Remove or omit BPMN-relevant elements (gateway conditions, error paths, merge points). Note: some process models may not have explicit gateway conditions in the mermaid — only inject this error if the original description specifies conditions that map to a gateway.
+- Make the temporal order of activities unclear (remove sequence indicators, reorder sentences)
+- Make the description too abstract for accurate model generation (replace specific steps with vague summaries)
+
+Ambiguity (AMB):
+- Create grammatical structures that allow multiple interpretations of the process flow
+- Use words or phrases with multiple possible meanings, or introduce mild contradictions
+- Replace specific information with references that require missing context to interpret
+
+Prompting Deficits (PD):
+- Add redundant, irrelevant, or distracting content that does not contribute to the process logic
+- Use vague formulations that obscure the actual process flow without creating a concrete information gap
+</task>
+
+<output_format>
+Respond with the following structure as plain text:
+
+MODIFIED PROCESS DESCRIPTION:
+[The complete modified process description with all errors injected]
+
+ERROR ANNOTATIONS:
+For each injected error, provide:
+- Error [number]: [category code]
+- Original passage: "[exact text from original that was changed]"
+- Modified passage: "[exact text in the modified version]"
+- Justification: [Why this is a realistic error and how it would impact BPMN generation]
+</output_format>

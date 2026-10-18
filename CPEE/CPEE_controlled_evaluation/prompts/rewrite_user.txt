@@ -1,0 +1,9 @@
+<context>
+<original_user_input>
+{{ORIGINAL_USER_INPUT}}
+</original_user_input>
+
+<clarification_dialogue_insights>
+{{CLARIFICATION_INSIGHTS}}
+</clarification_dialogue_insights>
+</context>

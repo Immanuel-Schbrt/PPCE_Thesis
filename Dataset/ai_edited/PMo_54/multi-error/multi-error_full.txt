@@ -1,0 +1,17 @@
+MODIFIED PROCESS DESCRIPTION:
+
+The IP checks the request of the INQ. The INQ transmits the transaction data request to the IP. The IP answers the question of the INQ depending on the outcome of the examination.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: AMB
+- Original passage: "The INQ transmits the transaction data request to the IP. The IP checks the request of the INQ."
+- Modified passage: "The IP checks the request of the INQ. The INQ transmits the transaction data request to the IP."
+- Justification: The two opening sentences are swapped, reversing the correct temporal order. An LLM would likely model the IP's checking step as the first task and the INQ's transmission as the second, producing a causally impossible sequence. This mimics a realistic copy-paste or inattentive writing error that reads naturally enough not to raise immediate suspicion.
+
+- Error 2: PD
+- Original passage: [no corresponding passage — sentence inserted]
+- Modified passage: "depending on the outcome of the examination."
+- Justification: This phrase introduces a conditional branching scenario (an XOR gateway depending on the outcome) that does not exist in the actual process model. The ground truth model is purely sequential. An LLM is highly likely to misinterpret this added noise as a core process requirement and hallucinate an XOR gateway and additional end events.

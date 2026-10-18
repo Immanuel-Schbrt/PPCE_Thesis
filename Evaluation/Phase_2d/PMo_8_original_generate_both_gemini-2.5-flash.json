@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-07-02T15:51:22.177Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins when an employee or customer reports an incident. The report is logged into a tracking system and then assigned to the appropriate team for investigation. While one part of the team gathers necessary information the other part identifies the cause of the incident. After both of this is finished, they propose corrective actions. The solution is implemented, which can be a fix, training, or policy change. After the incident is resolved, a follow-up occurs. The incident report is closed, and the process ends after all stakeholders are notified.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The description of solution implementation is ambiguous regarding whether it represents a choice between different paths or merely a description of a single task.",
+        "user_quote": "The solution is implemented, which can be a fix, training, or policy change.",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The phrase 'After the incident is resolved' is vague and could imply a merge point if the previous step involves a decision, or it could simply be a temporal marker for a sequential task.",
+        "user_quote": "After the incident is resolved, a follow-up occurs.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The temporal sequence of the final two tasks ('The incident report is closed' and 'all stakeholders are notified') before the process ends is not explicitly clear.",
+        "user_quote": "The incident report is closed, and the process ends after all stakeholders are notified.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "Misinterpreting this would lead to a fundamentally incorrect process model structure, either by missing an exclusive gateway and its subsequent paths or by incorrectly introducing one.",
+        "inference_options": "The phrasing 'can be A, B, or C' strongly suggests a choice, but it doesn't explicitly state a decision point, making inference difficult without user confirmation.",
+        "user_competence": "The user, as a domain expert, knows whether a choice is made between different types of solutions or if it's a single, undifferentiated step.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If the previous step (Issue 1) involves a decision, this phrase becomes crucial for identifying the correct merge point before the 'follow-up occurs'. Incorrect merging would lead to an invalid or illogical process flow. If Issue 1 is a single task, the impact is lower, but still relevant for clarity.",
+        "inference_options": "If Issue 1 implies a split, it's highly probable this marks a merge. However, it's not explicitly stated as a merge point, leaving room for misinterpretation.",
+        "user_competence": "The user knows if different solution paths converge before a universal follow-up, or if follow-ups are conditional.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 3,
+        "potential_impact": "Incorrectly sequencing these final tasks could misrepresent the actual operational flow, potentially leading to an inaccurate model of the process's conclusion.",
+        "inference_options": "The phrasing 'A, and the process ends after B' most naturally suggests 'A' then 'B' then 'end'. However, 'and' can sometimes imply parallelism, creating ambiguity.",
+        "user_competence": "The user, as a domain expert, has clear knowledge of the intended sequence of these concluding steps.",
+        "severity_score": 0.6
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "When the solution is implemented, do you choose one specific type of action (a fix, training, or a policy change) to carry out, or are these just different ways to describe the single 'implement solution' step?",
+        "options": [
+          {
+            "recommended_answer": "We choose one specific type of action (fix, training, or policy change) to implement.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "These are just examples of what the 'implement solution' step might involve, but it's a single, undifferentiated step.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "After the solution is implemented, does the process always proceed to a follow-up, regardless of whether the solution was a fix, training, or policy change?",
+        "options": [
+          {
+            "recommended_answer": "Yes, a follow-up always occurs after any type of solution is implemented.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "No, the follow-up only occurs for specific types of solutions.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "In the final steps, what is the exact order of 'The incident report is closed' and 'all stakeholders are notified'?",
+        "options": [
+          {
+            "recommended_answer": "First, the incident report is closed, and then all stakeholders are notified.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "First, all stakeholders are notified, and then the incident report is closed.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "The incident report is closed and all stakeholders are notified at the same time.",
+            "confidence": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The description of solution implementation is ambiguous regarding whether it represents a choice between different paths or merely a description of a single task.",
+        "user_quote": "The solution is implemented, which can be a fix, training, or policy change.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "Misinterpreting this would lead to a fundamentally incorrect process model structure, either by missing an exclusive gateway and its subsequent paths or by incorrectly introducing one.",
+        "inference_options": "The phrasing 'can be A, B, or C' strongly suggests a choice, but it doesn't explicitly state a decision point, making inference difficult without user confirmation.",
+        "user_competence": "The user, as a domain expert, knows whether a choice is made between different types of solutions or if it's a single, undifferentiated step.",
+        "severity_score": 0.9
+      },
+      "question": "When the solution is implemented, do you choose one specific type of action (a fix, training, or a policy change) to carry out, or are these just different ways to describe the single 'implement solution' step?",
+      "recommendations": [
+        {
+          "recommended_answer": "We choose one specific type of action (fix, training, or policy change) to implement.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "These are just examples of what the 'implement solution' step might involve, but it's a single, undifferentiated step.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "We choose one specific type of action (fix, training, or policy change) to implement.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The phrase 'After the incident is resolved' is vague and could imply a merge point if the previous step involves a decision, or it could simply be a temporal marker for a sequential task.",
+        "user_quote": "After the incident is resolved, a follow-up occurs.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If the previous step (Issue 1) involves a decision, this phrase becomes crucial for identifying the correct merge point before the 'follow-up occurs'. Incorrect merging would lead to an invalid or illogical process flow. If Issue 1 is a single task, the impact is lower, but still relevant for clarity.",
+        "inference_options": "If Issue 1 implies a split, it's highly probable this marks a merge. However, it's not explicitly stated as a merge point, leaving room for misinterpretation.",
+        "user_competence": "The user knows if different solution paths converge before a universal follow-up, or if follow-ups are conditional.",
+        "severity_score": 0.7
+      },
+      "question": "After the solution is implemented, does the process always proceed to a follow-up, regardless of whether the solution was a fix, training, or policy change?",
+      "recommendations": [
+        {
+          "recommended_answer": "Yes, a follow-up always occurs after any type of solution is implemented.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "No, the follow-up only occurs for specific types of solutions.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Yes, a follow-up always occurs after any type of solution is implemented.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The temporal sequence of the final two tasks ('The incident report is closed' and 'all stakeholders are notified') before the process ends is not explicitly clear.",
+        "user_quote": "The incident report is closed, and the process ends after all stakeholders are notified.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "Incorrectly sequencing these final tasks could misrepresent the actual operational flow, potentially leading to an inaccurate model of the process's conclusion.",
+        "inference_options": "The phrasing 'A, and the process ends after B' most naturally suggests 'A' then 'B' then 'end'. However, 'and' can sometimes imply parallelism, creating ambiguity.",
+        "user_competence": "The user, as a domain expert, has clear knowledge of the intended sequence of these concluding steps.",
+        "severity_score": 0.6
+      },
+      "question": "In the final steps, what is the exact order of 'The incident report is closed' and 'all stakeholders are notified'?",
+      "recommendations": [
+        {
+          "recommended_answer": "First, the incident report is closed, and then all stakeholders are notified.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The incident report is closed and all stakeholders are notified at the same time.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "First, all stakeholders are notified, and then the incident report is closed.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "First, the incident report is closed, and then all stakeholders are notified.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign Incident to Team)\n2:task:(Assign Incident to Team) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Gather Information)\n3:parallelgateway:{AND} --> 5:task:(Identify Cause)\n4:task:(Gather Information) --> 6:parallelgateway:{AND}\n5:task:(Identify Cause) --> 6:parallelgateway:{AND}\n6:parallelgateway:{AND} --> 7:task:(Propose Corrective Actions)\n7:task:(Propose Corrective Actions) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Fix| 9:task:(Implement Fix)\n8:exclusivegateway:{x} --> |Training| 10:task:(Provide Training)\n8:exclusivegateway:{x} --> |Policy Change| 11:task:(Implement Policy Change)\n9:task:(Implement Fix) --> 12:exclusivegateway:{x}\n10:task:(Provide Training) --> 12:exclusivegateway:{x}\n11:task:(Implement Policy Change) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:task:(Perform Follow-up)\n13:task:(Perform Follow-up) --> 14:task:(Close Incident Report)\n14:task:(Close Incident Report) --> 15:task:(Notify Stakeholders)\n15:task:(Notify Stakeholders) --> 16:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign Incident to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Gather Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Identify Cause</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Propose Corrective Actions</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e4\">\n    <alternative condition=\"Fix\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Implement Fix</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Training\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Provide Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Policy Change\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Implement Policy Change</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a31\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a35\" endpoint=\"\" a:alt_id=\"15\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "This process begins when an employee or customer reports an incident. The report is logged into a tracking system and then assigned to the appropriate team for investigation. In parallel, one part of the team gathers necessary information while the other part identifies the cause of the incident. After both of these parallel tasks are completed, the team proposes corrective actions. Following the proposal of corrective actions, an exclusive choice is made to implement one specific type of solution: either a fix, training, or a policy change. After the chosen solution is implemented, the incident is considered resolved, and a follow-up task always occurs. Subsequently, the incident report is closed. Finally, all stakeholders are notified, and the process ends.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 106.69,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign Team for Investigation)\n2:task:(Assign Team for Investigation) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Gather Information)\n3:parallelgateway:{AND} --> 5:task:(Identify Cause)\n4:task:(Gather Information) --> 6:parallelgateway:{AND}\n5:task:(Identify Cause) --> 6:parallelgateway:{AND}\n6:parallelgateway:{AND} --> 7:task:(Propose Corrective Actions)\n7:task:(Propose Corrective Actions) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Fix| 9:task:(Implement Fix)\n8:exclusivegateway:{x} --> |Training| 10:task:(Implement Training)\n8:exclusivegateway:{x} --> |Policy Change| 11:task:(Implement Policy Change)\n9:task:(Implement Fix) --> 12:exclusivegateway:{x}\n10:task:(Implement Training) --> 12:exclusivegateway:{x}\n11:task:(Implement Policy Change) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:task:(Perform Follow-up)\n13:task:(Perform Follow-up) --> 14:task:(Close Incident Report)\n14:task:(Close Incident Report) --> 15:task:(Notify Stakeholders)\n15:task:(Notify Stakeholders) --> 16:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign Team for Investigation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Gather Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Identify Cause</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Propose Corrective Actions</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e4\">\n    <alternative condition=\"Fix\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Implement Fix</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Training\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Implement Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Policy Change\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Implement Policy Change</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a31\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a35\" endpoint=\"\" a:alt_id=\"15\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 113.21
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign Incident to Team)\n2:task:(Assign Incident to Team) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Gather Information)\n3:parallelgateway:{AND} --> 5:task:(Identify Cause)\n4:task:(Gather Information) --> 6:parallelgateway:{AND}\n5:task:(Identify Cause) --> 6:parallelgateway:{AND}\n6:parallelgateway:{AND} --> 7:task:(Propose Corrective Actions)\n7:task:(Propose Corrective Actions) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Fix| 9:task:(Implement Fix)\n8:exclusivegateway:{x} --> |Training| 10:task:(Provide Training)\n8:exclusivegateway:{x} --> |Policy Change| 11:task:(Implement Policy Change)\n9:task:(Implement Fix) --> 12:exclusivegateway:{x}\n10:task:(Provide Training) --> 12:exclusivegateway:{x}\n11:task:(Implement Policy Change) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:task:(Perform Follow-up)\n13:task:(Perform Follow-up) --> 14:task:(Close Incident Report)\n14:task:(Close Incident Report) --> 15:task:(Notify Stakeholders)\n15:task:(Notify Stakeholders) --> 16:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign Incident to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Gather Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Identify Cause</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Propose Corrective Actions</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e4\">\n    <alternative condition=\"Fix\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Implement Fix</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Training\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Provide Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Policy Change\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Implement Policy Change</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a31\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a35\" endpoint=\"\" a:alt_id=\"15\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "This process begins when an employee or customer reports an incident. The report is logged into a tracking system and then assigned to the appropriate team for investigation. In parallel, one part of the team gathers necessary information while the other part identifies the cause of the incident. After both of these parallel tasks are completed, the team proposes corrective actions. Following the proposal of corrective actions, an exclusive choice is made to implement one specific type of solution: either a fix, training, or a policy change. After the chosen solution is implemented, the incident is considered resolved, and a follow-up task always occurs. Subsequently, the incident report is closed. Finally, all stakeholders are notified, and the process ends.",
+    "time_to_completion_seconds": 146.96
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign Incident to Team)\n2:task:(Assign Incident to Team) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Gather Information)\n3:parallelgateway:{AND} --> 5:task:(Identify Cause)\n4:task:(Gather Information) --> 6:parallelgateway:{AND}\n5:task:(Identify Cause) --> 6:parallelgateway:{AND}\n6:parallelgateway:{AND} --> 7:task:(Propose Corrective Actions)\n7:task:(Propose Corrective Actions) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Fix| 9:task:(Implement Fix)\n8:exclusivegateway:{x} --> |Training| 10:task:(Provide Training)\n8:exclusivegateway:{x} --> |Policy Change| 11:task:(Implement Policy Change)\n9:task:(Implement Fix) --> 12:exclusivegateway:{x}\n10:task:(Provide Training) --> 12:exclusivegateway:{x}\n11:task:(Implement Policy Change) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:task:(Perform Follow-up)\n13:task:(Perform Follow-up) --> 14:task:(Close Incident Report)\n14:task:(Close Incident Report) --> 15:task:(Notify Stakeholders)\n15:task:(Notify Stakeholders) --> 16:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign Incident to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Gather Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Identify Cause</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Propose Corrective Actions</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e4\">\n    <alternative condition=\"Fix\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Implement Fix</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Training\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Provide Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Policy Change\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Implement Policy Change</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a31\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a35\" endpoint=\"\" a:alt_id=\"15\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Incident Report)\n1:task:(Log Incident Report) --> 2:task:(Assign Team for Investigation)\n2:task:(Assign Team for Investigation) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Gather Information)\n3:parallelgateway:{AND} --> 5:task:(Identify Cause)\n4:task:(Gather Information) --> 6:parallelgateway:{AND}\n5:task:(Identify Cause) --> 6:parallelgateway:{AND}\n6:parallelgateway:{AND} --> 7:task:(Propose Corrective Actions)\n7:task:(Propose Corrective Actions) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Fix| 9:task:(Implement Fix)\n8:exclusivegateway:{x} --> |Training| 10:task:(Implement Training)\n8:exclusivegateway:{x} --> |Policy Change| 11:task:(Implement Policy Change)\n9:task:(Implement Fix) --> 12:exclusivegateway:{x}\n10:task:(Implement Training) --> 12:exclusivegateway:{x}\n11:task:(Implement Policy Change) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:task:(Perform Follow-up)\n13:task:(Perform Follow-up) --> 14:task:(Close Incident Report)\n14:task:(Close Incident Report) --> 15:task:(Notify Stakeholders)\n15:task:(Notify Stakeholders) --> 16:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Assign Team for Investigation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Gather Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Identify Cause</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Propose Corrective Actions</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e4\">\n    <alternative condition=\"Fix\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Implement Fix</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Training\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Implement Training</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Policy Change\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Implement Policy Change</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a31\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Perform Follow-up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n    <parameters>\n      <label>Close Incident Report</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a35\" endpoint=\"\" a:alt_id=\"15\">\n    <parameters>\n      <label>Notify Stakeholders</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

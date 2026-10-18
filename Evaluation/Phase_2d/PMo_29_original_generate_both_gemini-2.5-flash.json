@@ -1,0 +1,217 @@
+{
+  "timestamp": "2026-07-03T07:38:10.174Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Work and Live in Austria Please check the requirements for working and living in Austria. The following applies to third-country nationals seeking to combine gainful employment with residence in Austria. Rot-Weiss-Rot Card Requirements Eligibility for a Rot-Weiss-Rot Card must first be established. Since the applicable requirements differ depending on personal circumstances, applicants must identify and verify the requirements for the category that applies to them; these categories include, among others: graduates of an Austrian higher education institution, independent key employees, start-up founders, other key employees, particularly highly qualified people, and skilled workers in shortage occupations. Only one of these categories needs to be fulfilled for the application to proceed. Once the requirements for the applicable category have been confirmed, and before an application can be lodged, it must be determined whether all supporting documents are already available or still need to be prepared; where documents are missing, they must be compiled and prepared for submission with the Rot-Weiss-Rot Card application. Supporting documentation The following items are generally required and can be obtained and compiled independently of one another: proof of Austrian health insurance coverage, together with the corresponding documentation of that coverage a residence permit application documentation proving sufficient means of subsistence (financial independence) for the duration of the intended stay a birth certificate a passport photo (portrait format, 35 x 45 mm) in accordance with the specified passport photo criteria confirmation that the applicant's travel document is currently valid; a travel document valid in Austria, with a validity period exceeding the duration of the intended stay by at least three months and with at least two empty pages, that was issued within the last ten years. Where the travel document does not meet this requirement, a new passport must be requested before proceeding suitable accommodation: a suitable apartment must be found, and its rent negotiated with the landlord. Where negotiations are successful, a rental contract is signed; where they are not successful, the matter must be escalated (e.g. to a relocation service or by continuing the search) before proceeding Submission and review Once all of the above documentation has been compiled, it is submitted to the relevant agency (→ BMEIA or competent immigration authority) for review. The agency's automated system checks whether the submitted documentation fulfills the applicable requirements. Where the review confirms that a bank account is required as part of the application (for example, to prove financial means or, for start-up founders, to provide business capital), a bank account must be requested via the bank's website; the bank then creates the account and sends an email confirmation. Should this process not be completed successfully, it must be escalated (e.g. by way of an in-person appointment at the bank). Where no bank account is required, this step is not necessary and the process continues without it. Visa validity and renewal Independently of the Rot-Weiss-Rot Card process, general principles and requirements apply for the issue of visas, and the validity of an existing visa or residence title must be checked on a recurring basis, e.g. every x months, and renewed before it lapses, for as long as continued residence is intended. The requirements are as follows: visa application form a travel document valid in Austria, with a validity period exceeding the duration of the visa by at least three months and with at least two empty pages, that was issued within the last ten years a passport photo (portrait format, 35 x 45 mm) in accordance with the specified passport photo criteria presentation of a fully comprehensive travel health insurance policy for the planned duration of the stay (amount of cover: 30.000 Euro, valid for the entire Schengen area) proof of sufficient means of subsistence for the duration of the intended stay and for the return journey to the country of origin or residence other evidence requested by the relevant authorities (hotel reservations, invitations, booking confirmations, return flight ticket, proof of gainful employment etc.) - as these are adapted to local standards and coordinated with other Schengen representations, the evidence to be provided may vary depending on location absence of other grounds for refusal (residence prohibition, alert issued by a Schengen country) Depending on the circumstances, additional documents may be requested. Please contact the representation in advance for more information. Generally speaking, all visa types are issued by representation offices (→ BMEIA) abroad or, in specific exceptional cases, by certain border control posts or, where extension of the visa is permitted, by the state police headquarters. Schengen visas must be issued by the representation office of the country in which the main travel destination of the visa applicant is located. If the applicant intends to spend an equal amount of time in several countries (for example, when touring), the competent representation office is that of the country in whose territory the main travel destination is located, on the basis of the length and purpose of the stay. If it is not possible to determine a main travel destination, the member country of first entry into the Schengen area is responsible for issuing the visa. Territorial competence for applications for category A and C visas falls to the representation office in the consular district where the legal place of residence of the applicant is located. A representation office may claim exceptional competence for applications from third-country nationals legally residing but not registered in their district if the applicant can provide justification as to why they had to submit their application to that particular consulate. Type D visas, however, must be applied for at the competent Austrian representation. The provisions of Section 8 of the FPG apply to type D visas. In accordance with these provisions, the territorial competence for carrying out official actions in relation to visas is determined on the basis of the foreign national's place of residence (i.e. their centre of interest, verifiable by means of e.g. registration forms, residence permit, visa). A list of all representation offices (addresses, telephone numbers, opening hours, special requirements for issuing visas etc.) can be found on the website of the Federal Ministry of European and International Affairs.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The process flow after unsuccessful accommodation negotiations and escalation is unclear. It's not specified how the process proceeds or if it loops back to an earlier step.",
+        "user_quote": "Where negotiations are successful, a rental contract is signed; where they are not successful, the matter must be escalated (e.g. to a relocation service or by continuing the search) before proceeding",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The process flow after an unsuccessful bank account creation and subsequent escalation is unclear. It's not specified how the process proceeds or if it loops back to an earlier step.",
+        "user_quote": "Should this process not be completed successfully, it must be escalated (e.g. by way of an in-person appointment at the bank).",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The user's input describes both the Rot-Weiss-Rot Card application and general visa principles, explicitly stating the latter is 'Independently of the Rot-Weiss-Rot Card process'. It is ambiguous whether both processes should be modeled as separate entities, or if the visa information is merely background context for the primary Rot-Weiss-Rot Card process.",
+        "user_quote": "Independently of the Rot-Weiss-Rot Card process, general principles and requirements apply for the issue of visas, and the validity of an existing visa or residence title must be checked on a recurring basis, e.g. every x months, and renewed before it lapses, for as long as continued residence is intended.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If unresolved, the model would have an open-ended or ambiguous path after failed accommodation negotiations, failing to accurately represent the complete process flow and the user's likely intent that accommodation must eventually be secured.",
+        "inference_options": "It is difficult to infer the exact next step. While 'continuing the search' suggests a retry, it doesn't explicitly state a loop back to 'find suitable apartment' or if a different strategy is employed.",
+        "user_competence": "The user, as a domain expert, would know the defined procedure for handling unsuccessful accommodation negotiations and subsequent escalation.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If unresolved, the model would have an open-ended or ambiguous path after a failed bank account creation, misrepresenting the actual process logic, especially if the bank account is a mandatory requirement.",
+        "inference_options": "It is difficult to infer the exact next step. While 'in-person appointment' suggests a retry, it doesn't explicitly state a loop back to 'request bank account' or if a different strategy is employed.",
+        "user_competence": "The user, as a domain expert, would know the defined procedure for handling unsuccessful bank account creation and subsequent escalation.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 3,
+        "potential_impact": "If unresolved, the system might either model only one process, omit a desired separate process, or incorrectly integrate independent information, leading to a model that does not match the user's intended scope and structure.",
+        "inference_options": "The text clearly separates the two topics, but the user's overall intent for modeling this input (one process, two separate processes, or one primary process with background information) is not explicitly stated.",
+        "user_competence": "The user is the only one who can clarify their intent regarding the scope and relationship of the different processes described.",
+        "severity_score": 0.8
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "If negotiations for suitable accommodation are not successful and the matter is escalated, what happens next in the process?",
+        "options": [
+          {
+            "recommended_answer": "The process loops back to finding a suitable apartment.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The process ends because suitable accommodation could not be found.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "A different, unmentioned process is initiated to secure accommodation.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "If the bank account creation process is not completed successfully and is escalated, what happens next?",
+        "options": [
+          {
+            "recommended_answer": "The process loops back to requesting a bank account.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The process ends because a bank account could not be created.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "A different, unmentioned process is initiated to create a bank account.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "You described both the Rot-Weiss-Rot Card application and general visa principles. Do you want to model both as separate processes, or should the visa information be considered background context for the Rot-Weiss-Rot Card process only?",
+        "options": [
+          {
+            "recommended_answer": "Model only the Rot-Weiss-Rot Card application process.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "Model both the Rot-Weiss-Rot Card application and the visa process as two separate, independent processes.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "Model the visa process as a sub-process or related process within the Rot-Weiss-Rot Card application.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The process flow after unsuccessful accommodation negotiations and escalation is unclear. It's not specified how the process proceeds or if it loops back to an earlier step.",
+        "user_quote": "Where negotiations are successful, a rental contract is signed; where they are not successful, the matter must be escalated (e.g. to a relocation service or by continuing the search) before proceeding",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If unresolved, the model would have an open-ended or ambiguous path after failed accommodation negotiations, failing to accurately represent the complete process flow and the user's likely intent that accommodation must eventually be secured.",
+        "inference_options": "It is difficult to infer the exact next step. While 'continuing the search' suggests a retry, it doesn't explicitly state a loop back to 'find suitable apartment' or if a different strategy is employed.",
+        "user_competence": "The user, as a domain expert, would know the defined procedure for handling unsuccessful accommodation negotiations and subsequent escalation.",
+        "severity_score": 0.9
+      },
+      "question": "If negotiations for suitable accommodation are not successful and the matter is escalated, what happens next in the process?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process loops back to finding a suitable apartment.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The process ends because suitable accommodation could not be found.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "A different, unmentioned process is initiated to secure accommodation.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process loops back to finding a suitable apartment.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The process flow after an unsuccessful bank account creation and subsequent escalation is unclear. It's not specified how the process proceeds or if it loops back to an earlier step.",
+        "user_quote": "Should this process not be completed successfully, it must be escalated (e.g. by way of an in-person appointment at the bank).",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If unresolved, the model would have an open-ended or ambiguous path after a failed bank account creation, misrepresenting the actual process logic, especially if the bank account is a mandatory requirement.",
+        "inference_options": "It is difficult to infer the exact next step. While 'in-person appointment' suggests a retry, it doesn't explicitly state a loop back to 'request bank account' or if a different strategy is employed.",
+        "user_competence": "The user, as a domain expert, would know the defined procedure for handling unsuccessful bank account creation and subsequent escalation.",
+        "severity_score": 0.9
+      },
+      "question": "If the bank account creation process is not completed successfully and is escalated, what happens next?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process loops back to requesting a bank account.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The process ends because a bank account could not be created.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "A different, unmentioned process is initiated to create a bank account.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process loops back to requesting a bank account.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The user's input describes both the Rot-Weiss-Rot Card application and general visa principles, explicitly stating the latter is 'Independently of the Rot-Weiss-Rot Card process'. It is ambiguous whether both processes should be modeled as separate entities, or if the visa information is merely background context for the primary Rot-Weiss-Rot Card process.",
+        "user_quote": "Independently of the Rot-Weiss-Rot Card process, general principles and requirements apply for the issue of visas, and the validity of an existing visa or residence title must be checked on a recurring basis, e.g. every x months, and renewed before it lapses, for as long as continued residence is intended.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "If unresolved, the system might either model only one process, omit a desired separate process, or incorrectly integrate independent information, leading to a model that does not match the user's intended scope and structure.",
+        "inference_options": "The text clearly separates the two topics, but the user's overall intent for modeling this input (one process, two separate processes, or one primary process with background information) is not explicitly stated.",
+        "user_competence": "The user is the only one who can clarify their intent regarding the scope and relationship of the different processes described.",
+        "severity_score": 0.8
+      },
+      "question": "You described both the Rot-Weiss-Rot Card application and general visa principles. Do you want to model both as separate processes, or should the visa information be considered background context for the Rot-Weiss-Rot Card process only?",
+      "recommendations": [
+        {
+          "recommended_answer": "Model both the Rot-Weiss-Rot Card application and the visa process as two separate, independent processes.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "Model only the Rot-Weiss-Rot Card application process.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "Model the visa process as a sub-process or related process within the Rot-Weiss-Rot Card application.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Model only the Rot-Weiss-Rot Card application process.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": null,
+  "rewritten_description": "This process describes the steps for third-country nationals seeking to combine gainful employment with residence in Austria by applying for a Rot-Weiss-Rot Card.\n\nTo begin, eligibility for a Rot-Weiss-Rot Card must be established. Since requirements vary based on personal circumstances, applicants must identify and verify the specific requirements for their applicable category. These categories include, among others, graduates of an Austrian higher education institution, independent key employees, start-up founders, other key employees, particularly highly qualified people, and skilled workers in shortage occupations. Only one of these categories needs to be fulfilled for the application to proceed. Once the requirements for the applicable category have been confirmed, the next task is to determine whether all supporting documents are already available or still need to be prepared. If documents are missing, they must be compiled and prepared for submission with the Rot-Weiss-Rot Card application.\n\nThe following supporting documents are generally required and can be obtained and compiled independently of one another:\nProof of Austrian health insurance coverage, along with its corresponding documentation.\nA residence permit application documentation.\nDocumentation proving sufficient means of subsistence (financial independence) for the duration of the intended stay.\nA birth certificate.\nA passport photo (portrait format, 35 x 45 mm) in accordance with specified passport photo criteria.\nConfirmation that the applicant's travel document is currently valid. This travel document must be valid in Austria, have a validity period exceeding the duration of the intended stay by at least three months, and contain at least two empty pages, having been issued within the last ten years. If the travel document does not meet these requirements, a new passport must be requested before proceeding.\n\nFor suitable accommodation, an apartment must first be found. After finding an apartment, its rent is negotiated with the landlord. If negotiations are successful, a rental contract is signed. If negotiations are not successful, the matter must be escalated (e.g., to a relocation service or by continuing the search), and the process then loops back to finding a suitable apartment until accommodation is secured.\n\nOnce all required documentation has been compiled, it is submitted to the relevant agency (e.g., BMEIA or competent immigration authority) for review. The agency's automated system then checks whether the submitted documentation fulfills the applicable requirements.\n\nDuring this review, if it is confirmed that a bank account is required as part of the application (for example, to prove financial means or, for start-up founders, to provide business capital), a bank account must be requested via the bank's website. The bank then creates the account and sends an email confirmation. Should this process not be completed successfully, it must be escalated (e.g., by way of an in-person appointment at the bank), and the process loops back to requesting a bank account until it is successfully created. If no bank account is required, this task is skipped, and the process continues without it.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 182.41,
+  "append_output": null,
+  "rewrite_output": null
+}

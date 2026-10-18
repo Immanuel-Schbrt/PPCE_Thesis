@@ -1,0 +1,21 @@
+MODIFIED PROCESS DESCRIPTION:
+The MSPN sends a dismissal to the MSPO. In line with current procedures, all dismissals are subject to standard processing timelines. The MSPO can reject and confirm the dismissal of the MSPN. The MSPO reviews the dismissal.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: PD
+- Original passage: *(no equivalent — sentence inserted)*
+- Modified passage: "In line with current procedures, all dismissals are subject to standard processing timelines."
+- Justification: This sentence sounds procedurally plausible and blends naturally into the description, but carries no actual process flow logic. An LLM might attempt to represent "standard processing timelines" as a timer intermediate event or an additional administrative task, adding spurious elements to the model.
+
+- Error 2: AMB
+- Original passage: "The MSPO rejects the dismissal of the MSPN or The MSPO confirms the dismissal of the MSPN."
+- Modified passage: "The MSPO can reject and confirm the dismissal of the MSPN."
+- Justification: The original phrasing presents two grammatically independent clauses, each clearly constituting a distinct task following a branching gateway. The compressed form collapses both into a single clause, making it ambiguous whether this is one task with an internal decision or two separate tasks. An LLM may model it as a single task (e.g., "MSPO rejects or confirms dismissal") rather than an XOR gateway feeding two distinct task branches.
+
+- Error 3: AMB
+- Original passage: "The MSPO reviews the dismissal. The MSPO rejects the dismissal of the MSPN or The MSPO confirms the dismissal of the MSPN."
+- Modified passage: "The MSPO can reject and confirm the dismissal of the MSPN. The MSPO reviews the dismissal."
+- Justification: Swapping the order of the decision step and the review step inverts the correct sequence. The review is a prerequisite to the decision in the original model, but here it appears last, after the outcome. An LLM is likely to model the review as a downstream step following the gateway outcomes — or even as a loopback — rather than as the task that precedes and motivates the exclusive split.

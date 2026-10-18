@@ -1,0 +1,7 @@
+This process begins when a customer places an order through an online platform or over the phone.
+The system automatically generates an order confirmation and sends it to the customer.
+The warehouse team picks and packs the items, and a shipping label is generated simultaneously.
+The order is then handed over to a logistics provider for delivery.
+Tracking information is sent to the customer.
+The process continues as the shipment is iteratively monitored until it reaches the customer's address.
+After successful delivery, the process ends or the customer gives feedback or returns the order, and then the process ends.

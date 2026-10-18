@@ -1,0 +1,6 @@
+This process begins with monitoring inventory levels in a warehouse or store. This is done continously. 
+When stock reaches a predefined threshold, an automated alert or manual alert signals the need to reorder. 
+The procurement team then places an order with suppliers. 
+Once the order is placed, the inventory system updates with expected delivery dates. 
+Upon receiving the stock, it is recorded in the system, while inspected for quality, and then placed on shelves or in storage. 
+The process ends when the inventory levels are updated after the restock is complete.

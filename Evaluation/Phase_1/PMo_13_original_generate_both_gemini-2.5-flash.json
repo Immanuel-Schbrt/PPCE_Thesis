@@ -1,0 +1,167 @@
+{
+  "timestamp": "2026-07-01T13:44:27.000Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process begins when a customer files a complaint about a product or service. Customer service logs the complaint and assigns it to the relevant department for investigation. After reviewing the details, the team determines whether the complaint is valid and whether a refund is justified and notifies the customer with the decision. If a refund is approved, the financial team processes the reimbursement. The complaint is marked as resolved once the customer receives the refund or directly after notifying the customer in case the refund was rejected. After resolving the case, customers can provide feedback on their satisfaction.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The input states that the team 'determines whether the complaint is valid and whether a refund is justified'. However, the subsequent flow only explicitly branches based on whether 'a refund is approved'. It is unclear what the distinct outcomes of this determination are, especially how the 'complaint valid' status influences the process flow if a refund is not justified. This could lead to an incorrect representation of the decision logic.",
+        "user_quote": "the team determines whether the complaint is valid and whether a refund is justified",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The phrase 'customers can provide feedback on their satisfaction' indicates an optional activity. It is not clear how this optionality is handled within the process flow. Specifically, whether it is an explicit choice offered to the customer within the process, or an activity that occurs outside the defined process scope.",
+        "user_quote": "customers can provide feedback on their satisfaction.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If this ambiguity remains unresolved, the generated process model might incorrectly represent the decision logic. It could either oversimplify the decision into a single 'refund approved/rejected' gateway, or misinterpret the role of 'complaint valid' as a separate branching condition, leading to a model that does not accurately reflect the user's intended business rules.",
+        "inference_options": "It is difficult to infer the exact decision outcomes without making assumptions. While it's possible 'complaint valid' is a prerequisite for 'refund justified', the explicit 'and' suggests it might be a distinct condition with potential separate implications for the process flow.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to clarify the specific conditions and outcomes of their complaint validation and refund justification process.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If this missing information is not clarified, the process model might either omit the feedback task entirely, model it as a mandatory step, or represent its optionality incorrectly (e.g., using an inappropriate gateway type). This would affect the completeness and accuracy of the process flow, especially regarding customer interaction at the end of the process.",
+        "inference_options": "While 'can' often implies an optional path via an exclusive gateway, it could also mean the activity is outside the scope of the described process. Inferring would involve making an assumption about the user's intent regarding the process boundaries.",
+        "user_competence": "The user, as a domain expert, knows whether providing feedback is an integral, optional step within the defined process or an activity that falls outside its scope.",
+        "severity_score": 0.7
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned that 'the team determines whether the complaint is valid and whether a refund is justified'. Could you clarify the distinct outcomes of this determination? For example, what happens if the complaint is valid but a refund is not justified, compared to if the complaint is not valid at all?",
+        "options": [
+          {
+            "recommended_answer": "There are two main outcomes: either a refund is approved, or a refund is rejected. The 'complaint valid' check is part of deciding if a refund is justified.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "There are three distinct outcomes: a refund is approved, a refund is rejected because the complaint is valid but a refund is not justified, or a refund is rejected because the complaint is not valid.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "There are more than two distinct outcomes, and different actions are taken based on whether the complaint is valid, even if no refund is justified.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You stated that 'customers can provide feedback on their satisfaction'. Is providing feedback an optional step within this process that the customer chooses to do, or is it an activity that happens outside the main process flow?",
+        "options": [
+          {
+            "recommended_answer": "It's an optional step within the process; the customer is given the choice to provide feedback or not.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "It's an activity that happens outside the scope of this particular process.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "It's a mandatory step; customers are always required to provide feedback.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The input states that the team 'determines whether the complaint is valid and whether a refund is justified'. However, the subsequent flow only explicitly branches based on whether 'a refund is approved'. It is unclear what the distinct outcomes of this determination are, especially how the 'complaint valid' status influences the process flow if a refund is not justified. This could lead to an incorrect representation of the decision logic.",
+        "user_quote": "the team determines whether the complaint is valid and whether a refund is justified",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If this ambiguity remains unresolved, the generated process model might incorrectly represent the decision logic. It could either oversimplify the decision into a single 'refund approved/rejected' gateway, or misinterpret the role of 'complaint valid' as a separate branching condition, leading to a model that does not accurately reflect the user's intended business rules.",
+        "inference_options": "It is difficult to infer the exact decision outcomes without making assumptions. While it's possible 'complaint valid' is a prerequisite for 'refund justified', the explicit 'and' suggests it might be a distinct condition with potential separate implications for the process flow.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to clarify the specific conditions and outcomes of their complaint validation and refund justification process.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned that 'the team determines whether the complaint is valid and whether a refund is justified'. Could you clarify the distinct outcomes of this determination? For example, what happens if the complaint is valid but a refund is not justified, compared to if the complaint is not valid at all?",
+      "recommendations": [
+        {
+          "recommended_answer": "There are two main outcomes: either a refund is approved, or a refund is rejected. The 'complaint valid' check is part of deciding if a refund is justified.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "There are three distinct outcomes: a refund is approved, a refund is rejected because the complaint is valid but a refund is not justified, or a refund is rejected because the complaint is not valid.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "There are more than two distinct outcomes, and different actions are taken based on whether the complaint is valid, even if no refund is justified.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "There are two main outcomes: either a refund is approved, or a refund is rejected. The 'complaint valid' check is part of deciding if a refund is justified.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The phrase 'customers can provide feedback on their satisfaction' indicates an optional activity. It is not clear how this optionality is handled within the process flow. Specifically, whether it is an explicit choice offered to the customer within the process, or an activity that occurs outside the defined process scope.",
+        "user_quote": "customers can provide feedback on their satisfaction.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If this missing information is not clarified, the process model might either omit the feedback task entirely, model it as a mandatory step, or represent its optionality incorrectly (e.g., using an inappropriate gateway type). This would affect the completeness and accuracy of the process flow, especially regarding customer interaction at the end of the process.",
+        "inference_options": "While 'can' often implies an optional path via an exclusive gateway, it could also mean the activity is outside the scope of the described process. Inferring would involve making an assumption about the user's intent regarding the process boundaries.",
+        "user_competence": "The user, as a domain expert, knows whether providing feedback is an integral, optional step within the defined process or an activity that falls outside its scope.",
+        "severity_score": 0.7
+      },
+      "question": "You stated that 'customers can provide feedback on their satisfaction'. Is providing feedback an optional step within this process that the customer chooses to do, or is it an activity that happens outside the main process flow?",
+      "recommendations": [
+        {
+          "recommended_answer": "It's an optional step within the process; the customer is given the choice to provide feedback or not.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "It's an activity that happens outside the scope of this particular process.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "It's a mandatory step; customers are always required to provide feedback.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "It's an optional step within the process; the customer is given the choice to provide feedback or not.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Complaint and Assign)\n1:task:(Log Complaint and Assign) --> 2:task:(Determine Refund Justification)\n2:task:(Determine Refund Justification) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Refund Approved| 4:task:(Process Reimbursement)\n3:exclusivegateway:{x} --> |Refund Rejected| 6:exclusivegateway:{x}\n4:task:(Process Reimbursement) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> 5:task:(Notify Customer of Decision)\n5:task:(Notify Customer of Decision) --> 7:task:(Mark Complaint as Resolved)\n7:task:(Mark Complaint as Resolved) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Provide Feedback| 9:task:(Receive Customer Feedback)\n8:exclusivegateway:{x} --> |No Feedback| 10:exclusivegateway:{x}\n9:task:(Receive Customer Feedback) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Complaint and Assign</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Determine Refund Justification</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Refund Approved\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Process Reimbursement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Refund Rejected\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Notify Customer of Decision</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Mark Complaint as Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e4\">\n    <alternative condition=\"Provide Feedback\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Receive Customer Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Feedback\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins when a customer files a complaint about a product or service. Customer service then logs the complaint and assigns it to the relevant department for investigation. After reviewing the details, the relevant department determines if a refund is justified, which includes checking if the complaint is valid. This determination has two main outcomes: either a refund is approved or a refund is rejected. The customer is then notified of this decision. If a refund is approved, the financial team processes the reimbursement. The complaint is marked as resolved once the customer receives the refund, or directly after the customer is notified of the rejected refund decision. Following the resolution of the case, customers have the option to provide feedback on their satisfaction.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 149.09,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log and Assign Complaint)\n1:task:(Log and Assign Complaint) --> 2:task:(Review & Notify Customer of Decision)\n2:task:(Review & Notify Customer of Decision) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Refund Approved| 4:task:(Process Reimbursement)\n3:exclusivegateway:{x} --> |Refund Rejected| 5:exclusivegateway:{x}\n4:task:(Process Reimbursement) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:task:(Mark Complaint as Resolved)\n6:task:(Mark Complaint as Resolved) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> |Yes, Provide Feedback| 8:task:(Provide Feedback)\n7:exclusivegateway:{x} --> |No, Skip Feedback| 9:exclusivegateway:{x}\n8:task:(Provide Feedback) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log and Assign Complaint</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Review &amp; Notify Customer of Decision</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Refund Approved\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Process Reimbursement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Refund Rejected\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Mark Complaint as Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"7\" eid=\"e4\">\n    <alternative condition=\"Yes, Provide Feedback\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Provide Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No, Skip Feedback\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 158.61
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Complaint and Assign)\n1:task:(Log Complaint and Assign) --> 2:task:(Determine Refund Justification)\n2:task:(Determine Refund Justification) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Refund Approved| 4:task:(Process Reimbursement)\n3:exclusivegateway:{x} --> |Refund Rejected| 6:exclusivegateway:{x}\n4:task:(Process Reimbursement) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> 5:task:(Notify Customer of Decision)\n5:task:(Notify Customer of Decision) --> 7:task:(Mark Complaint as Resolved)\n7:task:(Mark Complaint as Resolved) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Provide Feedback| 9:task:(Receive Customer Feedback)\n8:exclusivegateway:{x} --> |No Feedback| 10:exclusivegateway:{x}\n9:task:(Receive Customer Feedback) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Complaint and Assign</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Determine Refund Justification</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Refund Approved\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Process Reimbursement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Refund Rejected\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Notify Customer of Decision</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Mark Complaint as Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e4\">\n    <alternative condition=\"Provide Feedback\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Receive Customer Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Feedback\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process begins when a customer files a complaint about a product or service. Customer service then logs the complaint and assigns it to the relevant department for investigation. After reviewing the details, the relevant department determines if a refund is justified, which includes checking if the complaint is valid. This determination has two main outcomes: either a refund is approved or a refund is rejected. The customer is then notified of this decision. If a refund is approved, the financial team processes the reimbursement. The complaint is marked as resolved once the customer receives the refund, or directly after the customer is notified of the rejected refund decision. Following the resolution of the case, customers have the option to provide feedback on their satisfaction.",
+    "time_to_completion_seconds": 172.74
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log Complaint and Assign)\n1:task:(Log Complaint and Assign) --> 2:task:(Determine Refund Justification)\n2:task:(Determine Refund Justification) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Refund Approved| 4:task:(Process Reimbursement)\n3:exclusivegateway:{x} --> |Refund Rejected| 6:exclusivegateway:{x}\n4:task:(Process Reimbursement) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> 5:task:(Notify Customer of Decision)\n5:task:(Notify Customer of Decision) --> 7:task:(Mark Complaint as Resolved)\n7:task:(Mark Complaint as Resolved) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Provide Feedback| 9:task:(Receive Customer Feedback)\n8:exclusivegateway:{x} --> |No Feedback| 10:exclusivegateway:{x}\n9:task:(Receive Customer Feedback) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log Complaint and Assign</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Determine Refund Justification</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Refund Approved\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Process Reimbursement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Refund Rejected\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Notify Customer of Decision</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Mark Complaint as Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e4\">\n    <alternative condition=\"Provide Feedback\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Receive Customer Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Feedback\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Log and Assign Complaint)\n1:task:(Log and Assign Complaint) --> 2:task:(Review & Notify Customer of Decision)\n2:task:(Review & Notify Customer of Decision) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Refund Approved| 4:task:(Process Reimbursement)\n3:exclusivegateway:{x} --> |Refund Rejected| 5:exclusivegateway:{x}\n4:task:(Process Reimbursement) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:task:(Mark Complaint as Resolved)\n6:task:(Mark Complaint as Resolved) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> |Yes, Provide Feedback| 8:task:(Provide Feedback)\n7:exclusivegateway:{x} --> |No, Skip Feedback| 9:exclusivegateway:{x}\n8:task:(Provide Feedback) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Log and Assign Complaint</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Review &amp; Notify Customer of Decision</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Refund Approved\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Process Reimbursement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Refund Rejected\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Mark Complaint as Resolved</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"7\" eid=\"e4\">\n    <alternative condition=\"Yes, Provide Feedback\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Provide Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No, Skip Feedback\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n"
+}

@@ -1,0 +1,167 @@
+{
+  "timestamp": "2026-06-29T10:48:57.102Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "A customer brings in a defective computer and the CRS checks the defect and hands out a repair cost calculation back. If the customer decides that the costs are acceptable, the process continues, otherwise she takes her computer home unrepaired. The ongoing repair consists of two activities, which are executed, in an arbitrary order. The first activity is to check and repair the hardware, whereas the second activity checks and configures the software. After each of these activities, the proper system functionality is tested. If an error is detected the important process is executed again, otherwise the repair is finished.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The phrase 'the important process is executed again' is vague. It's unclear what specific part of the process should be repeated if an error is detected.",
+        "user_quote": "If an error is detected the important process is executed again",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The timing of the system functionality test is ambiguous. 'After each of these activities' could mean a test after each individual repair activity, or a single test after both repair activities are completed. This impacts the structure around the parallel gateway.",
+        "user_quote": "After each of these activities, the proper system functionality is tested.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "Misinterpreting 'the important process' would lead to an incorrect loop structure, potentially repeating too much or too little of the process, fundamentally altering the user's intent for error handling.",
+        "inference_options": "There's no clear contextual clue to determine what 'the important process' refers to. It could be the entire repair process, just the hardware/software repair and test cycle, or something else.",
+        "user_competence": "The user, as a domain expert, knows exactly what steps they want to repeat upon error detection.",
+        "severity_score": 1
+      },
+      {
+        "id": 2,
+        "potential_impact": "This directly affects the structure of the parallel gateway. If it's two separate tests, the parallel merge happens after the tests. If it's one test, the parallel merge happens before the test. This changes the concurrency and sequence significantly.",
+        "inference_options": "'After each' can be interpreted in both ways in natural language, especially when combined with 'arbitrary order'.",
+        "user_competence": "The user knows whether they perform individual tests after each repair or a single comprehensive test after both.",
+        "severity_score": 0.9
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned that 'the important process is executed again' if an error is detected. Could you please specify which part of the process should be repeated in this case?",
+        "options": [
+          {
+            "recommended_answer": "Only the activity that caused the error should be repeated.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "Both the hardware and software repair activities, along with their subsequent tests, should be repeated.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The entire process, starting from the customer deciding the costs are acceptable, should be repeated.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The entire process, starting from checking the defect, should be repeated.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You stated that 'After each of these activities, the proper system functionality is tested.' Does this mean there is a separate test performed after the hardware repair and another test after the software configuration, or is there a single test performed only after both the hardware repair and software configuration are completed?",
+        "options": [
+          {
+            "recommended_answer": "A separate test is performed after the hardware repair, and another separate test is performed after the software configuration.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "A single test is performed only after both the hardware repair and software configuration are completed.",
+            "confidence": 0.4
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The phrase 'the important process is executed again' is vague. It's unclear what specific part of the process should be repeated if an error is detected.",
+        "user_quote": "If an error is detected the important process is executed again",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "Misinterpreting 'the important process' would lead to an incorrect loop structure, potentially repeating too much or too little of the process, fundamentally altering the user's intent for error handling.",
+        "inference_options": "There's no clear contextual clue to determine what 'the important process' refers to. It could be the entire repair process, just the hardware/software repair and test cycle, or something else.",
+        "user_competence": "The user, as a domain expert, knows exactly what steps they want to repeat upon error detection.",
+        "severity_score": 1
+      },
+      "question": "You mentioned that 'the important process is executed again' if an error is detected. Could you please specify which part of the process should be repeated in this case?",
+      "recommendations": [
+        {
+          "recommended_answer": "Both the hardware and software repair activities, along with their subsequent tests, should be repeated.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The entire process, starting from the customer deciding the costs are acceptable, should be repeated.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "Only the activity that caused the error should be repeated.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The entire process, starting from checking the defect, should be repeated.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Both the hardware and software repair activities, along with their subsequent tests, should be repeated.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The timing of the system functionality test is ambiguous. 'After each of these activities' could mean a test after each individual repair activity, or a single test after both repair activities are completed. This impacts the structure around the parallel gateway.",
+        "user_quote": "After each of these activities, the proper system functionality is tested.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "This directly affects the structure of the parallel gateway. If it's two separate tests, the parallel merge happens after the tests. If it's one test, the parallel merge happens before the test. This changes the concurrency and sequence significantly.",
+        "inference_options": "'After each' can be interpreted in both ways in natural language, especially when combined with 'arbitrary order'.",
+        "user_competence": "The user knows whether they perform individual tests after each repair or a single comprehensive test after both.",
+        "severity_score": 0.9
+      },
+      "question": "You stated that 'After each of these activities, the proper system functionality is tested.' Does this mean there is a separate test performed after the hardware repair and another test after the software configuration, or is there a single test performed only after both the hardware repair and software configuration are completed?",
+      "recommendations": [
+        {
+          "recommended_answer": "A separate test is performed after the hardware repair, and another separate test is performed after the software configuration.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "A single test is performed only after both the hardware repair and software configuration are completed.",
+          "confidence": 0.4
+        }
+      ],
+      "answer": "A single test is performed only after both the hardware repair and software configuration are completed.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Check Defect)\n1:task:(Check Defect) --> 2:task:(Calculate Repair Cost)\n2:task:(Calculate Repair Cost) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Costs Not Acceptable| 4:task:(Take Computer Home Unrepaired)\n4:task:(Take Computer Home Unrepaired) --> 5:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Costs Acceptable| 7:parallelgateway:{AND}\n7:parallelgateway:{AND} --> 8:task:(Check and Repair Hardware)\n7:parallelgateway:{AND} --> 9:task:(Check and Configure Software)\n8:task:(Check and Repair Hardware) --> 10:parallelgateway:{AND}\n9:task:(Check and Configure Software) --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Test System Functionality)\n11:task:(Test System Functionality) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> |Error Detected| 13:exclusivegateway:{x}\n13:exclusivegateway:{x} --> 7:parallelgateway:{AND}\n12:exclusivegateway:{x} --> |No Error| 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Check Defect</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Calculate Repair Cost</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Costs Not Acceptable\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Take Computer Home Unrepaired</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <otherwise eid=\"e3\">\n      <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e4\">\n        <parallel_branch eid=\"e5\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"8\">\n            <parameters>\n              <label>Check and Repair Hardware</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n        <parallel_branch eid=\"e6\">\n          <call id=\"a15\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Check and Configure Software</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n      </parallel>\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Test System Functionality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <loop mode=\"pre_test\" condition=\"Error Detected\" a:alt_id=\"12\" eid=\"e7\" language=\"text/x-ruby\">\n        <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e8\">\n          <parallel_branch eid=\"e9\">\n            <call id=\"a14\" endpoint=\"\" a:alt_id=\"8\">\n              <parameters>\n                <label>Check and Repair Hardware</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n          <parallel_branch eid=\"e10\">\n            <call id=\"a16\" endpoint=\"\" a:alt_id=\"9\">\n              <parameters>\n                <label>Check and Configure Software</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n        </parallel>\n        <call id=\"a22\" endpoint=\"\" a:alt_id=\"11\">\n          <parameters>\n            <label>Test System Functionality</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </loop>\n    </otherwise>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins when a customer brings in a defective computer. First, the CRS checks the defect and provides a repair cost calculation. An exclusive gateway follows: if the customer decides that the costs are acceptable, the repair process continues. Otherwise, the customer takes her computer home unrepaired, and the process ends.\n\nIf the costs are acceptable, the ongoing repair consists of two parallel tasks: checking and repairing the hardware, and checking and configuring the software. After both of these repair activities are completed, a single task is performed to test the proper system functionality.\n\nFollowing the system functionality test, an exclusive gateway determines the next step. If an error is detected, both the hardware and software repair activities, along with the subsequent system functionality test, are repeated. If no error is detected, the repair is finished.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 40,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Check Defect)\n1:task:(Check Defect) --> 2:task:(Calculate Repair Cost)\n2:task:(Calculate Repair Cost) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Costs Not Acceptable| 4:task:(Take Computer Home Unrepaired)\n4:task:(Take Computer Home Unrepaired) --> 5:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Costs Acceptable| 7:parallelgateway:{AND}\n7:parallelgateway:{AND} --> 8:task:(Check and Repair Hardware)\n7:parallelgateway:{AND} --> 9:task:(Check and Configure Software)\n8:task:(Check and Repair Hardware) --> 10:parallelgateway:{AND}\n9:task:(Check and Configure Software) --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Test System Functionality)\n11:task:(Test System Functionality) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> |Error Detected| 13:exclusivegateway:{x}\n13:exclusivegateway:{x} --> 7:parallelgateway:{AND}\n12:exclusivegateway:{x} --> |No Error| 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Check Defect</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Calculate Repair Cost</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Costs Not Acceptable\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Take Computer Home Unrepaired</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <otherwise eid=\"e3\">\n      <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e4\">\n        <parallel_branch eid=\"e5\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"8\">\n            <parameters>\n              <label>Check and Repair Hardware</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n        <parallel_branch eid=\"e6\">\n          <call id=\"a15\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Check and Configure Software</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n      </parallel>\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Test System Functionality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <loop mode=\"pre_test\" condition=\"Error Detected\" a:alt_id=\"12\" eid=\"e7\" language=\"text/x-ruby\">\n        <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e8\">\n          <parallel_branch eid=\"e9\">\n            <call id=\"a14\" endpoint=\"\" a:alt_id=\"8\">\n              <parameters>\n                <label>Check and Repair Hardware</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n          <parallel_branch eid=\"e10\">\n            <call id=\"a16\" endpoint=\"\" a:alt_id=\"9\">\n              <parameters>\n                <label>Check and Configure Software</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n        </parallel>\n        <call id=\"a22\" endpoint=\"\" a:alt_id=\"11\">\n          <parameters>\n            <label>Test System Functionality</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </loop>\n    </otherwise>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 49.81
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Check Defect and Calculate Cost)\n1:task:(Check Defect and Calculate Cost) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Costs Not Acceptable| 3:task:(Customer Takes Computer Home)\n3:task:(Customer Takes Computer Home) --> 4:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Costs Acceptable| 5:parallelgateway:{AND}\n5:parallelgateway:{AND} --> 6:task:(Check and Repair Hardware)\n5:parallelgateway:{AND} --> 7:task:(Check and Configure Software)\n6:task:(Check and Repair Hardware) --> 8:parallelgateway:{AND}\n7:task:(Check and Configure Software) --> 8:parallelgateway:{AND}\n8:parallelgateway:{AND} --> 9:task:(Test System Functionality)\n9:task:(Test System Functionality) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Error Detected| 5:parallelgateway:{AND}\n10:exclusivegateway:{x} --> |No Error Detected| 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Check Defect and Calculate Cost</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Costs Not Acceptable\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Customer Takes Computer Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Costs Acceptable\" eid=\"e3\" language=\"text/x-ruby\">\n      <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e4\">\n        <parallel_branch eid=\"e5\">\n          <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Check and Repair Hardware</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n        <parallel_branch eid=\"e6\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Check and Configure Software</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n      </parallel>\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Test System Functionality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <loop mode=\"pre_test\" condition=\"Error Detected\" a:alt_id=\"10\" eid=\"e7\" language=\"text/x-ruby\">\n        <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e8\">\n          <parallel_branch eid=\"e9\">\n            <call id=\"a12\" endpoint=\"\" a:alt_id=\"6\">\n              <parameters>\n                <label>Check and Repair Hardware</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n          <parallel_branch eid=\"e10\">\n            <call id=\"a14\" endpoint=\"\" a:alt_id=\"7\">\n              <parameters>\n                <label>Check and Configure Software</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n        </parallel>\n        <call id=\"a20\" endpoint=\"\" a:alt_id=\"9\">\n          <parameters>\n            <label>Test System Functionality</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </loop>\n    </alternative>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process begins when a customer brings in a defective computer. First, the CRS checks the defect and provides a repair cost calculation. An exclusive gateway follows: if the customer decides that the costs are acceptable, the repair process continues. Otherwise, the customer takes her computer home unrepaired, and the process ends.\n\nIf the costs are acceptable, the ongoing repair consists of two parallel tasks: checking and repairing the hardware, and checking and configuring the software. After both of these repair activities are completed, a single task is performed to test the proper system functionality.\n\nFollowing the system functionality test, an exclusive gateway determines the next step. If an error is detected, both the hardware and software repair activities, along with the subsequent system functionality test, are repeated. If no error is detected, the repair is finished.",
+    "time_to_completion_seconds": 62.38
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Check Defect and Calculate Cost)\n1:task:(Check Defect and Calculate Cost) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Costs Not Acceptable| 3:task:(Customer Takes Computer Home)\n3:task:(Customer Takes Computer Home) --> 4:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Costs Acceptable| 5:parallelgateway:{AND}\n5:parallelgateway:{AND} --> 6:task:(Check and Repair Hardware)\n5:parallelgateway:{AND} --> 7:task:(Check and Configure Software)\n6:task:(Check and Repair Hardware) --> 8:parallelgateway:{AND}\n7:task:(Check and Configure Software) --> 8:parallelgateway:{AND}\n8:parallelgateway:{AND} --> 9:task:(Test System Functionality)\n9:task:(Test System Functionality) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Error Detected| 5:parallelgateway:{AND}\n10:exclusivegateway:{x} --> |No Error Detected| 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Check Defect and Calculate Cost</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Costs Not Acceptable\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Customer Takes Computer Home</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Costs Acceptable\" eid=\"e3\" language=\"text/x-ruby\">\n      <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e4\">\n        <parallel_branch eid=\"e5\">\n          <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n            <parameters>\n              <label>Check and Repair Hardware</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n        <parallel_branch eid=\"e6\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Check and Configure Software</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n      </parallel>\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Test System Functionality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <loop mode=\"pre_test\" condition=\"Error Detected\" a:alt_id=\"10\" eid=\"e7\" language=\"text/x-ruby\">\n        <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e8\">\n          <parallel_branch eid=\"e9\">\n            <call id=\"a12\" endpoint=\"\" a:alt_id=\"6\">\n              <parameters>\n                <label>Check and Repair Hardware</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n          <parallel_branch eid=\"e10\">\n            <call id=\"a14\" endpoint=\"\" a:alt_id=\"7\">\n              <parameters>\n                <label>Check and Configure Software</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n        </parallel>\n        <call id=\"a20\" endpoint=\"\" a:alt_id=\"9\">\n          <parameters>\n            <label>Test System Functionality</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </loop>\n    </alternative>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Check Defect)\n1:task:(Check Defect) --> 2:task:(Calculate Repair Cost)\n2:task:(Calculate Repair Cost) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Costs Not Acceptable| 4:task:(Take Computer Home Unrepaired)\n4:task:(Take Computer Home Unrepaired) --> 5:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Costs Acceptable| 7:parallelgateway:{AND}\n7:parallelgateway:{AND} --> 8:task:(Check and Repair Hardware)\n7:parallelgateway:{AND} --> 9:task:(Check and Configure Software)\n8:task:(Check and Repair Hardware) --> 10:parallelgateway:{AND}\n9:task:(Check and Configure Software) --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Test System Functionality)\n11:task:(Test System Functionality) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> |Error Detected| 13:exclusivegateway:{x}\n13:exclusivegateway:{x} --> 7:parallelgateway:{AND}\n12:exclusivegateway:{x} --> |No Error| 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Check Defect</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Calculate Repair Cost</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Costs Not Acceptable\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Take Computer Home Unrepaired</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <otherwise eid=\"e3\">\n      <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e4\">\n        <parallel_branch eid=\"e5\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"8\">\n            <parameters>\n              <label>Check and Repair Hardware</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n        <parallel_branch eid=\"e6\">\n          <call id=\"a15\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Check and Configure Software</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </parallel_branch>\n      </parallel>\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Test System Functionality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <loop mode=\"pre_test\" condition=\"Error Detected\" a:alt_id=\"12\" eid=\"e7\" language=\"text/x-ruby\">\n        <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e8\">\n          <parallel_branch eid=\"e9\">\n            <call id=\"a14\" endpoint=\"\" a:alt_id=\"8\">\n              <parameters>\n                <label>Check and Repair Hardware</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n          <parallel_branch eid=\"e10\">\n            <call id=\"a16\" endpoint=\"\" a:alt_id=\"9\">\n              <parameters>\n                <label>Check and Configure Software</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </parallel_branch>\n        </parallel>\n        <call id=\"a22\" endpoint=\"\" a:alt_id=\"11\">\n          <parameters>\n            <label>Test System Functionality</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </loop>\n    </otherwise>\n  </choose>\n</description>\n"
+}

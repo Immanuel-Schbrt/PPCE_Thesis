@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-02T15:16:39.539Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process starts. First the MPON sents the dismissal to the MPOO for review. After this, the MPOO opposes the dismissal of MPON. The MPOO confirmes the dismissal of the MPON. After this decision, the process ends.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Send Dismissal for Review)\n1:task:(Send Dismissal for Review) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |MPOO Opposes| 3:task:(MPOO Opposes Dismissal)\n2:exclusivegateway:{x} --> |MPOO Confirms| 4:task:(MPOO Confirms Dismissal)\n3:task:(MPOO Opposes Dismissal) --> 5:exclusivegateway:{x}\n4:task:(MPOO Confirms Dismissal) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Send Dismissal for Review</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"MPOO Opposes\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>MPOO Opposes Dismissal</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"MPOO Confirms\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>MPOO Confirms Dismissal</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 6.9,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

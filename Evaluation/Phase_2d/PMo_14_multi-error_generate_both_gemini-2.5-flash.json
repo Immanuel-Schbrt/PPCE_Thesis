@@ -1,0 +1,295 @@
+{
+  "timestamp": "2026-07-02T14:54:17.735Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process starts with a department outlining its objectives for the upcoming period, such as hiring, equipment needs, or marketing efforts. The team drafts a plan that includes cost estimates and justifications for the budget requested. Feedback is provided after the finance department performs a detailed review to assess the budget's feasibility, which can only happen if the plan was first reviewed in a strategic alignment meeting to ensure it aligns with broader organizational goals. The plan is adjusted, as well as documented and approved. This step is necessary in case the plan undergoes several rounds of reviewing and feedback collection. The department begins implementing its plan and the process ends when the budget is distributed. However, this distribution and official allocation to the department only occurs once the final version of the budget is approved.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The destination of the 'feedback' after the finance review is not explicitly stated, making the subsequent process flow unclear.",
+        "user_quote": "Feedback is provided after the finance department performs a detailed review to assess the budget's feasibility",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "It is unclear whether 'documented' and 'approved' are two distinct sequential tasks, two parallel tasks, or a single combined action.",
+        "user_quote": "The plan is adjusted, as well as documented and approved.",
+        "category": "AMB"
+      },
+      {
+        "id": 3,
+        "description": "The condition for exiting the potential loop of 'several rounds of reviewing and feedback collection' is not specified, making the decision logic for the process flow ambiguous.",
+        "user_quote": "This step is necessary in case the plan undergoes several rounds of reviewing and feedback collection.",
+        "category": "MI"
+      },
+      {
+        "id": 4,
+        "description": "The exact temporal relationship between 'implementing its plan' and the 'budget is distributed' (which marks the end of the process) is ambiguous.",
+        "user_quote": "The department begins implementing its plan and the process ends when the budget is distributed. However, this distribution and official allocation to the department only occurs once the final version of the budget is approved.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "Without knowing who receives the feedback, the model cannot accurately represent the flow of information and subsequent actions, potentially misrepresenting a crucial loop in the process.",
+        "inference_options": "While it's highly probable the feedback goes back to the team that drafted the plan, assuming this could lead to an incorrect model if there's an intermediate step or a different recipient.",
+        "user_competence": "The user, as a domain expert, would know the recipient of the feedback.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 2,
+        "potential_impact": "Incorrectly modeling 'documented' and 'approved' as a single task when they are separate, or misrepresenting their sequence/parallelism, would lead to an inaccurate representation of the work breakdown and dependencies.",
+        "inference_options": "The phrase 'as well as' suggests distinct actions, but does not clarify their relationship (sequential, parallel, or combined). It's difficult to infer the exact relationship without further context.",
+        "user_competence": "The user, as a domain expert, would know the operational sequence and nature of these actions.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 3,
+        "potential_impact": "Without a clear condition for exiting the review and feedback loop, the model cannot correctly represent the decision point that determines if the plan needs further adjustments or if it is final, leading to an incomplete or incorrect process flow.",
+        "inference_options": "It's implied that the plan is 'approved' when final, but the explicit condition for this approval (e.g., 'if no more adjustments are needed') is missing and cannot be reliably inferred.",
+        "user_competence": "The user, as a domain expert, would know what constitutes a 'final' plan or when no more rounds of review are needed.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 4,
+        "potential_impact": "Misrepresenting the sequence between plan implementation and budget distribution would mean the model shows implementation happening at the wrong time relative to the final budget allocation, or even after the process has officially ended.",
+        "inference_options": "The phrasing 'begins implementing its plan and the process ends when the budget is distributed' suggests a close relationship, but the precise temporal order (e.g., implementation starts and continues until distribution, or implementation completes before distribution) is not explicit.",
+        "user_competence": "The user, as a domain expert, would know when the department actually starts implementing the plan relative to the budget being officially distributed.",
+        "severity_score": 0.75
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "After the finance department performs its detailed review and provides feedback, who receives this feedback?",
+        "options": [
+          {
+            "recommended_answer": "The team that drafted the plan.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "The department outlining its objectives.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The strategic alignment meeting participants.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "Regarding the steps 'documented' and 'approved' for the plan, do these happen one after the other, at the same time, or are they considered a single combined action?",
+        "options": [
+          {
+            "recommended_answer": "They happen one after the other.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "They happen at the same time.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "They are considered a single combined action.",
+            "confidence": 0.3
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "What condition determines when the plan is considered final and no longer needs further rounds of reviewing and feedback collection?",
+        "options": [
+          {
+            "recommended_answer": "When all feedback has been addressed and incorporated.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "When the plan receives final approval from a specific authority.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "When the finance department confirms feasibility.",
+            "confidence": 0.5
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "Considering that the process ends when the budget is distributed, when does the department begin implementing its plan?",
+        "options": [
+          {
+            "recommended_answer": "The department begins implementing its plan after the final budget is approved, and before the budget is distributed.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The department begins implementing its plan after the budget is distributed.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "The department begins implementing its plan at the same time the budget is distributed.",
+            "confidence": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 3,
+        "description": "The condition for exiting the potential loop of 'several rounds of reviewing and feedback collection' is not specified, making the decision logic for the process flow ambiguous.",
+        "user_quote": "This step is necessary in case the plan undergoes several rounds of reviewing and feedback collection.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "Without a clear condition for exiting the review and feedback loop, the model cannot correctly represent the decision point that determines if the plan needs further adjustments or if it is final, leading to an incomplete or incorrect process flow.",
+        "inference_options": "It's implied that the plan is 'approved' when final, but the explicit condition for this approval (e.g., 'if no more adjustments are needed') is missing and cannot be reliably inferred.",
+        "user_competence": "The user, as a domain expert, would know what constitutes a 'final' plan or when no more rounds of review are needed.",
+        "severity_score": 0.9
+      },
+      "question": "What condition determines when the plan is considered final and no longer needs further rounds of reviewing and feedback collection?",
+      "recommendations": [
+        {
+          "recommended_answer": "When the plan receives final approval from a specific authority.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "When all feedback has been addressed and incorporated.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "When the finance department confirms feasibility.",
+          "confidence": 0.5
+        }
+      ],
+      "answer": "When the plan receives final approval from a specific authority.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The destination of the 'feedback' after the finance review is not explicitly stated, making the subsequent process flow unclear.",
+        "user_quote": "Feedback is provided after the finance department performs a detailed review to assess the budget's feasibility",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "Without knowing who receives the feedback, the model cannot accurately represent the flow of information and subsequent actions, potentially misrepresenting a crucial loop in the process.",
+        "inference_options": "While it's highly probable the feedback goes back to the team that drafted the plan, assuming this could lead to an incorrect model if there's an intermediate step or a different recipient.",
+        "user_competence": "The user, as a domain expert, would know the recipient of the feedback.",
+        "severity_score": 0.8
+      },
+      "question": "After the finance department performs its detailed review and provides feedback, who receives this feedback?",
+      "recommendations": [
+        {
+          "recommended_answer": "The team that drafted the plan.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "The department outlining its objectives.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The strategic alignment meeting participants.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The team that drafted the plan.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 4,
+        "description": "The exact temporal relationship between 'implementing its plan' and the 'budget is distributed' (which marks the end of the process) is ambiguous.",
+        "user_quote": "The department begins implementing its plan and the process ends when the budget is distributed. However, this distribution and official allocation to the department only occurs once the final version of the budget is approved.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "Misrepresenting the sequence between plan implementation and budget distribution would mean the model shows implementation happening at the wrong time relative to the final budget allocation, or even after the process has officially ended.",
+        "inference_options": "The phrasing 'begins implementing its plan and the process ends when the budget is distributed' suggests a close relationship, but the precise temporal order (e.g., implementation starts and continues until distribution, or implementation completes before distribution) is not explicit.",
+        "user_competence": "The user, as a domain expert, would know when the department actually starts implementing the plan relative to the budget being officially distributed.",
+        "severity_score": 0.75
+      },
+      "question": "Considering that the process ends when the budget is distributed, when does the department begin implementing its plan?",
+      "recommendations": [
+        {
+          "recommended_answer": "The department begins implementing its plan after the final budget is approved, and before the budget is distributed.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The department begins implementing its plan at the same time the budget is distributed.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The department begins implementing its plan after the budget is distributed.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The department begins implementing its plan after the budget is distributed.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "It is unclear whether 'documented' and 'approved' are two distinct sequential tasks, two parallel tasks, or a single combined action.",
+        "user_quote": "The plan is adjusted, as well as documented and approved.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "Incorrectly modeling 'documented' and 'approved' as a single task when they are separate, or misrepresenting their sequence/parallelism, would lead to an inaccurate representation of the work breakdown and dependencies.",
+        "inference_options": "The phrase 'as well as' suggests distinct actions, but does not clarify their relationship (sequential, parallel, or combined). It's difficult to infer the exact relationship without further context.",
+        "user_competence": "The user, as a domain expert, would know the operational sequence and nature of these actions.",
+        "severity_score": 0.7
+      },
+      "question": "Regarding the steps 'documented' and 'approved' for the plan, do these happen one after the other, at the same time, or are they considered a single combined action?",
+      "recommendations": [
+        {
+          "recommended_answer": "They happen one after the other.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "They happen at the same time.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "They are considered a single combined action.",
+          "confidence": 0.3
+        }
+      ],
+      "answer": "They happen at the same time.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Outline Department Objectives)\n1:task:(Outline Department Objectives) --> 2:task:(Draft Plan with Estimates)\n2:task:(Draft Plan with Estimates) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 3:task:(Review Plan in Strategic Alignment Meeting)\n3:task:(Review Plan in Strategic Alignment Meeting) --> 4:task:(Perform Finance Review)\n4:task:(Perform Finance Review) --> 5:task:(Provide Feedback to Team)\n5:task:(Provide Feedback to Team) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x}",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Outline Department Objectives</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Draft Plan with Estimates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Review Plan in Strategic Alignment Meeting</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Perform Finance Review</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Feedback to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "The process starts with a department outlining its objectives for the upcoming period, such as hiring, equipment needs, or marketing efforts. The team then drafts a plan that includes cost estimates and justifications for the requested budget.\n\nThe plan then enters a review and adjustment cycle. First, the plan is reviewed in a strategic alignment meeting to ensure it aligns with broader organizational goals. Following this, the finance department performs a detailed review to assess the budget's feasibility. After the finance department's review, feedback is provided to the team that drafted the plan. The team adjusts the plan based on the received feedback. Subsequently, the plan is documented and approved in parallel. This cycle of reviewing, feedback collection, adjustment, documentation, and approval continues in several rounds until the plan receives final approval from a specific authority.\n\nOnce the plan receives final approval, the budget is distributed and officially allocated to the department. This budget distribution marks the end of the process. After the budget is distributed, the department begins implementing its plan.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 188.88,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Outline Department Objectives)\n1:task:(Outline Department Objectives) --> 2:task:(Draft Plan with Estimates)\n2:task:(Draft Plan with Estimates) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 3:task:(Review Plan in Strategic Alignment Meeting)\n3:task:(Review Plan in Strategic Alignment Meeting) --> 4:task:(Perform Finance Review)\n4:task:(Perform Finance Review) --> 5:task:(Provide Feedback to Team)\n5:task:(Provide Feedback to Team) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x}",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Outline Department Objectives</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Draft Plan with Estimates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Review Plan in Strategic Alignment Meeting</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Perform Finance Review</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Feedback to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 206.58
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Outline Department Objectives)\n1:task:(Outline Department Objectives) --> 2:task:(Draft Budget Plan)\n2:task:(Draft Budget Plan) --> 3:task:(Review Plan for Strategic Alignment)\n3:task:(Review Plan for Strategic Alignment) --> 4:task:(Finance Department Review)\n4:task:(Finance Department Review) --> 5:task:(Provide Feedback to Team)\n5:task:(Provide Feedback to Team) --> 6:task:(Adjust Plan Based on Feedback)\n6:task:(Adjust Plan Based on Feedback) --> 7:parallelgateway:{AND}\n7:parallelgateway:{AND} --> 8:task:(Document Plan)\n7:parallelgateway:{AND} --> 9:task:(Approve Plan)\n8:task:(Document Plan) --> 10:parallelgateway:{AND}\n9:task:(Approve Plan) --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Plan Not Approved| 3:task:(Review Plan for Strategic Alignment)\n11:exclusivegateway:{x} --> |Plan Approved| 12:task:(Distribute and Allocate Budget)\n12:task:(Distribute and Allocate Budget) --> 13:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Outline Department Objectives</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Draft Budget Plan</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Review Plan for Strategic Alignment</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Finance Department Review</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Feedback to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Adjust Plan Based on Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Document Plan</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Approve Plan</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <loop mode=\"pre_test\" condition=\"Plan Not Approved\" a:alt_id=\"11\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a6\" endpoint=\"\" a:alt_id=\"3\">\n      <parameters>\n        <label>Review Plan for Strategic Alignment</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a8\" endpoint=\"\" a:alt_id=\"4\">\n      <parameters>\n        <label>Finance Department Review</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a10\" endpoint=\"\" a:alt_id=\"5\">\n      <parameters>\n        <label>Provide Feedback to Team</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a12\" endpoint=\"\" a:alt_id=\"6\">\n      <parameters>\n        <label>Adjust Plan Based on Feedback</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e5\">\n      <parallel_branch eid=\"e6\">\n        <call id=\"a16\" endpoint=\"\" a:alt_id=\"8\">\n          <parameters>\n            <label>Document Plan</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </parallel_branch>\n      <parallel_branch eid=\"e7\">\n        <call id=\"a18\" endpoint=\"\" a:alt_id=\"9\">\n          <parameters>\n            <label>Approve Plan</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </parallel_branch>\n    </parallel>\n  </loop>\n  <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n    <parameters>\n      <label>Distribute and Allocate Budget</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "The process starts with a department outlining its objectives for the upcoming period, such as hiring, equipment needs, or marketing efforts. The team then drafts a plan that includes cost estimates and justifications for the requested budget.\n\nThe plan then enters a review and adjustment cycle. First, the plan is reviewed in a strategic alignment meeting to ensure it aligns with broader organizational goals. Following this, the finance department performs a detailed review to assess the budget's feasibility. After the finance department's review, feedback is provided to the team that drafted the plan. The team adjusts the plan based on the received feedback. Subsequently, the plan is documented and approved in parallel. This cycle of reviewing, feedback collection, adjustment, documentation, and approval continues in several rounds until the plan receives final approval from a specific authority.\n\nOnce the plan receives final approval, the budget is distributed and officially allocated to the department. This budget distribution marks the end of the process. After the budget is distributed, the department begins implementing its plan.",
+    "time_to_completion_seconds": 217.28
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Outline Department Objectives)\n1:task:(Outline Department Objectives) --> 2:task:(Draft Budget Plan)\n2:task:(Draft Budget Plan) --> 3:task:(Review Plan for Strategic Alignment)\n3:task:(Review Plan for Strategic Alignment) --> 4:task:(Finance Department Review)\n4:task:(Finance Department Review) --> 5:task:(Provide Feedback to Team)\n5:task:(Provide Feedback to Team) --> 6:task:(Adjust Plan Based on Feedback)\n6:task:(Adjust Plan Based on Feedback) --> 7:parallelgateway:{AND}\n7:parallelgateway:{AND} --> 8:task:(Document Plan)\n7:parallelgateway:{AND} --> 9:task:(Approve Plan)\n8:task:(Document Plan) --> 10:parallelgateway:{AND}\n9:task:(Approve Plan) --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Plan Not Approved| 3:task:(Review Plan for Strategic Alignment)\n11:exclusivegateway:{x} --> |Plan Approved| 12:task:(Distribute and Allocate Budget)\n12:task:(Distribute and Allocate Budget) --> 13:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Outline Department Objectives</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Draft Budget Plan</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Review Plan for Strategic Alignment</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Finance Department Review</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Feedback to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Adjust Plan Based on Feedback</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Document Plan</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Approve Plan</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <loop mode=\"pre_test\" condition=\"Plan Not Approved\" a:alt_id=\"11\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a6\" endpoint=\"\" a:alt_id=\"3\">\n      <parameters>\n        <label>Review Plan for Strategic Alignment</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a8\" endpoint=\"\" a:alt_id=\"4\">\n      <parameters>\n        <label>Finance Department Review</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a10\" endpoint=\"\" a:alt_id=\"5\">\n      <parameters>\n        <label>Provide Feedback to Team</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a12\" endpoint=\"\" a:alt_id=\"6\">\n      <parameters>\n        <label>Adjust Plan Based on Feedback</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"7\" eid=\"e5\">\n      <parallel_branch eid=\"e6\">\n        <call id=\"a16\" endpoint=\"\" a:alt_id=\"8\">\n          <parameters>\n            <label>Document Plan</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </parallel_branch>\n      <parallel_branch eid=\"e7\">\n        <call id=\"a18\" endpoint=\"\" a:alt_id=\"9\">\n          <parameters>\n            <label>Approve Plan</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </parallel_branch>\n    </parallel>\n  </loop>\n  <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n    <parameters>\n      <label>Distribute and Allocate Budget</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Outline Department Objectives)\n1:task:(Outline Department Objectives) --> 2:task:(Draft Plan with Estimates)\n2:task:(Draft Plan with Estimates) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 3:task:(Review Plan in Strategic Alignment Meeting)\n3:task:(Review Plan in Strategic Alignment Meeting) --> 4:task:(Perform Finance Review)\n4:task:(Perform Finance Review) --> 5:task:(Provide Feedback to Team)\n5:task:(Provide Feedback to Team) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x}",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Outline Department Objectives</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Draft Plan with Estimates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Review Plan in Strategic Alignment Meeting</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Perform Finance Review</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Feedback to Team</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

@@ -1,0 +1,11 @@
+Morning Routine:
+The process starts when the alarm rings. 
+After the alarm rings the person turns the alarm off and it is checked whether it is a weekday. 
+If it is not a weekday, the process ends immediately. 
+If it is a weekday, the person takes a cold shower. 
+After the shower, the person selects an outfit and boils water for coffee in parallel. 
+Once both activities are completed, the person prepares and drinks the coffee. 
+After drinking the coffee, the person motivates himself by standing in front of the mirror giving a self pep talk, followed by doing three jumping jacks. 
+Both of these activities are repeated until the person feels fully motivated. 
+If the person is fully motivated, he eats breakfast. 
+After eating breakfast, the person brushes their teeth and the process ends.

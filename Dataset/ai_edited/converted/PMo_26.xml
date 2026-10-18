@@ -1,0 +1,249 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>Enter info here</info>
+    <modeltype>Signavio</modeltype>
+    <theme>preset</theme>
+  </attributes>
+  <description>
+    <description xmlns="http://cpee.org/ns/description/1.0"
+      xmlns:a="http://cpee.org/ns/annotation/1.0">
+      <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_3">
+        <parallel_branch>
+          <call id="a9" endpoint="" a:alt_id="ServiceTask_2">
+            <parameters>
+              <label>fetch information about leave models</label>
+              <method/>
+              <type>:serviceTask</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </parallel_branch>
+        <parallel_branch>
+          <call id="a14" endpoint="" a:alt_id="ServiceTask_3">
+            <parameters>
+              <label>fetch information about financial support</label>
+              <method/>
+              <type>:serviceTask</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </parallel_branch>
+      </parallel>
+      <call id="a1" endpoint="" a:alt_id="ManualTask_1">
+        <parameters>
+          <label>select appropriate model</label>
+          <method/>
+          <type>:manualTask</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <call id="a19" endpoint="" a:alt_id="ManualTask_8">
+        <parameters>
+          <label>decide if apply for financial support</label>
+          <method/>
+          <type>:manualTask</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <choose mode="exclusive" a:alt_id="ExclusiveGateway_2">
+        <alternative condition=""/>
+        <alternative condition="">
+          <call id="a18" endpoint="" a:alt_id="ManualTask_7">
+            <parameters>
+              <label>apply for financial support</label>
+              <method/>
+              <type>:manualTask</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </alternative>
+      </choose>
+      <loop mode="pre_test" condition="true">
+        <call id="a7" endpoint="" a:alt_id="ManualTask_4">
+          <parameters>
+            <label>prepare necessary documents for leave</label>
+            <method/>
+            <type>:manualTask</type>
+            <arguments/>
+          </parameters>
+        </call>
+        <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_1">
+          <parallel_branch>
+            <call id="a4" endpoint="" a:alt_id="ManualTask_3">
+              <parameters>
+                <label>notify social security</label>
+                <method/>
+                <type>:manualTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </parallel_branch>
+          <parallel_branch>
+            <call id="a3" endpoint="" a:alt_id="ManualTask_2">
+              <parameters>
+                <label>notify employer</label>
+                <method/>
+                <type>:manualTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </parallel_branch>
+        </parallel>
+        <call id="a6" endpoint="" a:alt_id="ServiceTask_1">
+          <parameters>
+            <label>receive confirmation from employer</label>
+            <method/>
+            <type>:serviceTask</type>
+            <arguments/>
+          </parameters>
+        </call>
+        <call id="a20" endpoint="" a:alt_id="ServiceTask_4">
+          <parameters>
+            <label>check if all necessary documents gathered</label>
+            <method/>
+            <type>:serviceTask</type>
+            <arguments/>
+          </parameters>
+        </call>
+        <loop mode="pre_test" condition="true">
+          <choose mode="exclusive" a:alt_id="ExclusiveGateway_4">
+            <alternative condition="">
+              <call id="a7" endpoint="" a:alt_id="ManualTask_4">
+                <parameters>
+                  <label>prepare necessary documents for leave</label>
+                  <method/>
+                  <type>:manualTask</type>
+                  <arguments/>
+                </parameters>
+              </call>
+              <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_1">
+                <parallel_branch>
+                  <call id="a4" endpoint="" a:alt_id="ManualTask_3">
+                    <parameters>
+                      <label>notify social security</label>
+                      <method/>
+                      <type>:manualTask</type>
+                      <arguments/>
+                    </parameters>
+                  </call>
+                </parallel_branch>
+                <parallel_branch>
+                  <call id="a3" endpoint="" a:alt_id="ManualTask_2">
+                    <parameters>
+                      <label>notify employer</label>
+                      <method/>
+                      <type>:manualTask</type>
+                      <arguments/>
+                    </parameters>
+                  </call>
+                </parallel_branch>
+              </parallel>
+              <call id="a6" endpoint="" a:alt_id="ServiceTask_1">
+                <parameters>
+                  <label>receive confirmation from employer</label>
+                  <method/>
+                  <type>:serviceTask</type>
+                  <arguments/>
+                </parameters>
+              </call>
+              <call id="a20" endpoint="" a:alt_id="ServiceTask_4">
+                <parameters>
+                  <label>check if all necessary documents gathered</label>
+                  <method/>
+                  <type>:serviceTask</type>
+                  <arguments/>
+                </parameters>
+              </call>
+            </alternative>
+            <alternative condition="">
+              <call id="a10" endpoint="" a:alt_id="ManualTask_5">
+                <parameters>
+                  <label>do maternity/paternity leave</label>
+                  <method/>
+                  <type>:manualTask</type>
+                  <arguments/>
+                </parameters>
+              </call>
+              <call id="a11" endpoint="" a:alt_id="ManualTask_6">
+                <parameters>
+                  <label>decide if extend leave or return to work</label>
+                  <method/>
+                  <type>:manualTask</type>
+                  <arguments/>
+                </parameters>
+              </call>
+              <choose mode="exclusive" a:alt_id="ExclusiveGateway_1">
+                <alternative condition="">
+                  <call id="a7" endpoint="" a:alt_id="ManualTask_4">
+                    <parameters>
+                      <label>prepare necessary documents for leave</label>
+                      <method/>
+                      <type>:manualTask</type>
+                      <arguments/>
+                    </parameters>
+                  </call>
+                  <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_1">
+                    <parallel_branch>
+                      <call id="a4" endpoint="" a:alt_id="ManualTask_3">
+                        <parameters>
+                          <label>notify social security</label>
+                          <method/>
+                          <type>:manualTask</type>
+                          <arguments/>
+                        </parameters>
+                      </call>
+                    </parallel_branch>
+                    <parallel_branch>
+                      <call id="a3" endpoint="" a:alt_id="ManualTask_2">
+                        <parameters>
+                          <label>notify employer</label>
+                          <method/>
+                          <type>:manualTask</type>
+                          <arguments/>
+                        </parameters>
+                      </call>
+                    </parallel_branch>
+                  </parallel>
+                  <call id="a6" endpoint="" a:alt_id="ServiceTask_1">
+                    <parameters>
+                      <label>receive confirmation from employer</label>
+                      <method/>
+                      <type>:serviceTask</type>
+                      <arguments/>
+                    </parameters>
+                  </call>
+                  <call id="a20" endpoint="" a:alt_id="ServiceTask_4">
+                    <parameters>
+                      <label>check if all necessary documents gathered</label>
+                      <method/>
+                      <type>:serviceTask</type>
+                      <arguments/>
+                    </parameters>
+                  </call>
+                </alternative>
+                <alternative condition="">
+                  <escape a:alt_id="-1"/>
+                </alternative>
+              </choose>
+            </alternative>
+          </choose>
+        </loop>
+      </loop>
+    </description>
+  </description>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+  </transformation>
+</testset>

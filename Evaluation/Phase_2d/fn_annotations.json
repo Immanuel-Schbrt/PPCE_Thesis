@@ -1,0 +1,92 @@
+{
+  "PMo_46_ambigous": false,
+  "PMo_46_missing_information": true,
+  "PMo_46_prompting_deficit": false,
+  "PMo_48_ambigous": false,
+  "PMo_48_missing_information": false,
+  "PMo_48_prompting_deficit": true,
+  "PMo_49_ambigous": true,
+  "PMo_49_missing_information": false,
+  "PMo_49_prompting_deficit": true,
+  "PMo_51_ambigous": true,
+  "PMo_51_missing_information": true,
+  "PMo_51_prompting_deficit": false,
+  "PMo_9_ambigous": false,
+  "PMo_9_missing_information": true,
+  "PMo_9_prompting_deficit": false,
+  "PMo_1_multi-error": {
+    "Error 1 (AMB)": true,
+    "Error 2 (PD)": false,
+    "Error 3 (MI)": true
+  },
+  "PMo_13_multi-error": {
+    "Error 1 (PD)": true,
+    "Error 2 (AMB)": true,
+    "Error 3 (MI)": true
+  },
+  "PMo_14_multi-error": {
+    "Error 1 (PD)": false,
+    "Error 2 (AMB)": false,
+    "Error 3 (AMB)": true,
+    "Error 4 (AMB)": true
+  },
+  "PMo_15_multi-error": {
+    "Error 1 (AMB)": true,
+    "Error 2 (PD)": false,
+    "Error 3 (MI)": true,
+    "Error 4 (MI)": true
+  },
+  "PMo_20_multi-error": {
+    "Error 1 (MI)": false,
+    "Error 2 (PD)": false
+  },
+  "PMo_26_multi-error": {
+    "Error 1 (MI)": true,
+    "Error 2 (MI)": true,
+    "Error 3 (PD)": true,
+    "Error 4 (MI)": true
+  },
+  "PMo_27_multi-error": {
+    "Error 1 (AMB)": null,
+    "Error 2 (AMB)": null,
+    "Error 3 (MI)": null
+  },
+  "PMo_29_multi-error": {
+    "Error 1 (AMB)": null,
+    "Error 2 (AMB)": null,
+    "Error 3 (MI)": null
+  },
+  "PMo_3_multi-error": {
+    "Error 1 (MI)": false,
+    "Error 2 (PD)": false,
+    "Error 3 (AMB)": false
+  },
+  "PMo_5_multi-error": {
+    "Error 1 (MI)": true,
+    "Error 2 (AMB)": true
+  },
+  "PMo_52_multi-error": {
+    "Error 1 (PD)": false,
+    "Error 2 (AMB)": false
+  },
+  "PMo_53_multi-error": {
+    "Error 1 (PD)": true,
+    "Error 2 (AMB)": true,
+    "Error 3 (AMB)": true
+  },
+  "PMo_54_multi-error": {
+    "Error 1 (AMB)": true,
+    "Error 2 (PD)": true
+  },
+  "PMo_6_multi-error": {
+    "Error 1 (MI)": true,
+    "Error 2 (AMB)": true,
+    "Error 3 (PD)": true,
+    "Error 4 (AMB)": true
+  },
+  "PMo_8_multi-error": {
+    "Error 1 (PD)": true,
+    "Error 2 (AMB)": true,
+    "Error 3 (MI)": true
+  }
+}

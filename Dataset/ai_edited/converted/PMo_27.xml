@@ -1,0 +1,165 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>Enter info here</info>
+    <modeltype>Signavio</modeltype>
+    <theme>preset</theme>
+  </attributes>
+  <description>
+    <description xmlns="http://cpee.org/ns/description/1.0"
+      xmlns:a="http://cpee.org/ns/annotation/1.0">
+      <call id="a13" endpoint="" a:alt_id="ManualTask_2">
+        <parameters>
+          <label>Inform employer</label>
+          <method/>
+          <type>:manualTask</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <choose mode="exclusive" a:alt_id="ExclusiveGateway_1">
+        <alternative condition="">
+          <call id="a28" endpoint="" a:alt_id="ManualTask_5">
+            <parameters>
+              <label>Identify potential issues</label>
+              <method/>
+              <type>:manualTask</type>
+              <arguments/>
+            </parameters>
+          </call>
+          <loop mode="post_test" condition="true">
+            <call id="a31" endpoint="" a:alt_id="ManualTask_7">
+              <parameters>
+                <label>Fix the threat</label>
+                <method/>
+                <type>:manualTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </loop>
+        </alternative>
+        <alternative condition="">
+          <call id="a3" endpoint="" a:alt_id="ServiceTask_1">
+            <parameters>
+              <label>Run diagnostics/find problems</label>
+              <method/>
+              <type>:serviceTask</type>
+              <arguments/>
+            </parameters>
+          </call>
+          <loop mode="post_test" condition="true">
+            <call id="a26" endpoint="" a:alt_id="ManualTask_4">
+              <parameters>
+                <label>Fix the problem</label>
+                <method/>
+                <type>:manualTask</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </loop>
+        </alternative>
+        <alternative condition="">
+          <choose mode="exclusive" a:alt_id="ExclusiveGateway_13">
+            <alternative condition="">
+              <call id="a4" endpoint="" a:alt_id="ManualTask_1">
+                <parameters>
+                  <label>Schedule safety training</label>
+                  <method/>
+                  <type>:manualTask</type>
+                  <arguments/>
+                </parameters>
+              </call>
+            </alternative>
+            <alternative condition=""/>
+          </choose>
+        </alternative>
+        <alternative condition="">
+          <choose mode="exclusive" a:alt_id="ExclusiveGateway_2">
+            <alternative condition="">
+              <call id="a29" endpoint="" a:alt_id="ManualTask_6">
+                <parameters>
+                  <label>Inform relatives</label>
+                  <method/>
+                  <type>:manualTask</type>
+                  <arguments/>
+                </parameters>
+              </call>
+              <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_1">
+                <parallel_branch>
+                  <choose mode="exclusive" a:alt_id="ExclusiveGateway_3">
+                    <alternative condition=""/>
+                    <alternative condition="">
+                      <call id="a6" endpoint="" a:alt_id="ServiceTask_2">
+                        <parameters>
+                          <label>Notify labor inspectorate</label>
+                          <method/>
+                          <type>:serviceTask</type>
+                          <arguments/>
+                        </parameters>
+                      </call>
+                    </alternative>
+                  </choose>
+                </parallel_branch>
+                <parallel_branch>
+                  <choose mode="exclusive" a:alt_id="ExclusiveGateway_6">
+                    <alternative condition=""/>
+                    <alternative condition="">
+                      <call id="a11" endpoint="" a:alt_id="ServiceTask_3">
+                        <parameters>
+                          <label>Notify insurance</label>
+                          <method/>
+                          <type>:serviceTask</type>
+                          <arguments/>
+                        </parameters>
+                      </call>
+                    </alternative>
+                  </choose>
+                </parallel_branch>
+              </parallel>
+              <choose mode="exclusive" a:alt_id="ExclusiveGateway_9">
+                <alternative condition="">
+                  <call id="a19" endpoint="" a:alt_id="ManualTask_3">
+                    <parameters>
+                      <label>Stay informed about the person's condition</label>
+                      <method/>
+                      <type>:manualTask</type>
+                      <arguments/>
+                    </parameters>
+                  </call>
+                  <choose mode="exclusive" a:alt_id="ExclusiveGateway_11">
+                    <alternative condition=""/>
+                    <alternative condition="">
+                      <call id="a22" endpoint="" a:alt_id="ServiceTask_4">
+                        <parameters>
+                          <label>Notify insurance about the death</label>
+                          <method/>
+                          <type>:serviceTask</type>
+                          <arguments/>
+                        </parameters>
+                      </call>
+                    </alternative>
+                  </choose>
+                </alternative>
+                <alternative condition=""/>
+              </choose>
+            </alternative>
+            <alternative condition=""/>
+          </choose>
+        </alternative>
+      </choose>
+    </description>
+  </description>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+  </transformation>
+</testset>

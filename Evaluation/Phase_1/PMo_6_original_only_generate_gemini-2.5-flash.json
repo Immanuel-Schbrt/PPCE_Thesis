@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-01T12:09:22.778Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins when a customer places an order through an online platform or over the phone. The system automatically generates an order confirmation and sends it to the customer. The warehouse team picks and packs the items, and a shipping label is generated simultaneously. The order is then handed over to a logistics provider for delivery. Tracking information is sent to the customer. The process continues as the shipment is iteratively monitored until it reaches the customer's address. After successful delivery, the process ends or the customer gives feedback or returns the order, and then the process ends.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Generate and Send Order Confirmation)\n1:task:(Generate and Send Order Confirmation) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 2:task:(Pick and Pack Items)\n4:parallelgateway:{AND} --> 3:task:(Generate Shipping Label)\n2:task:(Pick and Pack Items) --> 5:parallelgateway:{AND}\n3:task:(Generate Shipping Label) --> 5:parallelgateway:{AND}\n5:parallelgateway:{AND} --> 6:task:(Hand Over to Logistics Provider)\n6:task:(Hand Over to Logistics Provider) --> 7:task:(Send Tracking",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Generate and Send Order Confirmation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"4\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Pick and Pack Items</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Generate Shipping Label</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Hand Over to Logistics Provider</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Send Tracking</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 18.85,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

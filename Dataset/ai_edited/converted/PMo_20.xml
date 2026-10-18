@@ -1,0 +1,155 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>Enter info here</info>
+    <modeltype>Signavio</modeltype>
+    <theme>preset</theme>
+  </attributes>
+  <description>
+    <description xmlns="http://cpee.org/ns/description/1.0"
+      xmlns:a="http://cpee.org/ns/annotation/1.0">
+      <call id="a8" endpoint="" a:alt_id="Task_13">
+        <parameters>
+          <label>Guest calls room service</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <call id="a1" endpoint="" a:alt_id="Task_4">
+        <parameters>
+          <label>Manager takes down the order</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_3">
+        <parallel_branch>
+          <choose mode="exclusive" a:alt_id="ExclusiveGateway_3">
+            <alternative condition="">
+              <call id="a10" endpoint="" a:alt_id="Task_7">
+                <parameters>
+                  <label>Manager gives order to sommelier</label>
+                  <method/>
+                  <type>:task</type>
+                  <arguments/>
+                </parameters>
+              </call>
+              <call id="a11" endpoint="" a:alt_id="Task_3">
+                <parameters>
+                  <label>Sommelier fetches wine and prepare alcoholic beverages</label>
+                  <method/>
+                  <type>:task</type>
+                  <arguments/>
+                </parameters>
+              </call>
+            </alternative>
+            <alternative condition=""/>
+          </choose>
+        </parallel_branch>
+        <parallel_branch>
+          <call id="a7" endpoint="" a:alt_id="Task_12">
+            <parameters>
+              <label>Manager assigns order to waiter</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+          <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_2">
+            <parallel_branch>
+              <call id="a13" endpoint="" a:alt_id="Task_1">
+                <parameters>
+                  <label>Waiter readies cart</label>
+                  <method/>
+                  <type>:task</type>
+                  <arguments/>
+                </parameters>
+              </call>
+            </parallel_branch>
+            <parallel_branch>
+              <call id="a2" endpoint="" a:alt_id="Task_5">
+                <parameters>
+                  <label>Waiter prepares nonalcoholic drinks</label>
+                  <method/>
+                  <type>:task</type>
+                  <arguments/>
+                </parameters>
+              </call>
+            </parallel_branch>
+          </parallel>
+        </parallel_branch>
+        <parallel_branch>
+          <call id="a5" endpoint="" a:alt_id="Task_9">
+            <parameters>
+              <label>Manager submits order ticket to kitchen</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+          <call id="a0" endpoint="" a:alt_id="Task_2">
+            <parameters>
+              <label>Kitchen prepares food</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </parallel_branch>
+      </parallel>
+      <call id="a20" endpoint="" a:alt_id="Task_11">
+        <parameters>
+          <label>Waiter delivers order to guest's room</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <call id="a19" endpoint="" a:alt_id="Task_10">
+        <parameters>
+          <label>Waiter returns to room-service station</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <choose mode="exclusive" a:alt_id="ExclusiveGateway_2">
+        <alternative condition=""/>
+        <alternative condition="">
+          <call id="a17" endpoint="" a:alt_id="Task_6">
+            <parameters>
+              <label>Waiter waits/delays debiting</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </alternative>
+      </choose>
+      <call id="a15" endpoint="" a:alt_id="Task_8">
+        <parameters>
+          <label>Waiter debits guest's account</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+    </description>
+  </description>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+  </transformation>
+</testset>

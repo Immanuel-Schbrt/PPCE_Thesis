@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-06-29T10:56:57.479Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "rewrite_no_clarification",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: App For Participating at the Vienna Night Run If you want to participate at the Vienna Night Run, you need to select a starting block first. After that, you train by running for 5km and measuring the time simultaneously. If you can do it in less than 25 minutes, you are good. If not, you need to train again and check until you have achieved this goal. After that, you can get your starting number. Depending on when your work day ends, you have to find out whether you can go there from home, or need to leave directly from work. Depending on the timing, you either go there from home or leave directly from work. While running at the Night Run, you run and drink at the same time. In the end, you receive your final running time.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 13:exclusivegateway:{x}\n13:exclusivegateway:{x} --> 2:task:(Train and Measure Time)\n2:task:(Train and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Time < 25 min| 14:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Time >= 25 min| 13:exclusivegateway:{x}\n14:exclusivegateway:{x} --> 4:task:(Get Starting Number)\n4:task",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"post_test\" condition=\"true\" eid=\"e1\">\n    <call id=\"a5\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "The process for participating in the Vienna Night Run begins by selecting a starting block. After selecting the starting block, train by running 5km and simultaneously measuring the time. An exclusive gateway (XOR) is used to check the measured time: if the measured time is less than 25 minutes, the training task is considered complete. Otherwise, the training task must be repeated until this goal is achieved. Once the training goal is achieved, get your starting number. Next, determine the travel method to the Vienna Night Run based on the end time of your workday, deciding whether to travel from home or directly from work. Subsequently, travel to the Vienna Night Run using the determined method. During the Vienna Night Run, perform the tasks of running and drinking in parallel. Finally, receive your final running time.",
+  "time_to_completion_seconds": 28.2,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

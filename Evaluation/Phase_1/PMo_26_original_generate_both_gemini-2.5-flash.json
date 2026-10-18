@@ -1,0 +1,295 @@
+{
+  "timestamp": "2026-07-01T14:52:32.175Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Becoming A Parent Create a process that support in planning, taking and extending a maternity leave. * Fetch information about potential models (months duration, split between parents) * Collect relevant information about financial support * Let parent select model * Decide if to apply for financial support and act on the decision * Prepare necessary documents * Notify Social Security and employer in time * Check necessary information from companies is gathered * Maybe prepare necessary documents again * Start leave * At the end of the period let parent decide about extension and gather more information",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The decision point 'Decide if to apply for financial support' lacks specified conditions for the decision and clear distinct outcomes for each path. The phrase 'act on the decision' is vague.",
+        "user_quote": "Decide if to apply for financial support and act on the decision",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The check 'Check necessary information from companies is gathered' does not specify what happens if the information is not gathered (e.g., a loop back, an alternative path, or an end state). Additionally, the term 'companies' is ambiguous.",
+        "user_quote": "Check necessary information from companies is gathered",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The phrase 'Maybe prepare necessary documents again' indicates a conditional task or decision, but the specific conditions or triggers for this action are not provided.",
+        "user_quote": "Maybe prepare necessary documents again",
+        "category": "MI"
+      },
+      {
+        "id": 4,
+        "description": "The decision point 'let parent decide about extension' at the end of the period lacks clear distinct outcomes or subsequent steps for both extending and not extending the leave.",
+        "user_quote": "At the end of the period let parent decide about extension and gather more information",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "Without knowing the conditions and subsequent actions for 'yes' and 'no' regarding financial support, the system cannot model the exclusive gateway correctly, leading to an incomplete or incorrect process flow.",
+        "inference_options": "It is not possible to reasonably infer the specific conditions or the distinct actions for each path after the decision.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to specify the conditions and actions related to applying for financial support.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If the information is not gathered, the process flow is undefined, which could lead to an incomplete or incorrect model. The ambiguity of 'companies' makes it difficult to understand the scope of the check.",
+        "inference_options": "It is not possible to reasonably infer what happens if the check fails or which specific companies are relevant from the given context.",
+        "user_competence": "The user, as a domain expert, knows what happens if information is missing and which specific companies are involved in this check.",
+        "severity_score": 0.85
+      },
+      {
+        "id": 3,
+        "potential_impact": "The 'maybe' implies a decision. Without knowing the specific conditions or reasons for re-preparing documents, the system cannot model this conditional flow accurately, potentially treating it as optional, mandatory, or omitting it.",
+        "inference_options": "It is not possible to reasonably infer the conditions under which documents might need to be prepared again.",
+        "user_competence": "The user, as a domain expert, understands the circumstances that would necessitate re-preparation of documents.",
+        "severity_score": 0.85
+      },
+      {
+        "id": 4,
+        "potential_impact": "This is a critical decision point at the end of a major process phase. Without knowing the distinct outcomes (e.g., extend leave, end process, start new process for extension), the model will be incomplete and will not accurately reflect the user's intent for the process's conclusion.",
+        "inference_options": "It is not possible to reasonably infer the distinct paths after the decision to extend or not extend the leave.",
+        "user_competence": "The user, as a domain expert, knows what happens after the decision regarding leave extension.",
+        "severity_score": 0.9
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "When the parent decides whether to apply for financial support, what are the distinct actions or paths that follow depending on their decision?",
+        "options": [
+          {
+            "recommended_answer": "If they decide to apply, they proceed with the application process. If they decide not to apply, they continue with preparing documents.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "If they decide to apply, they submit an application. If they decide not to apply, the process ends.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "Regardless of the decision, the process continues to preparing documents, but the application is only submitted if they decide to apply.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "What happens if the necessary information from companies is *not* gathered? Also, which specific companies are you referring to?",
+        "options": [
+          {
+            "recommended_answer": "If the information is not gathered, the parent needs to collect it again. The companies refer to the employer and social security.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "If the information is not gathered, the process cannot proceed. The companies refer to the employer and financial institutions.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "If the information is not gathered, the process ends. The companies refer to the employer.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "Under what specific circumstances would the parent need to prepare necessary documents again?",
+        "options": [
+          {
+            "recommended_answer": "Documents need to be prepared again if there are changes in the selected model or financial support options.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "Documents need to be prepared again if the initial submission was incomplete or incorrect.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "This step is optional and depends on the parent's preference.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "What are the distinct outcomes or next steps after the parent decides whether to extend their leave?",
+        "options": [
+          {
+            "recommended_answer": "If they decide to extend, they initiate the extension process. If they decide not to extend, the leave ends and the process concludes.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "If they decide to extend, they gather more information for the extension. If they decide not to extend, they return to work.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "Regardless of the decision, the process continues to gather more information.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The decision point 'Decide if to apply for financial support' lacks specified conditions for the decision and clear distinct outcomes for each path. The phrase 'act on the decision' is vague.",
+        "user_quote": "Decide if to apply for financial support and act on the decision",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "Without knowing the conditions and subsequent actions for 'yes' and 'no' regarding financial support, the system cannot model the exclusive gateway correctly, leading to an incomplete or incorrect process flow.",
+        "inference_options": "It is not possible to reasonably infer the specific conditions or the distinct actions for each path after the decision.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to specify the conditions and actions related to applying for financial support.",
+        "severity_score": 0.9
+      },
+      "question": "When the parent decides whether to apply for financial support, what are the distinct actions or paths that follow depending on their decision?",
+      "recommendations": [
+        {
+          "recommended_answer": "If they decide to apply, they proceed with the application process. If they decide not to apply, they continue with preparing documents.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "If they decide to apply, they submit an application. If they decide not to apply, the process ends.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "Regardless of the decision, the process continues to preparing documents, but the application is only submitted if they decide to apply.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "If they decide to apply, they proceed with the application process. If they decide not to apply, they continue with preparing documents.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 4,
+        "description": "The decision point 'let parent decide about extension' at the end of the period lacks clear distinct outcomes or subsequent steps for both extending and not extending the leave.",
+        "user_quote": "At the end of the period let parent decide about extension and gather more information",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "This is a critical decision point at the end of a major process phase. Without knowing the distinct outcomes (e.g., extend leave, end process, start new process for extension), the model will be incomplete and will not accurately reflect the user's intent for the process's conclusion.",
+        "inference_options": "It is not possible to reasonably infer the distinct paths after the decision to extend or not extend the leave.",
+        "user_competence": "The user, as a domain expert, knows what happens after the decision regarding leave extension.",
+        "severity_score": 0.9
+      },
+      "question": "What are the distinct outcomes or next steps after the parent decides whether to extend their leave?",
+      "recommendations": [
+        {
+          "recommended_answer": "If they decide to extend, they initiate the extension process. If they decide not to extend, the leave ends and the process concludes.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "If they decide to extend, they gather more information for the extension. If they decide not to extend, they return to work.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "Regardless of the decision, the process continues to gather more information.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "If they decide to extend, they preprare necessary documents again.",
+      "resolution_method": "user_freetext"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The check 'Check necessary information from companies is gathered' does not specify what happens if the information is not gathered (e.g., a loop back, an alternative path, or an end state). Additionally, the term 'companies' is ambiguous.",
+        "user_quote": "Check necessary information from companies is gathered",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If the information is not gathered, the process flow is undefined, which could lead to an incomplete or incorrect model. The ambiguity of 'companies' makes it difficult to understand the scope of the check.",
+        "inference_options": "It is not possible to reasonably infer what happens if the check fails or which specific companies are relevant from the given context.",
+        "user_competence": "The user, as a domain expert, knows what happens if information is missing and which specific companies are involved in this check.",
+        "severity_score": 0.85
+      },
+      "question": "What happens if the necessary information from companies is *not* gathered? Also, which specific companies are you referring to?",
+      "recommendations": [
+        {
+          "recommended_answer": "If the information is not gathered, the parent needs to collect it again. The companies refer to the employer and social security.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "If the information is not gathered, the process cannot proceed. The companies refer to the employer and financial institutions.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "If the information is not gathered, the process ends. The companies refer to the employer.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "If the information is not gathered, the parent needs to collect it again. The companies refer to the employer and social security.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The phrase 'Maybe prepare necessary documents again' indicates a conditional task or decision, but the specific conditions or triggers for this action are not provided.",
+        "user_quote": "Maybe prepare necessary documents again",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "The 'maybe' implies a decision. Without knowing the specific conditions or reasons for re-preparing documents, the system cannot model this conditional flow accurately, potentially treating it as optional, mandatory, or omitting it.",
+        "inference_options": "It is not possible to reasonably infer the conditions under which documents might need to be prepared again.",
+        "user_competence": "The user, as a domain expert, understands the circumstances that would necessitate re-preparation of documents.",
+        "severity_score": 0.85
+      },
+      "question": "Under what specific circumstances would the parent need to prepare necessary documents again?",
+      "recommendations": [
+        {
+          "recommended_answer": "Documents need to be prepared again if there are changes in the selected model or financial support options.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "Documents need to be prepared again if the initial submission was incomplete or incorrect.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "This step is optional and depends on the parent's preference.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "If he wants to extend the leave or if the initial submission was incomplete or inccorect",
+      "resolution_method": "user_freetext"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Model Info)\n1:task:(Fetch Model Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Leave Model)\n3:task:(Select Leave Model) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Yes, Apply| 5:task:(Apply for Financial Support)\n4:exclusivegateway:{x} --> |No, Skip Application| 13:exclusivegateway:{x}\n5:task:(Apply for Financial Support) --> 13:exclusivegateway:{x}\n13:exclusivegateway:{",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Model Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Yes, Apply\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Apply for Financial Support</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No, Skip Application\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "rewritten_description": "Title: Becoming A Parent\n\nThe process of Becoming A Parent supports planning, taking, and extending a maternity leave.\n\nFirst, the parent fetches information about potential models, including months duration and split between parents. Concurrently, relevant information about financial support is collected.\n\nNext, the parent selects a model. Following this, the parent decides whether to apply for financial support. If the parent decides to apply, they proceed with the application process. If the parent decides not to apply, they continue with preparing necessary documents.\n\nAfter this decision, the parent prepares the necessary documents. Subsequently, Social Security and the employer are notified in time.\n\nA check is then performed to ensure that all necessary information from the employer and social security is gathered. If this information is not gathered, the parent needs to collect it again. In this case, the parent prepares necessary documents again, as the initial submission was incomplete or incorrect. If the information is gathered, the process continues.\n\nOnce all preparations are complete, the leave starts.\n\nAt the end of the leave period, the parent decides whether to extend the leave. If the parent decides to extend, they prepare necessary documents again. If the parent decides not to extend the leave, the leave ends and the process concludes.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 255.29,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Model Info)\n1:task:(Fetch Model Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Leave Model)\n3:task:(Select Leave Model) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Yes, Apply| 5:task:(Apply for Financial Support)\n4:exclusivegateway:{x} --> |No, Skip Application| 13:exclusivegateway:{x}\n5:task:(Apply for Financial Support) --> 13:exclusivegateway:{x}\n13:exclusivegateway:{",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Model Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Yes, Apply\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Apply for Financial Support</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No, Skip Application\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 298.7
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Fetch Model Information)\n1:parallelgateway:{AND} --> 3:task:(Collect Financial Support Info)\n2:task:(Fetch Model Information) --> 4:parallelgateway:{AND}\n3:task:(Collect Financial Support Info) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:task:(Select Model)\n5:task:(Select Model) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Apply for Financial Support| 7:task:(Apply for Financial Support)\n6:exclusivegateway:{x} --> |Do Not Apply| 8:task:(Prepare Necessary Documents)\n7:task:(Apply for Financial Support) --> 9:exclusivegateway:{x}\n8:task:(Prepare Necessary Documents) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:task:(Notify Social Security and Employer)\n10:task:(Notify Social Security and Employer) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Information Not Gathered| 8:task:(Prepare Necessary Documents)\n11:exclusivegateway:{x} --> |Information Gathered| 12:task:(Leave Starts)\n12:task:(Leave Starts) --> 13:exclusivegateway:{x}\n13:exclusivegateway:{x} --> |Extend Leave| 14:task:(Prepare Documents for Extension)\n14:task:(Prepare Documents for Extension) --> 13:exclusivegateway:{x}\n13:exclusivegateway:{x} --> |Do Not Extend Leave| 15:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Fetch Model Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Collect Financial Support Info</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Select Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n    <alternative condition=\"Apply for Financial Support\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Apply for Financial Support</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Do Not Apply\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Prepare Necessary Documents</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <loop mode=\"pre_test\" condition=\"true\" eid=\"e7\">\n    <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n      <parameters>\n        <label>Notify Social Security and Employer</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e8\">\n      <alternative condition=\"Information Not Gathered\" eid=\"e9\" language=\"text/x-ruby\">\n        <call id=\"a18\" endpoint=\"\" a:alt_id=\"8\">\n          <parameters>\n            <label>Prepare Necessary Documents</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n        <choose label=\"\" mode=\"exclusive\" a:alt_id=\"0\" eid=\"e10\">\n          <alternative condition=\"\" eid=\"e12\">\n            <escape a:alt_id=\"-1\"/>\n          </alternative>\n          <otherwise eid=\"e11\"/>\n        </choose>\n      </alternative>\n      <otherwise eid=\"e13\">\n        <call id=\"a29\" endpoint=\"\" a:alt_id=\"12\">\n          <parameters>\n            <label>Leave Starts</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n        <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"13\" eid=\"e14\">\n          <alternative condition=\"Extend Leave\" eid=\"e15\" language=\"text/x-ruby\">\n            <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n              <parameters>\n                <label>Prepare Documents for Extension</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </alternative>\n          <alternative condition=\"Do Not Extend Leave\" eid=\"e16\" language=\"text/x-ruby\"/>\n        </choose>\n        <escape a:alt_id=\"-1\"/>\n      </otherwise>\n    </choose>\n  </loop>\n</description>\n",
+    "rewritten_description": "Title: Becoming A Parent\n\nThe process of Becoming A Parent supports planning, taking, and extending a maternity leave.\n\nFirst, the parent fetches information about potential models, including months duration and split between parents. Concurrently, relevant information about financial support is collected.\n\nNext, the parent selects a model. Following this, the parent decides whether to apply for financial support. If the parent decides to apply, they proceed with the application process. If the parent decides not to apply, they continue with preparing necessary documents.\n\nAfter this decision, the parent prepares the necessary documents. Subsequently, Social Security and the employer are notified in time.\n\nA check is then performed to ensure that all necessary information from the employer and social security is gathered. If this information is not gathered, the parent needs to collect it again. In this case, the parent prepares necessary documents again, as the initial submission was incomplete or incorrect. If the information is gathered, the process continues.\n\nOnce all preparations are complete, the leave starts.\n\nAt the end of the leave period, the parent decides whether to extend the leave. If the parent decides to extend, they prepare necessary documents again. If the parent decides not to extend the leave, the leave ends and the process concludes.",
+    "time_to_completion_seconds": 287.82
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Fetch Model Information)\n1:parallelgateway:{AND} --> 3:task:(Collect Financial Support Info)\n2:task:(Fetch Model Information) --> 4:parallelgateway:{AND}\n3:task:(Collect Financial Support Info) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:task:(Select Model)\n5:task:(Select Model) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Apply for Financial Support| 7:task:(Apply for Financial Support)\n6:exclusivegateway:{x} --> |Do Not Apply| 8:task:(Prepare Necessary Documents)\n7:task:(Apply for Financial Support) --> 9:exclusivegateway:{x}\n8:task:(Prepare Necessary Documents) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:task:(Notify Social Security and Employer)\n10:task:(Notify Social Security and Employer) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Information Not Gathered| 8:task:(Prepare Necessary Documents)\n11:exclusivegateway:{x} --> |Information Gathered| 12:task:(Leave Starts)\n12:task:(Leave Starts) --> 13:exclusivegateway:{x}\n13:exclusivegateway:{x} --> |Extend Leave| 14:task:(Prepare Documents for Extension)\n14:task:(Prepare Documents for Extension) --> 13:exclusivegateway:{x}\n13:exclusivegateway:{x} --> |Do Not Extend Leave| 15:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Fetch Model Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Collect Financial Support Info</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Select Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n    <alternative condition=\"Apply for Financial Support\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Apply for Financial Support</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Do Not Apply\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Prepare Necessary Documents</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <loop mode=\"pre_test\" condition=\"true\" eid=\"e7\">\n    <call id=\"a23\" endpoint=\"\" a:alt_id=\"10\">\n      <parameters>\n        <label>Notify Social Security and Employer</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e8\">\n      <alternative condition=\"Information Not Gathered\" eid=\"e9\" language=\"text/x-ruby\">\n        <call id=\"a18\" endpoint=\"\" a:alt_id=\"8\">\n          <parameters>\n            <label>Prepare Necessary Documents</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n        <choose label=\"\" mode=\"exclusive\" a:alt_id=\"0\" eid=\"e10\">\n          <alternative condition=\"\" eid=\"e12\">\n            <escape a:alt_id=\"-1\"/>\n          </alternative>\n          <otherwise eid=\"e11\"/>\n        </choose>\n      </alternative>\n      <otherwise eid=\"e13\">\n        <call id=\"a29\" endpoint=\"\" a:alt_id=\"12\">\n          <parameters>\n            <label>Leave Starts</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n        <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"13\" eid=\"e14\">\n          <alternative condition=\"Extend Leave\" eid=\"e15\" language=\"text/x-ruby\">\n            <call id=\"a33\" endpoint=\"\" a:alt_id=\"14\">\n              <parameters>\n                <label>Prepare Documents for Extension</label>\n                <method/>\n                <arguments/>\n              </parameters>\n            </call>\n          </alternative>\n          <alternative condition=\"Do Not Extend Leave\" eid=\"e16\" language=\"text/x-ruby\"/>\n        </choose>\n        <escape a:alt_id=\"-1\"/>\n      </otherwise>\n    </choose>\n  </loop>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Model Info)\n1:task:(Fetch Model Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Leave Model)\n3:task:(Select Leave Model) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Yes, Apply| 5:task:(Apply for Financial Support)\n4:exclusivegateway:{x} --> |No, Skip Application| 13:exclusivegateway:{x}\n5:task:(Apply for Financial Support) --> 13:exclusivegateway:{x}\n13:exclusivegateway:{",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Model Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Yes, Apply\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Apply for Financial Support</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No, Skip Application\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n"
+}

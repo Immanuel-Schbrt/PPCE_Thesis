@@ -1,0 +1,175 @@
+{
+  "timestamp": "2026-07-02T14:18:46.330Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins when a potential customer inquires about a product or service. Sales staff or customer support collects relevant information and addresses any concerns or questions. All team members maintain a professional attitude and follow internal communication guidelines throughout the interaction. Maybe the customer is then guided through selecting the appropriate product or service. Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement. The order is then recorded in the system, and the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The phrase 'Maybe the customer is then guided through selecting the appropriate product or service' indicates an optional step, implying a decision point. However, the conditions under which this step occurs and the alternative path if it does not occur are not specified.",
+        "user_quote": "Maybe the customer is then guided through selecting the appropriate product or service.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "A decision point regarding 'approval from the customer' is mentioned, but the process path for when the customer does not approve the quote is missing.",
+        "user_quote": "after approval from the customer, the process moves to order placement.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "Without knowing the conditions for this optional step and its alternative path, the process model would either incorrectly assume the step always occurs, or it would be incomplete, leading to an inaccurate representation of the user's intent.",
+        "inference_options": "It is not possible to infer the conditions or the alternative path from the given context, as 'maybe' explicitly introduces uncertainty.",
+        "user_competence": "The user, as a domain expert, would know the business rules governing optional steps and their outcomes.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If the alternative path for a rejected quote is not specified, the process model would be incomplete. It would incorrectly imply that approval is always granted or that the process simply stops without a defined outcome, which is unlikely to match the user's actual process.",
+        "inference_options": "There is no information in the input to infer what happens if the customer does not approve the quote (e.g., revise quote, cancel order, end process).",
+        "user_competence": "The user, as a domain expert, would know the standard operating procedure for handling rejected quotes.",
+        "severity_score": 0.9
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned that 'Maybe the customer is then guided through selecting the appropriate product or service.' What determines whether the customer is guided through product selection, and what happens if they are not?",
+        "options": [
+          {
+            "recommended_answer": "The customer is always guided through product selection.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "The customer is guided through product selection if they express uncertainty or need assistance. If not, the process continues directly to providing a quote.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "The customer is guided through product selection if they express uncertainty or need assistance. If not, the process ends.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The customer decides if they want to be guided. If they decline, the process continues directly to providing a quote.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You stated that 'after approval from the customer, the process moves to order placement.' What happens if the customer does not approve the quote?",
+        "options": [
+          {
+            "recommended_answer": "If the customer does not approve the quote, the sales representative revises the quote and resubmits it for approval.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "If the customer does not approve the quote, the process ends.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "If the customer does not approve the quote, the sales representative follows up to understand their concerns before potentially revising the quote or ending the process.",
+            "confidence": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The phrase 'Maybe the customer is then guided through selecting the appropriate product or service' indicates an optional step, implying a decision point. However, the conditions under which this step occurs and the alternative path if it does not occur are not specified.",
+        "user_quote": "Maybe the customer is then guided through selecting the appropriate product or service.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "Without knowing the conditions for this optional step and its alternative path, the process model would either incorrectly assume the step always occurs, or it would be incomplete, leading to an inaccurate representation of the user's intent.",
+        "inference_options": "It is not possible to infer the conditions or the alternative path from the given context, as 'maybe' explicitly introduces uncertainty.",
+        "user_competence": "The user, as a domain expert, would know the business rules governing optional steps and their outcomes.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned that 'Maybe the customer is then guided through selecting the appropriate product or service.' What determines whether the customer is guided through product selection, and what happens if they are not?",
+      "recommendations": [
+        {
+          "recommended_answer": "The customer is guided through product selection if they express uncertainty or need assistance. If not, the process continues directly to providing a quote.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "The customer is guided through product selection if they express uncertainty or need assistance. If not, the process ends.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The customer decides if they want to be guided. If they decline, the process continues directly to providing a quote.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The customer is always guided through product selection.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The customer decides if they want to be guided. If they decline, the process continues directly to providing a quote.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "A decision point regarding 'approval from the customer' is mentioned, but the process path for when the customer does not approve the quote is missing.",
+        "user_quote": "after approval from the customer, the process moves to order placement.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If the alternative path for a rejected quote is not specified, the process model would be incomplete. It would incorrectly imply that approval is always granted or that the process simply stops without a defined outcome, which is unlikely to match the user's actual process.",
+        "inference_options": "There is no information in the input to infer what happens if the customer does not approve the quote (e.g., revise quote, cancel order, end process).",
+        "user_competence": "The user, as a domain expert, would know the standard operating procedure for handling rejected quotes.",
+        "severity_score": 0.9
+      },
+      "question": "You stated that 'after approval from the customer, the process moves to order placement.' What happens if the customer does not approve the quote?",
+      "recommendations": [
+        {
+          "recommended_answer": "If the customer does not approve the quote, the sales representative revises the quote and resubmits it for approval.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "If the customer does not approve the quote, the process ends.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "If the customer does not approve the quote, the sales representative follows up to understand their concerns before potentially revising the quote or ending the process.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "If the customer does not approve the quote, the process ends.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Collect Information and Address Concerns)\n1:task:(Collect Information and Address Concerns) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Customer chooses guidance| 3:task:(Guide Product Selection)\n2:exclusivegateway:{x} --> |Customer declines guidance| 4:exclusivegateway:{x}\n3:task:(Guide Product Selection) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Provide Quote)\n5:task:(Provide Quote) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Quote Approved| 7:task:(Initiate Order Placement)\n6:exclusivegateway:{x} --> |Quote Not Approved| 8:endevent:(((endevent)))\n7:task:(Initiate Order Placement) --> 9:task:(Record Order and Confirm)\n9:task:(Record Order and Confirm) --> 10:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Collect Information and Address Concerns</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Customer chooses guidance\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Guide Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Customer declines guidance\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Quote</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n    <alternative condition=\"Quote Approved\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Initiate Order Placement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Record Order and Confirm</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Quote Not Approved\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "rewritten_description": "This process begins when a potential customer inquires about a product or service. Sales staff or customer support collects relevant information and addresses any concerns or questions. All team members maintain a professional attitude and follow internal communication guidelines throughout this interaction.\n\nAfter collecting relevant information and addressing concerns, the customer decides whether they wish to be guided through selecting the appropriate product or service. If the customer chooses to be guided, the sales staff guides them through product selection. If the customer declines guidance, the process proceeds directly to providing a quote.\n\nSubsequently, the sales representative provides a quote. A decision point then occurs based on customer approval. If the customer approves the quote, the process moves to order placement. However, if the customer does not approve the quote, the process ends.\n\nOnce the order placement is initiated, the order is recorded in the system, and the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 101.35,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Collect Information & Address Concerns)\n1:task:(Collect Information & Address Concerns) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Customer wants guidance| 3:task:(Guide Customer in Product Selection)\n2:exclusivegateway:{x} --> |Customer declines guidance| 4:exclusivegateway:{x}\n3:task:(Guide Customer in Product Selection) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Provide Quote)\n5:task:(Provide Quote) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Approved| 7:task:(Place Order)\n6:exclusivegateway:{x} --> |Not Approved| 10:exclusivegateway:{x}\n7:task:(Place Order) --> 8:task:(Record Order in System)\n8:task:(Record Order in System) --> 9:task:(Send Order Confirmation)\n9:task:(Send Order Confirmation) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Collect Information &amp; Address Concerns</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Customer wants guidance\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Guide Customer in Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Customer declines guidance\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Quote</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n    <alternative condition=\"Approved\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Place Order</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Record Order in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Send Order Confirmation</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not Approved\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 110.16
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Collect Information and Address Concerns)\n1:task:(Collect Information and Address Concerns) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Customer chooses guidance| 3:task:(Guide Product Selection)\n2:exclusivegateway:{x} --> |Customer declines guidance| 4:exclusivegateway:{x}\n3:task:(Guide Product Selection) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Provide Quote)\n5:task:(Provide Quote) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Quote Approved| 7:task:(Initiate Order Placement)\n6:exclusivegateway:{x} --> |Quote Not Approved| 8:endevent:(((endevent)))\n7:task:(Initiate Order Placement) --> 9:task:(Record Order and Confirm)\n9:task:(Record Order and Confirm) --> 10:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Collect Information and Address Concerns</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Customer chooses guidance\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Guide Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Customer declines guidance\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Quote</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n    <alternative condition=\"Quote Approved\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Initiate Order Placement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Record Order and Confirm</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Quote Not Approved\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "rewritten_description": "This process begins when a potential customer inquires about a product or service. Sales staff or customer support collects relevant information and addresses any concerns or questions. All team members maintain a professional attitude and follow internal communication guidelines throughout this interaction.\n\nAfter collecting relevant information and addressing concerns, the customer decides whether they wish to be guided through selecting the appropriate product or service. If the customer chooses to be guided, the sales staff guides them through product selection. If the customer declines guidance, the process proceeds directly to providing a quote.\n\nSubsequently, the sales representative provides a quote. A decision point then occurs based on customer approval. If the customer approves the quote, the process moves to order placement. However, if the customer does not approve the quote, the process ends.\n\nOnce the order placement is initiated, the order is recorded in the system, and the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.",
+    "time_to_completion_seconds": 118.31
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Collect Information and Address Concerns)\n1:task:(Collect Information and Address Concerns) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Customer chooses guidance| 3:task:(Guide Product Selection)\n2:exclusivegateway:{x} --> |Customer declines guidance| 4:exclusivegateway:{x}\n3:task:(Guide Product Selection) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Provide Quote)\n5:task:(Provide Quote) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Quote Approved| 7:task:(Initiate Order Placement)\n6:exclusivegateway:{x} --> |Quote Not Approved| 8:endevent:(((endevent)))\n7:task:(Initiate Order Placement) --> 9:task:(Record Order and Confirm)\n9:task:(Record Order and Confirm) --> 10:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Collect Information and Address Concerns</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Customer chooses guidance\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Guide Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Customer declines guidance\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Quote</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n    <alternative condition=\"Quote Approved\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Initiate Order Placement</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Record Order and Confirm</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Quote Not Approved\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Collect Information & Address Concerns)\n1:task:(Collect Information & Address Concerns) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |Customer wants guidance| 3:task:(Guide Customer in Product Selection)\n2:exclusivegateway:{x} --> |Customer declines guidance| 4:exclusivegateway:{x}\n3:task:(Guide Customer in Product Selection) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> 5:task:(Provide Quote)\n5:task:(Provide Quote) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Approved| 7:task:(Place Order)\n6:exclusivegateway:{x} --> |Not Approved| 10:exclusivegateway:{x}\n7:task:(Place Order) --> 8:task:(Record Order in System)\n8:task:(Record Order in System) --> 9:task:(Send Order Confirmation)\n9:task:(Send Order Confirmation) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> 11:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Collect Information &amp; Address Concerns</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"Customer wants guidance\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Guide Customer in Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Customer declines guidance\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a11\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Provide Quote</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n    <alternative condition=\"Approved\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Place Order</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a19\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Record Order in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Send Order Confirmation</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not Approved\" eid=\"e6\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n"
+}

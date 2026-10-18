@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-02T13:30:49.857Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: App For Participating at the Vienna Night Run If you want to participate at the Vienna Night Run, you need to select a starting block first. After that, you train by running for 5km and measuring the time simultaneously. If you can do it in less than 25 minutes, you are good. If not, you need to train again and check until you have achieved this goal. After that, you can get your starting number. Depending on when your work day ends, you have to find out whether you can go there from home, or need to leave directly from work. If more than one hour is left between your starting time and the end of your workday, you can go there from home. Else, you need to leave directly from work. While running at the Night Run, you do the necessary things at the same time. In the end, you receive your final running time.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "```mermaid\ngraph LR\n0:startevent:((startevent)) --> 1:task:(Select Starting Block)\n1:task:(Select Starting Block) --> 2:task:(Train 5km and Measure Time)\n2:task:(Train 5km and Measure Time) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Time < 25 min| 4:task:(Get Starting Number)\n3:exclusivegateway:{x} --> |Time >= 25 min| 2:task:(Train 5km and Measure Time)\n4:task:(Get Starting Number) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Time > 1",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Select Starting Block</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Train 5km and Measure Time</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Time &gt;= 25 min\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Train 5km and Measure Time</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Get Starting Number</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"|Time &gt; 1\">\n    <parameters>\n      <label/>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 23.47,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

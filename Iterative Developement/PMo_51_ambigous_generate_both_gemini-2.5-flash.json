@@ -1,0 +1,341 @@
+{
+  "timestamp": "2026-06-24T14:51:24.033Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "original_input": "The process of Vacations Request starts when any employee of the organization submits a vacation request. Once the requirement is registered, the request is received by the immediate supervisor of the employee requesting the vacation. The supervisor must process the request. Depending on the supervisor's decision, the application is either returned to the applicant / employee for review, or a notification is generated to the Human Resources Representative, who must complete the respective management procedures.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "It is unclear whether 'the requirement is registered' is an active task or merely a state change in the process.",
+        "user_quote": "Once the requirement is registered, the request is received by the immediate supervisor of the employee requesting the vacation.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The specific conditions or outcomes of the supervisor's decision are not explicitly stated, only the subsequent actions.",
+        "user_quote": "Depending on the supervisor's decision, the application is either returned to the applicant / employee for review, or a notification is generated to the Human Resources Representative, who must complete the respective management procedures.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The process flow after 'returned to the applicant / employee for review' is not specified. It's unclear if this path leads to an end, a loop, or another step.",
+        "user_quote": "the application is either returned to the applicant / employee for review",
+        "category": "MI"
+      },
+      {
+        "id": 4,
+        "description": "The process flow after the Human Resources Representative 'completes the respective management procedures' is not specified. It's unclear if this path leads to an end or another step.",
+        "user_quote": "who must complete the respective management procedures.",
+        "category": "MI"
+      },
+      {
+        "id": 5,
+        "description": "It is unclear if 'complete the respective management procedures' is a single, atomic task or a more complex set of steps (a subprocess).",
+        "user_quote": "who must complete the respective management procedures.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If 'requirement is registered' is an active task and omitted, the model will be incomplete. If it's a state and modeled as a task, it might misrepresent the process.",
+        "inference_options": "It is difficult to infer whether this is an active step or a passive state without further information.",
+        "user_competence": "The user, as a domain expert, would know if this involves an active step or is just a status update.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 2,
+        "potential_impact": "Without explicit conditions for the supervisor's decision, the gateway cannot be accurately modeled, leading to a lack of crucial business logic and an incomplete process model.",
+        "inference_options": "It is impossible to infer the specific decision outcomes (e.g., 'approved', 'rejected', 'needs more info') from the current description.",
+        "user_competence": "The user, as a domain expert, is best positioned to describe the possible outcomes of the supervisor's decision.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 3,
+        "potential_impact": "Leaving this path open-ended will result in an invalid BPMN model with an unconnected flow element, and the process intent will be incomplete.",
+        "inference_options": "It is impossible to infer whether the process ends, loops back, or continues to another step after the application is returned.",
+        "user_competence": "The user, as a domain expert, knows the complete flow of the vacation request process.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 4,
+        "potential_impact": "Leaving this path open-ended will result in an invalid BPMN model with an unconnected flow element, and the process intent will be incomplete.",
+        "inference_options": "It is impossible to infer whether the process ends, or continues to another step after the HR procedures are completed.",
+        "user_competence": "The user, as a domain expert, knows the complete flow of the vacation request process.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 5,
+        "potential_impact": "Modeling this as a single task when it's a subprocess would hide important details. Conversely, modeling it as a subprocess when it's a single task would over-model the process.",
+        "inference_options": "The term 'procedures' suggests multiple steps, but it's not definitive enough to infer without user confirmation.",
+        "user_competence": "The user, as a domain expert, knows the complexity and internal steps involved in these management procedures.",
+        "severity_score": 0.6
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "Regarding 'Once the requirement is registered', is this an active step performed by someone or something, or is it a state that the request reaches before being received by the supervisor?",
+        "options": [
+          {
+            "recommended_answer": "It is an active step, for example, an automated system registers it.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "It is just a state, meaning the request is now formally in the system.",
+            "confidence": 0.5
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "What are the specific outcomes of the supervisor's decision that lead to the application being returned to the applicant or a notification being sent to HR?",
+        "options": [
+          {
+            "recommended_answer": "The supervisor can approve or reject the request.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The supervisor can approve, reject, or request more information.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The supervisor can approve, or return for revision.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "After the application is 'returned to the applicant / employee for review', what happens next in the process?",
+        "options": [
+          {
+            "recommended_answer": "The process ends for this request.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The employee can revise and resubmit the request.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The employee is informed, and no further action is taken on this request.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "After the Human Resources Representative 'completes the respective management procedures', what is the next step in the process?",
+        "options": [
+          {
+            "recommended_answer": "The process ends.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "The employee is notified of the vacation approval.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The supervisor is notified of the completion.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "addresses_issue": 5,
+        "question": "Is 'complete the respective management procedures' a single, atomic step, or does it involve multiple distinct steps that could be further detailed?",
+        "options": [
+          {
+            "recommended_answer": "It is a single, atomic step.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "It involves multiple distinct steps.",
+            "confidence": 0.7
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 2,
+        "description": "The specific conditions or outcomes of the supervisor's decision are not explicitly stated, only the subsequent actions.",
+        "user_quote": "Depending on the supervisor's decision, the application is either returned to the applicant / employee for review, or a notification is generated to the Human Resources Representative, who must complete the respective management procedures.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "Without explicit conditions for the supervisor's decision, the gateway cannot be accurately modeled, leading to a lack of crucial business logic and an incomplete process model.",
+        "inference_options": "It is impossible to infer the specific decision outcomes (e.g., 'approved', 'rejected', 'needs more info') from the current description.",
+        "user_competence": "The user, as a domain expert, is best positioned to describe the possible outcomes of the supervisor's decision.",
+        "severity_score": 0.9
+      },
+      "question": "What are the specific outcomes of the supervisor's decision that lead to the application being returned to the applicant or a notification being sent to HR?",
+      "recommendations": [
+        {
+          "recommended_answer": "The supervisor can approve or reject the request.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The supervisor can approve, reject, or request more information.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The supervisor can approve, or return for revision.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "The supervisor can approve or reject the request.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The process flow after 'returned to the applicant / employee for review' is not specified. It's unclear if this path leads to an end, a loop, or another step.",
+        "user_quote": "the application is either returned to the applicant / employee for review",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "Leaving this path open-ended will result in an invalid BPMN model with an unconnected flow element, and the process intent will be incomplete.",
+        "inference_options": "It is impossible to infer whether the process ends, loops back, or continues to another step after the application is returned.",
+        "user_competence": "The user, as a domain expert, knows the complete flow of the vacation request process.",
+        "severity_score": 0.8
+      },
+      "question": "After the application is 'returned to the applicant / employee for review', what happens next in the process?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process ends for this request.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The employee can revise and resubmit the request.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The employee is informed, and no further action is taken on this request.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "The process ends for this request.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 4,
+        "description": "The process flow after the Human Resources Representative 'completes the respective management procedures' is not specified. It's unclear if this path leads to an end or another step.",
+        "user_quote": "who must complete the respective management procedures.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "Leaving this path open-ended will result in an invalid BPMN model with an unconnected flow element, and the process intent will be incomplete.",
+        "inference_options": "It is impossible to infer whether the process ends, or continues to another step after the HR procedures are completed.",
+        "user_competence": "The user, as a domain expert, knows the complete flow of the vacation request process.",
+        "severity_score": 0.8
+      },
+      "question": "After the Human Resources Representative 'completes the respective management procedures', what is the next step in the process?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process ends.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "The employee is notified of the vacation approval.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The supervisor is notified of the completion.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "The process ends.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "It is unclear whether 'the requirement is registered' is an active task or merely a state change in the process.",
+        "user_quote": "Once the requirement is registered, the request is received by the immediate supervisor of the employee requesting the vacation.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If 'requirement is registered' is an active task and omitted, the model will be incomplete. If it's a state and modeled as a task, it might misrepresent the process.",
+        "inference_options": "It is difficult to infer whether this is an active step or a passive state without further information.",
+        "user_competence": "The user, as a domain expert, would know if this involves an active step or is just a status update.",
+        "severity_score": 0.7
+      },
+      "question": "Regarding 'Once the requirement is registered', is this an active step performed by someone or something, or is it a state that the request reaches before being received by the supervisor?",
+      "recommendations": [
+        {
+          "recommended_answer": "It is an active step, for example, an automated system registers it.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "It is just a state, meaning the request is now formally in the system.",
+          "confidence": 0.5
+        }
+      ],
+      "answer": "It is an active step, for example, an automated system registers it.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 5,
+        "description": "It is unclear if 'complete the respective management procedures' is a single, atomic task or a more complex set of steps (a subprocess).",
+        "user_quote": "who must complete the respective management procedures.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 5,
+        "potential_impact": "Modeling this as a single task when it's a subprocess would hide important details. Conversely, modeling it as a subprocess when it's a single task would over-model the process.",
+        "inference_options": "The term 'procedures' suggests multiple steps, but it's not definitive enough to infer without user confirmation.",
+        "user_competence": "The user, as a domain expert, knows the complexity and internal steps involved in these management procedures.",
+        "severity_score": 0.6
+      },
+      "question": "Is 'complete the respective management procedures' a single, atomic step, or does it involve multiple distinct steps that could be further detailed?",
+      "recommendations": [
+        {
+          "recommended_answer": "It involves multiple distinct steps.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "It is a single, atomic step.",
+          "confidence": 0.3
+        }
+      ],
+      "answer": "It is a single, atomic step.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Submit Vacation Request)\n1:task:(Submit Vacation Request) --> 2:task:(Register Vacation Request)\n2:task:(Register Vacation Request) --> 3:task:(Receive Request by Supervisor)\n3:task:(Receive Request by Supervisor) --> 4:task:(Process Request by Supervisor)\n4:task:(Process Request by Supervisor) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Rejected| 6:task:(Return Application for Review)\n5:exclusivegateway:{x} --> |Approved| 7:task:(Generate HR Notification)\n6:task:(Return Application for Review) --> 9:exclusivegateway:{x}\n7:task:(Generate HR Notification) --> 8:task:(Complete HR Procedures)\n8:task:(Complete HR Procedures) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Submit Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Register Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Receive Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Process Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose mode=\"exclusive\" a:alt_id=\"5\" eid=\"e1\">\n    <alternative condition=\"Rejected\" eid=\"e2\" language=\"text/javascript\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Return Application for Review</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Approved\" eid=\"e3\" language=\"text/javascript\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Generate HR Notification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Complete HR Procedures</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process of Vacation Request starts when any employee of the organization submits a vacation request. After the submission, an automated system registers the requirement. Once the requirement is registered, the immediate supervisor of the employee receives the request. The supervisor then processes the request and makes a decision. Depending on the supervisor's decision, the process follows one of two paths: If the supervisor rejects the request, the application is returned to the applicant/employee for review, and the process ends for this specific request. If the supervisor approves the request, a notification is generated to the Human Resources Representative. The Human Resources Representative then completes the respective management procedures as a single task. After these management procedures are completed, the process ends.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 163.43,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Submit Vacation Request)\n1:task:(Submit Vacation Request) --> 2:task:(Register Vacation Request)\n2:task:(Register Vacation Request) --> 3:task:(Receive Request by Supervisor)\n3:task:(Receive Request by Supervisor) --> 4:task:(Process Request by Supervisor)\n4:task:(Process Request by Supervisor) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Rejected| 6:task:(Return Application for Review)\n5:exclusivegateway:{x} --> |Approved| 7:task:(Generate HR Notification)\n6:task:(Return Application for Review) --> 9:exclusivegateway:{x}\n7:task:(Generate HR Notification) --> 8:task:(Complete HR Procedures)\n8:task:(Complete HR Procedures) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Submit Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Register Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Receive Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Process Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose mode=\"exclusive\" a:alt_id=\"5\" eid=\"e1\">\n    <alternative condition=\"Rejected\" eid=\"e2\" language=\"text/javascript\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Return Application for Review</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Approved\" eid=\"e3\" language=\"text/javascript\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Generate HR Notification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Complete HR Procedures</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 170.87
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Submit Vacation Request)\n1:task:(Submit Vacation Request) --> 2:task:(Register Requirement)\n2:task:(Register Requirement) --> 3:task:(Receive Request by Supervisor)\n3:task:(Receive Request by Supervisor) --> 4:task:(Process Request and Make Decision)\n4:task:(Process Request and Make Decision) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Rejected| 6:task:(Return Application for Review)\n6:task:(Return Application for Review) --> 7:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Approved| 8:task:(Generate HR Notification)\n8:task:(Generate HR Notification) --> 9:task:(Complete HR Management Procedures)\n9:task:(Complete HR Management Procedures) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> 10:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Submit Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Register Requirement</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Receive Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Process Request and Make Decision</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose mode=\"exclusive\" a:alt_id=\"5\" eid=\"e1\">\n    <alternative condition=\"Rejected\" eid=\"e2\" language=\"text/javascript\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Return Application for Review</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Approved\" eid=\"e3\" language=\"text/javascript\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Generate HR Notification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Complete HR Management Procedures</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process of Vacation Request starts when any employee of the organization submits a vacation request. After the submission, an automated system registers the requirement. Once the requirement is registered, the immediate supervisor of the employee receives the request. The supervisor then processes the request and makes a decision. Depending on the supervisor's decision, the process follows one of two paths: If the supervisor rejects the request, the application is returned to the applicant/employee for review, and the process ends for this specific request. If the supervisor approves the request, a notification is generated to the Human Resources Representative. The Human Resources Representative then completes the respective management procedures as a single task. After these management procedures are completed, the process ends.",
+    "time_to_completion_seconds": 181.55
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Submit Vacation Request)\n1:task:(Submit Vacation Request) --> 2:task:(Register Requirement)\n2:task:(Register Requirement) --> 3:task:(Receive Request by Supervisor)\n3:task:(Receive Request by Supervisor) --> 4:task:(Process Request and Make Decision)\n4:task:(Process Request and Make Decision) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Rejected| 6:task:(Return Application for Review)\n6:task:(Return Application for Review) --> 7:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Approved| 8:task:(Generate HR Notification)\n8:task:(Generate HR Notification) --> 9:task:(Complete HR Management Procedures)\n9:task:(Complete HR Management Procedures) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> 10:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Submit Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Register Requirement</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Receive Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Process Request and Make Decision</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose mode=\"exclusive\" a:alt_id=\"5\" eid=\"e1\">\n    <alternative condition=\"Rejected\" eid=\"e2\" language=\"text/javascript\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Return Application for Review</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Approved\" eid=\"e3\" language=\"text/javascript\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Generate HR Notification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Complete HR Management Procedures</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Submit Vacation Request)\n1:task:(Submit Vacation Request) --> 2:task:(Register Vacation Request)\n2:task:(Register Vacation Request) --> 3:task:(Receive Request by Supervisor)\n3:task:(Receive Request by Supervisor) --> 4:task:(Process Request by Supervisor)\n4:task:(Process Request by Supervisor) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Rejected| 6:task:(Return Application for Review)\n5:exclusivegateway:{x} --> |Approved| 7:task:(Generate HR Notification)\n6:task:(Return Application for Review) --> 9:exclusivegateway:{x}\n7:task:(Generate HR Notification) --> 8:task:(Complete HR Procedures)\n8:task:(Complete HR Procedures) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Submit Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Register Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Receive Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Process Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose mode=\"exclusive\" a:alt_id=\"5\" eid=\"e1\">\n    <alternative condition=\"Rejected\" eid=\"e2\" language=\"text/javascript\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Return Application for Review</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Approved\" eid=\"e3\" language=\"text/javascript\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Generate HR Notification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Complete HR Procedures</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n"
+}

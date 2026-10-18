@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-02T13:59:46.055Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process of Vacations Request starts when any employee of the organization submits a vacation request. Once the requirement is registered, the request is received by the immediate supervisor of the employee requesting the vacation. The supervisor must process the request. Depending on the supervisor's decision, the application is either returned to the applicant / employee for review, or a notification is generated to the Human Resources Representative, who must complete the respective management procedures.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Register Vacation Request)\n1:task:(Register Vacation Request) --> 2:task:(Process Request by Supervisor)\n2:task:(Process Request by Supervisor) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Return for Review| 4:task:(Return Request to Applicant)\n3:exclusivegateway:{x} --> |Approve & Notify HR| 5:task:(Notify HR Representative)\n5:task:(Notify HR Representative) --> 6:task:(Complete HR Management Procedures)\n4:task:(Return Request to Applicant) --> 7:exclusivegateway:{x}\n6:task:(Complete HR Management Procedures) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> 8:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Register Vacation Request</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Process Request by Supervisor</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Return for Review\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Return Request to Applicant</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Approve &amp; Notify HR\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Notify HR Representative</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Complete HR Management Procedures</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 19.18,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

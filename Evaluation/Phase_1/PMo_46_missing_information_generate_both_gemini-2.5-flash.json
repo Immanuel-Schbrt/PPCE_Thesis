@@ -1,0 +1,231 @@
+{
+  "timestamp": "2026-07-01T16:19:24.804Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Storage management First, the order is read from the automatic order management system. Then, it's checked if the first product from the order is in stock. If it's in stock then it's withdrawn from the warehouse. Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler. After the ordered product has arrived it's registered in the stock management system. Finally, it's checked if the whole order is ready for shipment. If the order is ready for shipment, a courier is requested and the products are packed simultaneously and finally shipped. If it isn't then the next product from the order is selected and the process starts again with checking if this order is in stock or not.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The process flow for when a product is not in stock is unclear. While a 'waiting' period and 'delivery delay penalty' are mentioned, the specific activities (e.g., ordering, monitoring) and the exact sequence of events for out-of-stock products are not explicitly defined. This leaves a gap in the decision path following 'checked if the first product from the order is in stock'.",
+        "user_quote": "Then, it's checked if the first product from the order is in stock. If it's in stock then it's withdrawn from the warehouse. Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The trigger for the task 'registered in the stock management system' is ambiguous. It's unclear whether this task applies to all products after they are obtained (either withdrawn from the warehouse or after waiting for arrival) or only to products that were initially out of stock and subsequently arrived.",
+        "user_quote": "After the ordered product has arrived it's registered in the stock management system.",
+        "category": "AMB"
+      },
+      {
+        "id": 3,
+        "description": "The process description includes a loop for selecting the next product if the order is not ready for shipment. However, it does not specify what happens if there are no more products to select, but the order is still not ready for shipment (e.g., due to unavailable items). This creates a potential for an indefinite loop or an unhandled scenario.",
+        "user_quote": "Finally, it's checked if the whole order is ready for shipment. If the order is ready for shipment, a courier is requested and the products are packed simultaneously and finally shipped. If it isn't then the next product from the order is selected and the process starts again with checking if this order is in stock or not.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the process model will be incomplete, lacking a crucial path for handling out-of-stock products. The 'delivery delay penalty' task would also lack a clear trigger and placement within the process flow, leading to an inaccurate representation of the business logic.",
+        "inference_options": "It is difficult to infer the exact activities and sequence for handling out-of-stock products from the current description, as only a 'waiting' period and a conditional penalty are mentioned without explicit steps.",
+        "user_competence": "The user, as a domain expert, is highly capable of providing detailed information on how out-of-stock products are managed in their process.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "Unresolved, this ambiguity could lead to an incorrect process flow, either by omitting the registration step for certain products or by incorrectly merging process paths. This would misrepresent the actual sequence of tasks and data updates in the stock management system.",
+        "inference_options": "While it's plausible that 'registered in the stock management system' is a common step for all products, the phrasing 'After the ordered product has arrived' could also imply only external arrivals. This makes a definitive inference challenging.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to clarify when products are registered in their stock management system.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 3,
+        "potential_impact": "If this issue is not resolved, the process model could depict an infinite loop or a process that gets stuck if an order cannot be fully completed. This would be a critical flaw, as a real-world process must have a defined end or alternative handling for unfulfillable orders.",
+        "inference_options": "The current description only provides paths for 'ready for shipment' or 'select next product'. There is no information to infer what happens if the 'select next product' condition can no longer be met while the order is still not ready for shipment.",
+        "user_competence": "The user, as a domain expert, would know the established procedures for handling orders that cannot be fully completed.",
+        "severity_score": 0.9
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned checking if a product is in stock. What happens if a product is *not* in stock? Does the process involve ordering the product, waiting for its arrival, or something else?",
+        "options": [
+          {
+            "recommended_answer": "If the product is not in stock, we order it from a supplier and wait for its arrival.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "If the product is not in stock, the order is cancelled or put on hold.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "If the product is not in stock, we check alternative suppliers.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "Regarding the task 'registered in the stock management system', does this happen for *all* products after they are obtained (either withdrawn from the warehouse or after waiting for arrival), or only for products that were initially out of stock and had to arrive later?",
+        "options": [
+          {
+            "recommended_answer": "It happens for all products, regardless of whether they were withdrawn from the warehouse or arrived after being out of stock.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "It only happens for products that were initially out of stock and had to arrive later.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "You described a loop where the process selects the next product if the order isn't ready for shipment. What happens if there are no more products to select, but the order is still *not* ready for shipment (e.g., some products are unavailable or discontinued)?",
+        "options": [
+          {
+            "recommended_answer": "The order is marked as partially fulfilled, and the process ends.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The order is cancelled, and the customer is informed.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The process waits for the unavailable products to become available.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The process escalates to a manager for review.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The process flow for when a product is not in stock is unclear. While a 'waiting' period and 'delivery delay penalty' are mentioned, the specific activities (e.g., ordering, monitoring) and the exact sequence of events for out-of-stock products are not explicitly defined. This leaves a gap in the decision path following 'checked if the first product from the order is in stock'.",
+        "user_quote": "Then, it's checked if the first product from the order is in stock. If it's in stock then it's withdrawn from the warehouse. Note, that if it was necessary to wait more than 10 days for the arrival of the product then a delivery delay penalty is automatically demanded from the wholesaler.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the process model will be incomplete, lacking a crucial path for handling out-of-stock products. The 'delivery delay penalty' task would also lack a clear trigger and placement within the process flow, leading to an inaccurate representation of the business logic.",
+        "inference_options": "It is difficult to infer the exact activities and sequence for handling out-of-stock products from the current description, as only a 'waiting' period and a conditional penalty are mentioned without explicit steps.",
+        "user_competence": "The user, as a domain expert, is highly capable of providing detailed information on how out-of-stock products are managed in their process.",
+        "severity_score": 0.9
+      },
+      "question": "You mentioned checking if a product is in stock. What happens if a product is *not* in stock? Does the process involve ordering the product, waiting for its arrival, or something else?",
+      "recommendations": [
+        {
+          "recommended_answer": "If the product is not in stock, we order it from a supplier and wait for its arrival.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "If the product is not in stock, the order is cancelled or put on hold.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "If the product is not in stock, we check alternative suppliers.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "If the product is not in stock, we order it from a supplier and wait for its arrival.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The process description includes a loop for selecting the next product if the order is not ready for shipment. However, it does not specify what happens if there are no more products to select, but the order is still not ready for shipment (e.g., due to unavailable items). This creates a potential for an indefinite loop or an unhandled scenario.",
+        "user_quote": "Finally, it's checked if the whole order is ready for shipment. If the order is ready for shipment, a courier is requested and the products are packed simultaneously and finally shipped. If it isn't then the next product from the order is selected and the process starts again with checking if this order is in stock or not.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "If this issue is not resolved, the process model could depict an infinite loop or a process that gets stuck if an order cannot be fully completed. This would be a critical flaw, as a real-world process must have a defined end or alternative handling for unfulfillable orders.",
+        "inference_options": "The current description only provides paths for 'ready for shipment' or 'select next product'. There is no information to infer what happens if the 'select next product' condition can no longer be met while the order is still not ready for shipment.",
+        "user_competence": "The user, as a domain expert, would know the established procedures for handling orders that cannot be fully completed.",
+        "severity_score": 0.9
+      },
+      "question": "You described a loop where the process selects the next product if the order isn't ready for shipment. What happens if there are no more products to select, but the order is still *not* ready for shipment (e.g., some products are unavailable or discontinued)?",
+      "recommendations": [
+        {
+          "recommended_answer": "The order is marked as partially fulfilled, and the process ends.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The order is cancelled, and the customer is informed.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The process waits for the unavailable products to become available.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The process escalates to a manager for review.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The order is marked as partially fulfilled, and the process ends.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The trigger for the task 'registered in the stock management system' is ambiguous. It's unclear whether this task applies to all products after they are obtained (either withdrawn from the warehouse or after waiting for arrival) or only to products that were initially out of stock and subsequently arrived.",
+        "user_quote": "After the ordered product has arrived it's registered in the stock management system.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "Unresolved, this ambiguity could lead to an incorrect process flow, either by omitting the registration step for certain products or by incorrectly merging process paths. This would misrepresent the actual sequence of tasks and data updates in the stock management system.",
+        "inference_options": "While it's plausible that 'registered in the stock management system' is a common step for all products, the phrasing 'After the ordered product has arrived' could also imply only external arrivals. This makes a definitive inference challenging.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to clarify when products are registered in their stock management system.",
+        "severity_score": 0.7
+      },
+      "question": "Regarding the task 'registered in the stock management system', does this happen for *all* products after they are obtained (either withdrawn from the warehouse or after waiting for arrival), or only for products that were initially out of stock and had to arrive later?",
+      "recommendations": [
+        {
+          "recommended_answer": "It happens for all products, regardless of whether they were withdrawn from the warehouse or arrived after being out of stock.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "It only happens for products that were initially out of stock and had to arrive later.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "It only happens for products that were initially out of stock and had to arrive later.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order from System)\n1:task:(Read Order from System) --> 2:task:(Initialize Product Iterator)\n2:task:(Initialize Product Iterator) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |More Products & Order Not Ready| 4:task:(Select Next Product)\n4:task:(Select Next Product) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |In Stock| 6:task:(Withdraw Product from Warehouse)\n5:exclusivegateway:{x} --> |Not In Stock| 7:task:(Order Product from Supplier)\n7:task",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order from System</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Product Iterator</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e1\">\n    <alternative condition=\"In Stock\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Withdraw Product from Warehouse</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not In Stock\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Order Product from Supplier</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins by reading the order from the automatic order management system.\n\nThen, for each product in the order, the following steps are performed:\nFirst, it is checked if the product is in stock.\nIf the product is in stock, it is withdrawn from the warehouse.\nIf the product is not in stock, it is ordered from a supplier, and the process waits for its arrival. After the ordered product has arrived, it is registered in the stock management system. If waiting for the product's arrival exceeded 10 days, a delivery delay penalty is automatically demanded from the wholesaler.\n\nAfter a product has been processed (either withdrawn or arrived after ordering), it is checked if the whole order is ready for shipment.\nIf the order is ready for shipment, a courier is requested and the products are packed in parallel. After both tasks are completed, the order is shipped.\nIf the order is not ready for shipment, the process checks if there are more products to select from the order.\nIf there are more products to select, the next product is selected, and the process continues by checking if this next product is in stock.\nIf there are no more products to select, but the order is still not ready for shipment, the order is marked as partially fulfilled, and the process ends.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 173.19,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order from System)\n1:task:(Read Order from System) --> 2:task:(Initialize Product Iterator)\n2:task:(Initialize Product Iterator) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |More Products & Order Not Ready| 4:task:(Select Next Product)\n4:task:(Select Next Product) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |In Stock| 6:task:(Withdraw Product from Warehouse)\n5:exclusivegateway:{x} --> |Not In Stock| 7:task:(Order Product from Supplier)\n7:task",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order from System</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Product Iterator</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e1\">\n    <alternative condition=\"In Stock\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Withdraw Product from Warehouse</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not In Stock\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Order Product from Supplier</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 190.85
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order from System)\n1:task:(Read Order from System) --> 2:task:(Initialize Product Loop)\n2:task:(Initialize Product Loop) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |More Products| 4:task:(Select Next Product)\n4:task:(Select Next Product) --> 5:task:(Check Product In Stock)\n5:task:(Check Product In Stock) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |In Stock| 7:task:(Withdraw Product from Warehouse)\n6:exclusivegateway:{x} --> |Not",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order from System</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Product Loop</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Check Product In Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e1\">\n    <alternative condition=\"In Stock\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Withdraw Product from Warehouse</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <otherwise eid=\"e3\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"|Not\">\n        <parameters>\n          <label/>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </otherwise>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process begins by reading the order from the automatic order management system.\n\nThen, for each product in the order, the following steps are performed:\nFirst, it is checked if the product is in stock.\nIf the product is in stock, it is withdrawn from the warehouse.\nIf the product is not in stock, it is ordered from a supplier, and the process waits for its arrival. After the ordered product has arrived, it is registered in the stock management system. If waiting for the product's arrival exceeded 10 days, a delivery delay penalty is automatically demanded from the wholesaler.\n\nAfter a product has been processed (either withdrawn or arrived after ordering), it is checked if the whole order is ready for shipment.\nIf the order is ready for shipment, a courier is requested and the products are packed in parallel. After both tasks are completed, the order is shipped.\nIf the order is not ready for shipment, the process checks if there are more products to select from the order.\nIf there are more products to select, the next product is selected, and the process continues by checking if this next product is in stock.\nIf there are no more products to select, but the order is still not ready for shipment, the order is marked as partially fulfilled, and the process ends.",
+    "time_to_completion_seconds": 208.69
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order from System)\n1:task:(Read Order from System) --> 2:task:(Initialize Product Loop)\n2:task:(Initialize Product Loop) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |More Products| 4:task:(Select Next Product)\n4:task:(Select Next Product) --> 5:task:(Check Product In Stock)\n5:task:(Check Product In Stock) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |In Stock| 7:task:(Withdraw Product from Warehouse)\n6:exclusivegateway:{x} --> |Not",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order from System</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Product Loop</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Check Product In Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e1\">\n    <alternative condition=\"In Stock\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Withdraw Product from Warehouse</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <otherwise eid=\"e3\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"|Not\">\n        <parameters>\n          <label/>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </otherwise>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Read Order from System)\n1:task:(Read Order from System) --> 2:task:(Initialize Product Iterator)\n2:task:(Initialize Product Iterator) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |More Products & Order Not Ready| 4:task:(Select Next Product)\n4:task:(Select Next Product) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |In Stock| 6:task:(Withdraw Product from Warehouse)\n5:exclusivegateway:{x} --> |Not In Stock| 7:task:(Order Product from Supplier)\n7:task",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Read Order from System</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Initialize Product Iterator</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Select Next Product</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e1\">\n    <alternative condition=\"In Stock\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Withdraw Product from Warehouse</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not In Stock\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Order Product from Supplier</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n"
+}

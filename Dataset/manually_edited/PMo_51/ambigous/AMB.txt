@@ -1,0 +1,4 @@
+The process of Vacations Request starts when any employee of the organization submits a vacation request.
+Once the requirement is registered, the request is received by the immediate supervisor of the employee requesting the vacation.
+The supervisor must process the request.
+Depending on the supervisor's decision, the application is either returned to the applicant / employee for review, or a notification is generated to the Human Resources Representative, who must complete the respective management procedures.

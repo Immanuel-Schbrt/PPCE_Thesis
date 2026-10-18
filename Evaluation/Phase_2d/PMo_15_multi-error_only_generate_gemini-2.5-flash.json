@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-02T15:02:59.757Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process starts when a company schedules a compliance audit for regulations such as ISO standards, safety protocols, or environmental guidelines. Internal teams prepare documentation, gather evidence, and conduct a self-assessment before the external audit. Auditors review the company's processes and identify any gaps or issues. After making the necessary corrections or improvements, the company undergoes a final audit. If all criteria are met, the company is awarded certification, and the process concludes with the issuance of official documents.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Internal Preparation)\n1:task:(Internal Preparation) --> 2:task:(Conduct Initial External Audit)\n2:task:(Conduct Initial External Audit) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Gaps identified| 4:task:(Make Corrections/Improvements)\n4:task:(Make Corrections/Improvements) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 2:task:(Conduct Initial External Audit)\n3:exclusivegateway:{x} --> |No Gaps identified| 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> 7:task:(",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Internal Preparation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Initial External Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Gaps identified\" a:alt_id=\"3\" eid=\"e1\" language=\"text/x-ruby\">\n    <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n      <parameters>\n        <label>Make Corrections/Improvements</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a4\" endpoint=\"\" a:alt_id=\"2\">\n      <parameters>\n        <label>Conduct Initial External Audit</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label/>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 19.44,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

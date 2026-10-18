@@ -1,0 +1,6 @@
+This process begins when an employee or customer reports an incident, such as a technical issue or workplace safety concern.
+The report is logged into a tracking system and assigned to the appropriate team for investigation.
+The team gathers necessary information, identifies the cause of the incident, gathers necessary information, gathers necessary information, identifies the cause of the incident, identifies the cause of the incident,and proposes corrective actions.
+The solution is implemented through some of fixes, staff training, and policy updates.
+After the incident is resolved, a follow-up occurs to ensure that the issue won't recur.
+The process ends when all stakeholders have been notified with the report, and the incident report is closed.

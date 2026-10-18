@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-06-24T16:29:29.303Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "original_input": "The MPON sents the dismissal to the MPOO for review. The MPOO opposes the dismissal of MPON. The MPOO confirmes the dismissal of the MPON. All decisions are documented in the system for future reference.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Send Dismissal for Review)\n1:task:(Send Dismissal for Review) --> 2:exclusivegateway:{x}\n2:exclusivegateway:{x} --> |MPOO Opposes| 3:task:(Oppose Dismissal)\n2:exclusivegateway:{x} --> |MPOO Confirms| 4:task:(Confirm Dismissal)\n3:task:(Oppose Dismissal) --> 5:exclusivegateway:{x}\n4:task:(Confirm Dismissal) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:task:(Document Decision)\n6:task:(Document Decision) --> 7:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Send Dismissal for Review</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose mode=\"exclusive\" a:alt_id=\"2\" eid=\"e1\">\n    <alternative condition=\"MPOO Opposes\" eid=\"e2\" language=\"text/javascript\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Oppose Dismissal</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"MPOO Confirms\" eid=\"e3\" language=\"text/javascript\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Confirm Dismissal</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Document Decision</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 5.26,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

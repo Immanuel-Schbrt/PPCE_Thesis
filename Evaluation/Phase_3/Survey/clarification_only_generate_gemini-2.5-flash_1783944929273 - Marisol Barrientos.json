@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-07-13T12:15:29.273Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0.86,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "In order to get ready for the day, some people need to prepare themselves physically and mentally. This can enhance their overall wellbeing and productivity. This is important, because they need to be ready before leaving the house. They turn the alarm off. They wake up. The alarm rings on the shelf. If it is a weekday, the person takes a cold shower. Then he selects an outfit and boils hot water. He can now drink his coffee. This coffee is made with boiling water. After drinking a coffee, he does the things he always does to get motivated: He stands in front of the mirror and gives himself a pep talk, then jumpi jack 3 times. He only continues with eating breakfast if he is fully motivated. I forgot that he also brushed his teeth. ",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Turn Alarm Off)\n1:task:(Turn Alarm Off) --> 2:task:(Wake Up)\n2:task:(Wake Up) --> 3:exclusivegateway:{x}\n3:exclusivegateway:{x} --> |Weekday| 4:task:(Take Cold Shower)\n3:exclusivegateway:{x} --> |Weekend| 5:exclusivegateway:{x}\n4:task:(Take Cold Shower) --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> 6:parallelgateway:{AND}\n6:parallelgateway:{AND} --> 7:task:(Select Outfit)\n6:parallelgateway:{AND}",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Turn Alarm Off</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Wake Up</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"3\" eid=\"e1\">\n    <alternative condition=\"Weekday\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Take Cold Shower</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Weekend\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Select Outfit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 18.76,
+  "time_clarification_seconds": 0
+}

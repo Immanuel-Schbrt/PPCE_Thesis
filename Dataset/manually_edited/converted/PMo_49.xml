@@ -1,0 +1,121 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>Enter info here</info>
+    <modeltype>Signavio</modeltype>
+    <theme>preset</theme>
+  </attributes>
+  <description>
+    <description xmlns="http://cpee.org/ns/description/1.0"
+      xmlns:a="http://cpee.org/ns/annotation/1.0">
+      <call id="a1" endpoint="" a:alt_id="Task_1">
+        <parameters>
+          <label>Customer brings a defective computer</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <call id="a2" endpoint="" a:alt_id="Task_2">
+        <parameters>
+          <label>CRS checks the defect</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <call id="a3" endpoint="" a:alt_id="Task_3">
+        <parameters>
+          <label>CRS hands out a repair cost calculation</label>
+          <method/>
+          <type>:task</type>
+          <arguments/>
+        </parameters>
+      </call>
+      <choose mode="exclusive" a:alt_id="ExclusiveGateway_1">
+        <alternative condition="">
+          <loop mode="post_test" condition="true">
+            <parallel wait="-1" cancel="last" a:alt_id="ParallelGateway_1">
+              <parallel_branch>
+                <call id="a8" endpoint="" a:alt_id="Task_6">
+                  <parameters>
+                    <label>Check the software</label>
+                    <method/>
+                    <type>:task</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+                <call id="a16" endpoint="" a:alt_id="Task_10">
+                  <parameters>
+                    <label>Configure the software</label>
+                    <method/>
+                    <type>:task</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+              </parallel_branch>
+              <parallel_branch>
+                <call id="a7" endpoint="" a:alt_id="Task_5">
+                  <parameters>
+                    <label>Check the hardware</label>
+                    <method/>
+                    <type>:task</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+                <call id="a15" endpoint="" a:alt_id="Task_9">
+                  <parameters>
+                    <label>Repair the hardware</label>
+                    <method/>
+                    <type>:task</type>
+                    <arguments/>
+                  </parameters>
+                </call>
+              </parallel_branch>
+            </parallel>
+            <call id="a9" endpoint="" a:alt_id="Task_7">
+              <parameters>
+                <label>Proper system functionality is tested</label>
+                <method/>
+                <type>:task</type>
+                <arguments/>
+              </parameters>
+            </call>
+          </loop>
+          <call id="a12" endpoint="" a:alt_id="Task_8">
+            <parameters>
+              <label>Repair is finished</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </alternative>
+        <alternative condition="">
+          <call id="a5" endpoint="" a:alt_id="Task_4">
+            <parameters>
+              <label>Client takes her computer home unrepaired</label>
+              <method/>
+              <type>:task</type>
+              <arguments/>
+            </parameters>
+          </call>
+        </alternative>
+      </choose>
+    </description>
+  </description>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+  </transformation>
+</testset>

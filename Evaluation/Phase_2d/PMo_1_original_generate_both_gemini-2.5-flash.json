@@ -1,0 +1,239 @@
+{
+  "timestamp": "2026-07-02T14:18:42.721Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins when a potential customer inquires about a product or service. Sales staff or customer support collects relevant information and addresses any concerns or questions, at the same time. If the customer is interested, they are guided through selecting the appropriate product or service. Else, the process ends. Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement. The order is then recorded in the system, and the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The phrase 'at the same time' and the conjunction 'and' can be interpreted in multiple ways regarding the execution of 'collects relevant information' and 'addresses any concerns or questions'. It's unclear if these are distinct parallel tasks, sequential tasks, or sub-activities within a single task.",
+        "user_quote": "Sales staff or customer support collects relevant information and addresses any concerns or questions, at the same time.",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The process describes what happens 'after approval from the customer' but does not specify the path or actions to be taken if the customer does not approve the quote. This leaves a critical gap in the process flow.",
+        "user_quote": "Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement.",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The conjunction 'and' in 'The order is then recorded in the system, and the customer receives confirmation of their order' can be interpreted as parallel execution, sequential execution, or as part of a single, combined activity. This ambiguity affects the process flow.",
+        "user_quote": "The order is then recorded in the system, and the customer receives confirmation of their order.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the system might incorrectly model these activities as sequential when they are parallel, or vice-versa, or combine them into a single task, which would misrepresent the actual process flow and resource allocation.",
+        "inference_options": "It is difficult to infer the correct interpretation. While 'at the same time' suggests parallelism, it's not definitive for distinct BPMN tasks versus sub-activities or closely related sequential steps.",
+        "user_competence": "The user, as a domain expert, would know whether these are distinct, concurrently performed activities or aspects of one larger activity.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 2,
+        "potential_impact": "Without knowing what happens if the customer does not approve the quote, the generated process model will be incomplete and potentially invalid, as it would either assume approval always occurs or terminate the process without explicit instruction, which is unlikely to reflect the real-world process.",
+        "inference_options": "There is no information in the context to infer the alternative path if approval is not given. This requires explicit user input.",
+        "user_competence": "The user, as a domain expert, would clearly know the established procedure for handling unapproved quotes in their business process.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 3,
+        "potential_impact": "Similar to issue 1, misinterpreting the 'and' could lead to an incorrect process flow, modeling activities as sequential when they are parallel, or vice-versa, or combining them into a single task, thus misrepresenting the actual process.",
+        "inference_options": "The conjunction 'and' in natural language can imply various relationships (sequential, parallel, part of a whole), making it difficult to infer the precise BPMN relationship without further clarification.",
+        "user_competence": "The user, as a domain expert, would know whether these two actions are performed simultaneously, sequentially, or as part of a single, overarching step.",
+        "severity_score": 0.8
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "Regarding the initial phase, when sales staff or customer support collects information and addresses concerns, are these two distinct activities performed simultaneously, or are they considered part of a single, combined activity?",
+        "options": [
+          {
+            "recommended_answer": "They are two distinct activities that happen at the same time.",
+            "confidence": 0.5
+          },
+          {
+            "recommended_answer": "They are two distinct activities that happen one after the other.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "They are part of one combined activity.",
+            "confidence": 0.3
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "After the sales representative provides a quote, what happens if the customer does not approve it?",
+        "options": [
+          {
+            "recommended_answer": "The process ends.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The sales representative follows up with the customer.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The customer is offered alternative products or services.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The process loops back to an earlier step, such as selecting a product.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "When the order is recorded in the system and the customer receives confirmation, are these two distinct activities performed simultaneously, or are they considered part of a single, combined activity?",
+        "options": [
+          {
+            "recommended_answer": "They are two distinct activities that happen at the same time.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "They are two distinct activities that happen one after the other.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "They are part of one combined activity.",
+            "confidence": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 2,
+        "description": "The process describes what happens 'after approval from the customer' but does not specify the path or actions to be taken if the customer does not approve the quote. This leaves a critical gap in the process flow.",
+        "user_quote": "Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "Without knowing what happens if the customer does not approve the quote, the generated process model will be incomplete and potentially invalid, as it would either assume approval always occurs or terminate the process without explicit instruction, which is unlikely to reflect the real-world process.",
+        "inference_options": "There is no information in the context to infer the alternative path if approval is not given. This requires explicit user input.",
+        "user_competence": "The user, as a domain expert, would clearly know the established procedure for handling unapproved quotes in their business process.",
+        "severity_score": 0.9
+      },
+      "question": "After the sales representative provides a quote, what happens if the customer does not approve it?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process ends.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The sales representative follows up with the customer.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The customer is offered alternative products or services.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The process loops back to an earlier step, such as selecting a product.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process ends.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The phrase 'at the same time' and the conjunction 'and' can be interpreted in multiple ways regarding the execution of 'collects relevant information' and 'addresses any concerns or questions'. It's unclear if these are distinct parallel tasks, sequential tasks, or sub-activities within a single task.",
+        "user_quote": "Sales staff or customer support collects relevant information and addresses any concerns or questions, at the same time.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the system might incorrectly model these activities as sequential when they are parallel, or vice-versa, or combine them into a single task, which would misrepresent the actual process flow and resource allocation.",
+        "inference_options": "It is difficult to infer the correct interpretation. While 'at the same time' suggests parallelism, it's not definitive for distinct BPMN tasks versus sub-activities or closely related sequential steps.",
+        "user_competence": "The user, as a domain expert, would know whether these are distinct, concurrently performed activities or aspects of one larger activity.",
+        "severity_score": 0.8
+      },
+      "question": "Regarding the initial phase, when sales staff or customer support collects information and addresses concerns, are these two distinct activities performed simultaneously, or are they considered part of a single, combined activity?",
+      "recommendations": [
+        {
+          "recommended_answer": "They are two distinct activities that happen at the same time.",
+          "confidence": 0.5
+        },
+        {
+          "recommended_answer": "They are part of one combined activity.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "They are two distinct activities that happen one after the other.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "They are two distinct activities that happen at the same time.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The conjunction 'and' in 'The order is then recorded in the system, and the customer receives confirmation of their order' can be interpreted as parallel execution, sequential execution, or as part of a single, combined activity. This ambiguity affects the process flow.",
+        "user_quote": "The order is then recorded in the system, and the customer receives confirmation of their order.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "Similar to issue 1, misinterpreting the 'and' could lead to an incorrect process flow, modeling activities as sequential when they are parallel, or vice-versa, or combining them into a single task, thus misrepresenting the actual process.",
+        "inference_options": "The conjunction 'and' in natural language can imply various relationships (sequential, parallel, part of a whole), making it difficult to infer the precise BPMN relationship without further clarification.",
+        "user_competence": "The user, as a domain expert, would know whether these two actions are performed simultaneously, sequentially, or as part of a single, overarching step.",
+        "severity_score": 0.8
+      },
+      "question": "When the order is recorded in the system and the customer receives confirmation, are these two distinct activities performed simultaneously, or are they considered part of a single, combined activity?",
+      "recommendations": [
+        {
+          "recommended_answer": "They are two distinct activities that happen at the same time.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "They are two distinct activities that happen one after the other.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "They are part of one combined activity.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "They are two distinct activities that happen one after the other.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns/Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns/Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Product/Service Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 7:endevent:(((endevent)))\n6:task:(Guide Product/Service Selection) --> 8:task:(Provide Quote)\n8:task:(Provide Quote) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |Customer Approves Quote| 11:task:(Record Order in System)\n9:exclusivegateway:{x} --> |Customer Does Not Approve Quote| 10:endevent:(((endevent)))\n11:task:(Record Order in System) --> 12:task:(Receive Order Confirmation)\n12:task:(Receive Order Confirmation) --> 13:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns/Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Not Interested\" eid=\"e9\" language=\"text/x-ruby\"/>\n    <otherwise eid=\"e5\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Product/Service Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Provide Quote</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"9\" eid=\"e6\">\n        <alternative condition=\"Customer Approves Quote\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a21\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Record Order in System</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Receive Order Confirmation</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Customer Does Not Approve Quote\" eid=\"e8\" language=\"text/x-ruby\"/>\n      </choose>\n    </otherwise>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins when a potential customer inquires about a product or service. Upon inquiry, sales staff or customer support performs two distinct tasks in parallel: collecting relevant information and addressing any concerns or questions. After these tasks are completed, an exclusive gateway determines the next step: If the customer is interested, they are guided through selecting the appropriate product or service. If the customer is not interested, the process ends. Subsequently, the sales representative provides a quote. Following the quote, an exclusive gateway checks for customer approval: If the customer approves the quote, the process moves to order placement. If the customer does not approve the quote, the process ends. When the process moves to order placement, the order is first recorded in the system. After the order is recorded, the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 76.97,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns or Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns or Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Customer Through Product Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 12:exclusivegateway:{x}\n6:task:(Guide Customer Through Product Selection) --> 7:task:(Provide Quote)\n7:task:(Provide Quote) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Approved| 9:task:(Move to Order Placement)\n8:exclusivegateway:{x} --> |Not Approved| 12:exclusivegateway:{x}\n9:task:(Move to Order Placement) --> 10:task:(Record Order in System)\n10:task:(Record Order in System) --> 11:task:(Send Order Confirmation)\n11:task:(Send Order Confirmation) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns or Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Not Interested\" eid=\"e9\" language=\"text/x-ruby\"/>\n    <otherwise eid=\"e5\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Customer Through Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Provide Quote</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e6\">\n        <alternative condition=\"Approved\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Move to Order Placement</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Record Order in System</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a27\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Send Order Confirmation</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Not Approved\" eid=\"e8\" language=\"text/x-ruby\"/>\n      </choose>\n    </otherwise>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 88.09
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns/Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns/Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Product/Service Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 7:endevent:(((endevent)))\n6:task:(Guide Product/Service Selection) --> 8:task:(Provide Quote)\n8:task:(Provide Quote) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |Customer Approves Quote| 11:task:(Record Order in System)\n9:exclusivegateway:{x} --> |Customer Does Not Approve Quote| 10:endevent:(((endevent)))\n11:task:(Record Order in System) --> 12:task:(Receive Order Confirmation)\n12:task:(Receive Order Confirmation) --> 13:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns/Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Not Interested\" eid=\"e9\" language=\"text/x-ruby\"/>\n    <otherwise eid=\"e5\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Product/Service Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Provide Quote</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"9\" eid=\"e6\">\n        <alternative condition=\"Customer Approves Quote\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a21\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Record Order in System</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Receive Order Confirmation</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Customer Does Not Approve Quote\" eid=\"e8\" language=\"text/x-ruby\"/>\n      </choose>\n    </otherwise>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process begins when a potential customer inquires about a product or service. Upon inquiry, sales staff or customer support performs two distinct tasks in parallel: collecting relevant information and addressing any concerns or questions. After these tasks are completed, an exclusive gateway determines the next step: If the customer is interested, they are guided through selecting the appropriate product or service. If the customer is not interested, the process ends. Subsequently, the sales representative provides a quote. Following the quote, an exclusive gateway checks for customer approval: If the customer approves the quote, the process moves to order placement. If the customer does not approve the quote, the process ends. When the process moves to order placement, the order is first recorded in the system. After the order is recorded, the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.",
+    "time_to_completion_seconds": 115.42
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns/Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns/Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Product/Service Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 7:endevent:(((endevent)))\n6:task:(Guide Product/Service Selection) --> 8:task:(Provide Quote)\n8:task:(Provide Quote) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |Customer Approves Quote| 11:task:(Record Order in System)\n9:exclusivegateway:{x} --> |Customer Does Not Approve Quote| 10:endevent:(((endevent)))\n11:task:(Record Order in System) --> 12:task:(Receive Order Confirmation)\n12:task:(Receive Order Confirmation) --> 13:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns/Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Not Interested\" eid=\"e9\" language=\"text/x-ruby\"/>\n    <otherwise eid=\"e5\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Product/Service Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Provide Quote</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"9\" eid=\"e6\">\n        <alternative condition=\"Customer Approves Quote\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a21\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Record Order in System</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Receive Order Confirmation</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Customer Does Not Approve Quote\" eid=\"e8\" language=\"text/x-ruby\"/>\n      </choose>\n    </otherwise>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:parallelgateway:{AND}\n1:parallelgateway:{AND} --> 2:task:(Collect Relevant Information)\n1:parallelgateway:{AND} --> 3:task:(Address Concerns or Questions)\n2:task:(Collect Relevant Information) --> 4:parallelgateway:{AND}\n3:task:(Address Concerns or Questions) --> 4:parallelgateway:{AND}\n4:parallelgateway:{AND} --> 5:exclusivegateway:{x}\n5:exclusivegateway:{x} --> |Customer Interested| 6:task:(Guide Customer Through Product Selection)\n5:exclusivegateway:{x} --> |Customer Not Interested| 12:exclusivegateway:{x}\n6:task:(Guide Customer Through Product Selection) --> 7:task:(Provide Quote)\n7:task:(Provide Quote) --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |Approved| 9:task:(Move to Order Placement)\n8:exclusivegateway:{x} --> |Not Approved| 12:exclusivegateway:{x}\n9:task:(Move to Order Placement) --> 10:task:(Record Order in System)\n10:task:(Record Order in System) --> 11:task:(Send Order Confirmation)\n11:task:(Send Order Confirmation) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"1\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n        <parameters>\n          <label>Collect Relevant Information</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Address Concerns or Questions</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"5\" eid=\"e4\">\n    <alternative condition=\"Customer Not Interested\" eid=\"e9\" language=\"text/x-ruby\"/>\n    <otherwise eid=\"e5\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Guide Customer Through Product Selection</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Provide Quote</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e6\">\n        <alternative condition=\"Approved\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a21\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Move to Order Placement</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Record Order in System</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n          <call id=\"a27\" endpoint=\"\" a:alt_id=\"11\">\n            <parameters>\n              <label>Send Order Confirmation</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Not Approved\" eid=\"e8\" language=\"text/x-ruby\"/>\n      </choose>\n    </otherwise>\n  </choose>\n</description>\n"
+}

@@ -1,0 +1,175 @@
+{
+  "timestamp": "2026-07-04T07:04:28.124Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0.86,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process starts when a company schedules a compliance audit for regulations such as ISO standards, safety protocols, or environmental guidelines. Internal teams prepare documentation, gather evidence, and conduct a self-assessment before the external audit. Auditors review the company's processes and identify any gaps or issues. After making the necessary corrections or improvements, the company undergoes a final audit. If all criteria are met, the company is awarded certification, and the process concludes with the issuance of official documents.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The process description only specifies what happens if auditors identify gaps or issues, but not what happens if no gaps or issues are found during the initial review. This leaves a critical path undefined.",
+        "user_quote": "Auditors review the company's processes and identify any gaps or issues. After making the necessary corrections or improvements, the company undergoes a final audit.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The process description only specifies the successful outcome of the final audit (certification awarded). It does not specify what happens if the company fails to meet all criteria during the final audit.",
+        "user_quote": "If all criteria are met, the company is awarded certification, and the process concludes with the issuance of official documents.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the generated process model will be incomplete. It will lack a crucial decision point and an alternative path, misrepresenting the actual process flow and decision logic. The model would incorrectly imply that corrections are always made, or that the process simply stops if no issues are found.",
+        "inference_options": "It is not possible to infer the correct path from the given context, as the information for the alternative outcome is entirely missing.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to clarify what happens when no gaps or issues are identified during the audit review.",
+        "severity_score": 0.95
+      },
+      {
+        "id": 2,
+        "potential_impact": "If this issue remains unresolved, the generated process model will be incomplete and unrealistic. It will lack a critical decision path and an alternative outcome for the final audit, misrepresenting the actual process flow and decision logic.",
+        "inference_options": "It is not possible to infer the correct path from the given context, as the information for the alternative outcome is entirely missing.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to clarify what happens if the company fails to meet the certification criteria in the final audit.",
+        "severity_score": 0.95
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "After auditors review the company's processes, what happens if they *do not* identify any gaps or issues?",
+        "options": [
+          {
+            "recommended_answer": "The company proceeds directly to the final audit.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "The process ends, and no certification is pursued.",
+            "confidence": 0.1
+          },
+          {
+            "recommended_answer": "The company still makes some general improvements before the final audit.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The company needs to wait for a certain period before scheduling the final audit.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "What happens if, during the final audit, not all criteria are met for certification?",
+        "options": [
+          {
+            "recommended_answer": "The company must address the remaining issues and undergo another audit.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The company is denied certification, and the process ends.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The company receives a provisional certification with conditions.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The process description only specifies what happens if auditors identify gaps or issues, but not what happens if no gaps or issues are found during the initial review. This leaves a critical path undefined.",
+        "user_quote": "Auditors review the company's processes and identify any gaps or issues. After making the necessary corrections or improvements, the company undergoes a final audit.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the generated process model will be incomplete. It will lack a crucial decision point and an alternative path, misrepresenting the actual process flow and decision logic. The model would incorrectly imply that corrections are always made, or that the process simply stops if no issues are found.",
+        "inference_options": "It is not possible to infer the correct path from the given context, as the information for the alternative outcome is entirely missing.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to clarify what happens when no gaps or issues are identified during the audit review.",
+        "severity_score": 0.95
+      },
+      "question": "After auditors review the company's processes, what happens if they *do not* identify any gaps or issues?",
+      "recommendations": [
+        {
+          "recommended_answer": "The company proceeds directly to the final audit.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "The company still makes some general improvements before the final audit.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The process ends, and no certification is pursued.",
+          "confidence": 0.1
+        },
+        {
+          "recommended_answer": "The company needs to wait for a certain period before scheduling the final audit.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The company still makes some general improvements before the final audit.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The process description only specifies the successful outcome of the final audit (certification awarded). It does not specify what happens if the company fails to meet all criteria during the final audit.",
+        "user_quote": "If all criteria are met, the company is awarded certification, and the process concludes with the issuance of official documents.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If this issue remains unresolved, the generated process model will be incomplete and unrealistic. It will lack a critical decision path and an alternative outcome for the final audit, misrepresenting the actual process flow and decision logic.",
+        "inference_options": "It is not possible to infer the correct path from the given context, as the information for the alternative outcome is entirely missing.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to clarify what happens if the company fails to meet the certification criteria in the final audit.",
+        "severity_score": 0.95
+      },
+      "question": "What happens if, during the final audit, not all criteria are met for certification?",
+      "recommendations": [
+        {
+          "recommended_answer": "The company must address the remaining issues and undergo another audit.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The company is denied certification, and the process ends.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The company receives a provisional certification with conditions.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The company is denied certification, and the process ends.",
+      "resolution_method": "user_selected"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Schedule Compliance Audit)\n1:task:(Schedule Compliance Audit) --> 2:task:(Prepare Documentation)\n2:task:(Prepare Documentation) --> 3:task:(Gather Evidence)\n3:task:(Gather Evidence) --> 4:task:(Conduct Self-Assessment)\n4:task:(Conduct Self-Assessment) --> 5:task:(Review Company Processes)\n5:task:(Review Company Processes) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Gaps or Issues Identified| 7:task:(Make Necessary Corrections/Improvements)\n6:exclusivegateway:{x} --> |No Gaps or Issues Identified| 8:task:(Make General Improvements)\n7:task:(Make Necessary Corrections/Improvements) --> 9:exclusivegateway:{x}\n8:task:(Make General Improvements) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:task:(Undergo Final Audit)\n10:task:(Undergo Final Audit) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |All Criteria Met| 12:task:(Award Certification)\n11:exclusivegateway:{x} --> |Not All Criteria Met| 13:task:(Deny Certification)\n12:task:(Award Certification) --> 14:task:(Issue Official Documents)\n14:task:(Issue Official Documents) --> 15:exclusivegateway:{x}\n13:task:(Deny Certification) --> 15:exclusivegateway:{x}\n15:exclusivegateway:{x} --> 16:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Schedule Compliance Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Prepare Documentation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Gather Evidence</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Conduct Self-Assessment</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Review Company Processes</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e1\">\n    <alternative condition=\"Gaps or Issues Identified\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Make Necessary Corrections/Improvements</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Gaps or Issues Identified\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Make General Improvements</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Undergo Final Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e4\">\n    <alternative condition=\"All Criteria Met\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Award Certification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a29\" endpoint=\"\" a:alt_id=\"14\">\n        <parameters>\n          <label>Issue Official Documents</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not All Criteria Met\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n        <parameters>\n          <label>Deny Certification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins when a company schedules a compliance audit for regulations such as ISO standards, safety protocols, or environmental guidelines. Before the external audit, internal teams prepare documentation, gather evidence, and conduct a self-assessment.\n\nFollowing this preparation, auditors review the company's processes. An exclusive gateway then determines the subsequent actions. If the auditors identify any gaps or issues, the company performs the task of making the necessary corrections or improvements. Alternatively, if the auditors do not identify any gaps or issues, the company still performs the task of making some general improvements.\n\nOnce these improvements are completed, the company undergoes a final audit. After the final audit, another exclusive gateway determines the certification outcome. If all criteria are met, the company is awarded certification, and the process concludes with the issuance of official documents. However, if not all criteria are met, the company is denied certification, and the process ends.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 87.31,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Schedule Compliance Audit)\n1:task:(Schedule Compliance Audit) --> 2:task:(Prepare for External Audit)\n2:task:(Prepare for External Audit) --> 3:task:(Review Processes and Identify Gaps)\n3:task:(Review Processes and Identify Gaps) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Gaps/Issues Found| 5:task:(Make Necessary Corrections)\n4:exclusivegateway:{x} --> |No Gaps/Issues Found| 6:task:(Make General Improvements)\n5:task:(Make Necessary Corrections) --> 7:exclusivegateway:{x}\n6:task:(Make General Improvements) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> 8:task:(Undergo Final Audit)\n8:task:(Undergo Final Audit) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |All Criteria Met| 10:task:(Award Certification and Issue Documents)\n9:exclusivegateway:{x} --> |Criteria Not Met| 11:task:(Deny Certification)\n10:task:(Award Certification and Issue Documents) --> 12:exclusivegateway:{x}\n11:task:(Deny Certification) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Schedule Compliance Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Prepare for External Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Review Processes and Identify Gaps</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Gaps/Issues Found\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Make Necessary Corrections</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Gaps/Issues Found\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Make General Improvements</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Undergo Final Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"9\" eid=\"e4\">\n    <alternative condition=\"All Criteria Met\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Award Certification and Issue Documents</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Criteria Not Met\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Deny Certification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 97.06
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Schedule Compliance Audit)\n1:task:(Schedule Compliance Audit) --> 2:task:(Prepare Documentation)\n2:task:(Prepare Documentation) --> 3:task:(Gather Evidence)\n3:task:(Gather Evidence) --> 4:task:(Conduct Self-Assessment)\n4:task:(Conduct Self-Assessment) --> 5:task:(Review Company Processes)\n5:task:(Review Company Processes) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Gaps or Issues Identified| 7:task:(Make Necessary Corrections/Improvements)\n6:exclusivegateway:{x} --> |No Gaps or Issues Identified| 8:task:(Make General Improvements)\n7:task:(Make Necessary Corrections/Improvements) --> 9:exclusivegateway:{x}\n8:task:(Make General Improvements) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:task:(Undergo Final Audit)\n10:task:(Undergo Final Audit) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |All Criteria Met| 12:task:(Award Certification)\n11:exclusivegateway:{x} --> |Not All Criteria Met| 13:task:(Deny Certification)\n12:task:(Award Certification) --> 14:task:(Issue Official Documents)\n14:task:(Issue Official Documents) --> 15:exclusivegateway:{x}\n13:task:(Deny Certification) --> 15:exclusivegateway:{x}\n15:exclusivegateway:{x} --> 16:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Schedule Compliance Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Prepare Documentation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Gather Evidence</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Conduct Self-Assessment</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Review Company Processes</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e1\">\n    <alternative condition=\"Gaps or Issues Identified\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Make Necessary Corrections/Improvements</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Gaps or Issues Identified\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Make General Improvements</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Undergo Final Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e4\">\n    <alternative condition=\"All Criteria Met\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Award Certification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a29\" endpoint=\"\" a:alt_id=\"14\">\n        <parameters>\n          <label>Issue Official Documents</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not All Criteria Met\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n        <parameters>\n          <label>Deny Certification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process begins when a company schedules a compliance audit for regulations such as ISO standards, safety protocols, or environmental guidelines. Before the external audit, internal teams prepare documentation, gather evidence, and conduct a self-assessment.\n\nFollowing this preparation, auditors review the company's processes. An exclusive gateway then determines the subsequent actions. If the auditors identify any gaps or issues, the company performs the task of making the necessary corrections or improvements. Alternatively, if the auditors do not identify any gaps or issues, the company still performs the task of making some general improvements.\n\nOnce these improvements are completed, the company undergoes a final audit. After the final audit, another exclusive gateway determines the certification outcome. If all criteria are met, the company is awarded certification, and the process concludes with the issuance of official documents. However, if not all criteria are met, the company is denied certification, and the process ends.",
+    "time_to_completion_seconds": 106.14
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Schedule Compliance Audit)\n1:task:(Schedule Compliance Audit) --> 2:task:(Prepare Documentation)\n2:task:(Prepare Documentation) --> 3:task:(Gather Evidence)\n3:task:(Gather Evidence) --> 4:task:(Conduct Self-Assessment)\n4:task:(Conduct Self-Assessment) --> 5:task:(Review Company Processes)\n5:task:(Review Company Processes) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Gaps or Issues Identified| 7:task:(Make Necessary Corrections/Improvements)\n6:exclusivegateway:{x} --> |No Gaps or Issues Identified| 8:task:(Make General Improvements)\n7:task:(Make Necessary Corrections/Improvements) --> 9:exclusivegateway:{x}\n8:task:(Make General Improvements) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> 10:task:(Undergo Final Audit)\n10:task:(Undergo Final Audit) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |All Criteria Met| 12:task:(Award Certification)\n11:exclusivegateway:{x} --> |Not All Criteria Met| 13:task:(Deny Certification)\n12:task:(Award Certification) --> 14:task:(Issue Official Documents)\n14:task:(Issue Official Documents) --> 15:exclusivegateway:{x}\n13:task:(Deny Certification) --> 15:exclusivegateway:{x}\n15:exclusivegateway:{x} --> 16:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Schedule Compliance Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Prepare Documentation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Gather Evidence</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Conduct Self-Assessment</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n    <parameters>\n      <label>Review Company Processes</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e1\">\n    <alternative condition=\"Gaps or Issues Identified\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Make Necessary Corrections/Improvements</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Gaps or Issues Identified\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Make General Improvements</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Undergo Final Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e4\">\n    <alternative condition=\"All Criteria Met\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Award Certification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a29\" endpoint=\"\" a:alt_id=\"14\">\n        <parameters>\n          <label>Issue Official Documents</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not All Criteria Met\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n        <parameters>\n          <label>Deny Certification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Schedule Compliance Audit)\n1:task:(Schedule Compliance Audit) --> 2:task:(Prepare for External Audit)\n2:task:(Prepare for External Audit) --> 3:task:(Review Processes and Identify Gaps)\n3:task:(Review Processes and Identify Gaps) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Gaps/Issues Found| 5:task:(Make Necessary Corrections)\n4:exclusivegateway:{x} --> |No Gaps/Issues Found| 6:task:(Make General Improvements)\n5:task:(Make Necessary Corrections) --> 7:exclusivegateway:{x}\n6:task:(Make General Improvements) --> 7:exclusivegateway:{x}\n7:exclusivegateway:{x} --> 8:task:(Undergo Final Audit)\n8:task:(Undergo Final Audit) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |All Criteria Met| 10:task:(Award Certification and Issue Documents)\n9:exclusivegateway:{x} --> |Criteria Not Met| 11:task:(Deny Certification)\n10:task:(Award Certification and Issue Documents) --> 12:exclusivegateway:{x}\n11:task:(Deny Certification) --> 12:exclusivegateway:{x}\n12:exclusivegateway:{x} --> 13:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Schedule Compliance Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Prepare for External Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Review Processes and Identify Gaps</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Gaps/Issues Found\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Make Necessary Corrections</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Gaps/Issues Found\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Make General Improvements</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Undergo Final Audit</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"9\" eid=\"e4\">\n    <alternative condition=\"All Criteria Met\" eid=\"e5\" language=\"text/x-ruby\">\n      <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n        <parameters>\n          <label>Award Certification and Issue Documents</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Criteria Not Met\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Deny Certification</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n"
+}

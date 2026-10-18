@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-01T14:52:25.654Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Becoming A Parent Create a process that support in planning, taking and extending a maternity leave. * Fetch information about potential models (months duration, split between parents) * Collect relevant information about financial support * Let parent select model * Decide if to apply for financial support and act on the decision * Prepare necessary documents * Notify Social Security and employer in time * Check necessary information from companies is gathered * Maybe prepare necessary documents again * Start leave * At the end of the period let parent decide about extension and gather more information",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Fetch Models Info)\n1:task:(Fetch Models Info) --> 2:task:(Collect Financial Support Info)\n2:task:(Collect Financial Support Info) --> 3:task:(Select Leave Model)\n3:task:(Select Leave Model) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Apply for Support| 4:task:(Apply for Financial Support)\n10:exclusivegateway:{x} --> |Don't Apply| 11:exclusivegateway:{x}\n4:task:(Apply for Financial Support) --> 11:exclusivegateway:{x}\n11:exclusivegateway:{",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Fetch Models Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Collect Financial Support Info</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Select Leave Model</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"10\" eid=\"e1\">\n    <alternative condition=\"Apply for Support\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Apply for Financial Support</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Don't Apply\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 19.15,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

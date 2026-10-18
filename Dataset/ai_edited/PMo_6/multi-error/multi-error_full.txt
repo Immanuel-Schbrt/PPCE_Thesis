@@ -1,0 +1,32 @@
+MODIFIED PROCESS DESCRIPTION:
+
+This process begins when a customer places an order, thro. If it is placed through an online platform, the system automatically generates an order confirmation and sends it to the customer.
+The warehouse team picks and packs the items, and a shipping label is generated before or after this.
+The order is then handed over to a logistics provider for delivery.
+Tracking information is sent to the customer.
+The process continues as the shipment is iteratively monitored until it reaches the customer's address. Delivery times may vary depending on the chosen carrier, the destination region, and any public holidays that could affect transit schedules.
+After successful delivery, the process ends, but customer feedback or returns may trigger further actions.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: MI
+- Original passage: "This process begins when a customer places an order through an online platform or over the phone. The system automatically generates an order confirmation and sends it to the customer."
+- Modified passage: "This process begins when a customer places an order, thro. If it is placed through an online platform, the system automatically generates an order confirmation and sends it to the customer."
+- Justification: Modifying the text to introduce a conditional ("If it is placed through an online platform") silently drops the phone branch of the initial XOR gateway. An LLM generating the BPMN model would see a condition without a defined alternative path for phone orders.
+
+- Error 2: AMB
+- Original passage: "The warehouse team picks and packs the items, and a shipping label is generated simultaneously."
+- Modified passage: "The warehouse team picks and packs the items, and a shipping label is generated before or after this."
+- Justification: The phrase "before or after this" introduces ambiguity about the execution order and fails to explicitly state that the tasks are parallel (AND gateway). An LLM is likely to struggle with this loose temporal constraint and may fail to properly model the parallel split-and-join, instead opting for a sequential or undefined relationship.
+
+- Error 3: PD
+- Original passage: "The process continues as the shipment is iteratively monitored until it reaches the customer's address."
+- Modified passage: "The process continues as the shipment is iteratively monitored until it reaches the customer's address. Delivery times may vary depending on the chosen carrier, the destination region, and any public holidays that could affect transit schedules."
+- Justification: The injected sentence is factually plausible noise that introduces no actual process logic. Placed immediately after the monitoring step, it fills the space where an LLM would normally look for a looping condition, shifting attention to operational context and causing the model generator to miss the loop-back sequence flow entirely.
+
+- Error 4: AMB
+- Original passage: "After successful delivery, the process ends or the customer gives feedback or returns the order, and then the process ends."
+- Modified passage: "After successful delivery, the process ends, but customer feedback or returns may trigger further actions."
+- Justification: The phrase "may trigger further actions" is highly vague and ambiguous compared to the explicit XOR gateway in the original. It fails to clearly specify what those actions are or how the process terminates afterwards, likely resulting in an unmodeled or incorrectly modeled end state.

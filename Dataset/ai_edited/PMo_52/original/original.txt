@@ -1,0 +1,1 @@
+The process starts. First the MPON sents the dismissal to the MPOO. Then the MPOO reviews the dismissal. After this, the MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON. After this decision, the process ends.

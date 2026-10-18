@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-07-02T13:00:54.551Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process starts with identifying an idea for a new product or improvement to an existing one. The R&D team conducts initial research and feasibility studies, followed by drafting design concepts after selecting a promising design, a prototype is built using available materials and resources. The prototype undergoes various tests to assess its functionality, safety, and market potential. Feedback from the testing phase is collected, and the prototype may be refined accordingly. If a refinement is needed, then the testing phase is reinitiated. The process ends when the prototype is either approved for further development or discarded.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The process flow is incomplete. It's unclear what happens if no promising design is selected after drafting design concepts.",
+        "user_quote": "after selecting a promising design, a prototype is built using available materials and resources.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The process flow is incomplete. It's unclear what happens if no refinement is needed after collecting feedback from the testing phase.",
+        "user_quote": "If a refinement is needed, then the testing phase is reinitiated.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the generated process model will have an incomplete flow after 'drafting design concepts'. The model would likely show a decision point with only one outgoing path, leading to an invalid or dead-end process where the alternative outcome is not defined.",
+        "inference_options": "It is not possible to confidently infer the correct path. Possible outcomes could include ending the process, revisiting earlier steps, or discarding the idea, but the user's input does not provide enough context to choose one over the others.",
+        "user_competence": "The user, as a domain expert, would know the specific procedure followed when no promising design is selected.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 2,
+        "potential_impact": "If this issue remains unresolved, the generated process model will have an incomplete flow after 'collecting feedback from the testing phase'. The model would likely show a decision point with only one outgoing path (refinement needed), leaving the alternative path (no refinement needed) undefined, which would result in an invalid or incomplete process.",
+        "inference_options": "While it is highly probable that the process moves to the final approval/discard decision, this is an inference and not explicitly stated. There's a slight possibility of other outcomes, making a confident inference difficult without user confirmation.",
+        "user_competence": "The user, as a domain expert, would know the specific procedure followed when no refinement is needed after testing.",
+        "severity_score": 0.8
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "What happens if no promising design is selected after drafting design concepts?",
+        "options": [
+          {
+            "recommended_answer": "The process ends.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The R&D team revisits initial research and feasibility studies.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The R&D team drafts new design concepts.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The idea for the product is discarded.",
+            "confidence": 0.6
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "What happens if no refinement is needed after collecting feedback from the testing phase?",
+        "options": [
+          {
+            "recommended_answer": "The prototype is approved for further development.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The prototype is discarded.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The process moves to the stage where it is decided whether the prototype is approved for further development or discarded.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The process ends.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The process flow is incomplete. It's unclear what happens if no promising design is selected after drafting design concepts.",
+        "user_quote": "after selecting a promising design, a prototype is built using available materials and resources.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the generated process model will have an incomplete flow after 'drafting design concepts'. The model would likely show a decision point with only one outgoing path, leading to an invalid or dead-end process where the alternative outcome is not defined.",
+        "inference_options": "It is not possible to confidently infer the correct path. Possible outcomes could include ending the process, revisiting earlier steps, or discarding the idea, but the user's input does not provide enough context to choose one over the others.",
+        "user_competence": "The user, as a domain expert, would know the specific procedure followed when no promising design is selected.",
+        "severity_score": 0.9
+      },
+      "question": "What happens if no promising design is selected after drafting design concepts?",
+      "recommendations": [
+        {
+          "recommended_answer": "The idea for the product is discarded.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "The R&D team drafts new design concepts.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The R&D team revisits initial research and feasibility studies.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The process ends.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "The idea for the product is discarded.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The process flow is incomplete. It's unclear what happens if no refinement is needed after collecting feedback from the testing phase.",
+        "user_quote": "If a refinement is needed, then the testing phase is reinitiated.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If this issue remains unresolved, the generated process model will have an incomplete flow after 'collecting feedback from the testing phase'. The model would likely show a decision point with only one outgoing path (refinement needed), leaving the alternative path (no refinement needed) undefined, which would result in an invalid or incomplete process.",
+        "inference_options": "While it is highly probable that the process moves to the final approval/discard decision, this is an inference and not explicitly stated. There's a slight possibility of other outcomes, making a confident inference difficult without user confirmation.",
+        "user_competence": "The user, as a domain expert, would know the specific procedure followed when no refinement is needed after testing.",
+        "severity_score": 0.8
+      },
+      "question": "What happens if no refinement is needed after collecting feedback from the testing phase?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process moves to the stage where it is decided whether the prototype is approved for further development or discarded.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The prototype is approved for further development.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The prototype is discarded.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The process ends.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The process moves to the stage where it is decided whether the prototype is approved for further development or discarded.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Research and Feasibility Studies)\n2:task:(Conduct Research and Feasibility Studies) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Promising Design Selected| 5:task:(Build Prototype)\n4:exclusivegateway:{x} --> |No Promising Design Selected| 6:task:(Discard Product Idea)\n5:task:(Build Prototype) --> 7:task:(Conduct Prototype Tests)\n7:task:(Conduct Prototype Tests",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Research and Feasibility Studies</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Promising Design Selected\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Build Prototype</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Conduct Prototype Tests</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Promising Design Selected\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Discard Product Idea</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins with identifying an idea for a new product or an improvement to an existing one. Subsequently, the R&D team conducts initial research and feasibility studies. After these studies are completed, design concepts are drafted.\n\nA decision is then made regarding the drafted designs. If a promising design is selected, a prototype is built using available materials and resources. If no promising design is selected, the idea for the product is discarded.\n\nOnce a prototype is built, it undergoes various tests to assess its functionality, safety, and market potential. Following the testing, feedback from the testing phase is collected.\n\nAnother decision point occurs based on this feedback. If a refinement of the prototype is needed, the prototype is refined, and the testing phase is reinitiated. If no refinement is needed, the process proceeds to the final evaluation.\n\nThe process concludes when the prototype is either approved for further development or discarded.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 87,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Initial Research)\n2:task:(Conduct Initial Research) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Promising Design Selected| 5:task:(Build Prototype)\n4:exclusivegateway:{x} --> |No Promising Design Selected| 6:task:(Discard Idea)\n6:task:(Discard Idea) --> 7:endevent:(((endevent)))\n5:task:(Build Prototype) --> 8:task:(Conduct Prototype Tests)\n8:task:(Conduct Prototype Tests) --> 9:task:(Collect Testing Feedback)\n9:task:(Collect Testing Feedback) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Refinement Needed| 8:task:(Conduct Prototype Tests)\n10:exclusivegateway:{x} --> |No Refinement Needed| 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Approved for Further Development| 12:task:(Approve for Further Development)\n11:exclusivegateway:{x} --> |Discarded| 13:task:(Discard Prototype)\n12:task:(Approve for Further Development) --> 14:exclusivegateway:{x}\n13:task:(Discard Prototype) --> 14:exclusivegateway:{x}\n14:exclusivegateway:{x} --> 15:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Initial Research</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Refinement Needed\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Build Prototype</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Conduct Prototype Tests</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Collect Testing Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <loop mode=\"pre_test\" condition=\"Refinement Needed\" a:alt_id=\"10\" eid=\"e3\" language=\"text/x-ruby\">\n        <call id=\"a16\" endpoint=\"\" a:alt_id=\"8\">\n          <parameters>\n            <label>Conduct Prototype Tests</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n        <call id=\"a18\" endpoint=\"\" a:alt_id=\"9\">\n          <parameters>\n            <label>Collect Testing Feedback</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </loop>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e4\">\n        <alternative condition=\"Approved for Further Development\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Approve for Further Development</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Discarded\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n            <parameters>\n              <label>Discard Prototype</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </alternative>\n    <alternative condition=\"No Promising Design Selected\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Discard Idea</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 101.64
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Research and Feasibility Studies)\n2:task:(Conduct Research and Feasibility Studies) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Promising Design Selected| 5:task:(Build Prototype)\n4:exclusivegateway:{x} --> |No Promising Design Selected| 6:task:(Discard Product Idea)\n5:task:(Build Prototype) --> 7:task:(Conduct Prototype Tests)\n7:task:(Conduct Prototype Tests",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Research and Feasibility Studies</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Promising Design Selected\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Build Prototype</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Conduct Prototype Tests</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Promising Design Selected\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Discard Product Idea</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process begins with identifying an idea for a new product or an improvement to an existing one. Subsequently, the R&D team conducts initial research and feasibility studies. After these studies are completed, design concepts are drafted.\n\nA decision is then made regarding the drafted designs. If a promising design is selected, a prototype is built using available materials and resources. If no promising design is selected, the idea for the product is discarded.\n\nOnce a prototype is built, it undergoes various tests to assess its functionality, safety, and market potential. Following the testing, feedback from the testing phase is collected.\n\nAnother decision point occurs based on this feedback. If a refinement of the prototype is needed, the prototype is refined, and the testing phase is reinitiated. If no refinement is needed, the process proceeds to the final evaluation.\n\nThe process concludes when the prototype is either approved for further development or discarded.",
+    "time_to_completion_seconds": 113.16
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Research and Feasibility Studies)\n2:task:(Conduct Research and Feasibility Studies) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Promising Design Selected| 5:task:(Build Prototype)\n4:exclusivegateway:{x} --> |No Promising Design Selected| 6:task:(Discard Product Idea)\n5:task:(Build Prototype) --> 7:task:(Conduct Prototype Tests)\n7:task:(Conduct Prototype Tests",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Research and Feasibility Studies</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Promising Design Selected\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Build Prototype</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Conduct Prototype Tests</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Promising Design Selected\" eid=\"e3\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Discard Product Idea</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Identify Idea)\n1:task:(Identify Idea) --> 2:task:(Conduct Initial Research)\n2:task:(Conduct Initial Research) --> 3:task:(Draft Design Concepts)\n3:task:(Draft Design Concepts) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Promising Design Selected| 5:task:(Build Prototype)\n4:exclusivegateway:{x} --> |No Promising Design Selected| 6:task:(Discard Idea)\n6:task:(Discard Idea) --> 7:endevent:(((endevent)))\n5:task:(Build Prototype) --> 8:task:(Conduct Prototype Tests)\n8:task:(Conduct Prototype Tests) --> 9:task:(Collect Testing Feedback)\n9:task:(Collect Testing Feedback) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Refinement Needed| 8:task:(Conduct Prototype Tests)\n10:exclusivegateway:{x} --> |No Refinement Needed| 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Approved for Further Development| 12:task:(Approve for Further Development)\n11:exclusivegateway:{x} --> |Discarded| 13:task:(Discard Prototype)\n12:task:(Approve for Further Development) --> 14:exclusivegateway:{x}\n13:task:(Discard Prototype) --> 14:exclusivegateway:{x}\n14:exclusivegateway:{x} --> 15:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Identify Idea</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Conduct Initial Research</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Draft Design Concepts</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Refinement Needed\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Build Prototype</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n        <parameters>\n          <label>Conduct Prototype Tests</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n        <parameters>\n          <label>Collect Testing Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <loop mode=\"pre_test\" condition=\"Refinement Needed\" a:alt_id=\"10\" eid=\"e3\" language=\"text/x-ruby\">\n        <call id=\"a16\" endpoint=\"\" a:alt_id=\"8\">\n          <parameters>\n            <label>Conduct Prototype Tests</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n        <call id=\"a18\" endpoint=\"\" a:alt_id=\"9\">\n          <parameters>\n            <label>Collect Testing Feedback</label>\n            <method/>\n            <arguments/>\n          </parameters>\n        </call>\n      </loop>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e4\">\n        <alternative condition=\"Approved for Further Development\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a25\" endpoint=\"\" a:alt_id=\"12\">\n            <parameters>\n              <label>Approve for Further Development</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Discarded\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a27\" endpoint=\"\" a:alt_id=\"13\">\n            <parameters>\n              <label>Discard Prototype</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </alternative>\n    <alternative condition=\"No Promising Design Selected\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Discard Idea</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n  </choose>\n</description>\n"
+}

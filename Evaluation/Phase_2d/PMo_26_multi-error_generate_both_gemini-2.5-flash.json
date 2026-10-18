@@ -1,0 +1,505 @@
+{
+  "timestamp": "2026-07-03T07:29:15.533Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "Title: Becoming A Parent Create a process that support in planning, taking and extending a maternity leave. * Fetch information about potential models (months duration, split between parents) * Collect relevant information * Let parent select model * Prepare necessary documents * Notify Social Security and employer in time * Gather information from companies * Start leave * At the end of the period let parent decide about extension and gather more information",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The task 'Collect relevant information' is very general. It's unclear what specific information needs to be collected and how it relates to the preceding 'Fetch information about potential models' or the subsequent 'Let parent select model'.",
+        "user_quote": "Collect relevant information",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The task 'Gather information from companies' is vague. It's unclear what specific information needs to be gathered from which companies.",
+        "user_quote": "Gather information from companies",
+        "category": "MI"
+      },
+      {
+        "id": 3,
+        "description": "The temporal sequence and purpose of 'Gather information from companies' are unclear. Its placement between 'Notify Social Security and employer in time' and 'Start leave' suggests a specific order, but the reason for this order or its dependency on other steps is not explicit.",
+        "user_quote": "Notify Social Security and employer in time * Gather information from companies * Start leave",
+        "category": "AMB"
+      },
+      {
+        "id": 4,
+        "description": "The step 'Let parent select model' implies a decision. It's unclear if different selected models lead to different subsequent process paths (branching) or if the selection only influences the details of subsequent tasks without altering the overall flow.",
+        "user_quote": "Let parent select model",
+        "category": "MI"
+      },
+      {
+        "id": 5,
+        "description": "The step 'let parent decide about extension' clearly indicates a decision point. However, the possible outcomes of this decision (e.g., extend leave, end leave) and the subsequent process flow for each outcome are not specified.",
+        "user_quote": "At the end of the period let parent decide about extension and gather more information",
+        "category": "MI"
+      },
+      {
+        "id": 6,
+        "description": "The task 'gather more information' at the end of the period is vague. It's unclear what specific information needs to be gathered and for what purpose (e.g., related to extension, return to work, etc.).",
+        "user_quote": "At the end of the period let parent decide about extension and gather more information",
+        "category": "MI"
+      },
+      {
+        "id": 7,
+        "description": "The process description does not explicitly state how the overall process starts or what marks its completion. While 'Start leave' is mentioned, it might be an activity within the process rather than the overall process start.",
+        "user_quote": "Create a process that support in planning, taking and extending a maternity leave.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the generated model will include a generic task 'Collect relevant information' without specific details, potentially misrepresenting the user's intent and making the model less useful.",
+        "inference_options": "It is difficult to infer the specific type of information to be collected without further user input, as 'relevant information' is highly context-dependent.",
+        "user_competence": "The user, as a domain expert, is best positioned to specify what 'relevant information' entails in this context.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 2,
+        "potential_impact": "Without clarification, the model will contain a generic task 'Gather information from companies', lacking specific details about the type of information or the companies involved, which could lead to an inaccurate or incomplete representation of the process.",
+        "inference_options": "It is not possible to infer the specific information or companies without additional user input, as this is highly domain-specific.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to specify what information is gathered from which companies.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 3,
+        "potential_impact": "If the temporal sequence or purpose of 'Gather information from companies' is misunderstood, the process flow in the model could be incorrect, leading to a misrepresentation of dependencies and timing within the process.",
+        "inference_options": "The current list format does not explicitly define strict temporal dependencies or the purpose of this step in relation to others, making accurate inference difficult.",
+        "user_competence": "The user, as a domain expert, understands the precise timing and reason for gathering information from companies within their process.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 4,
+        "potential_impact": "If the selection of a model leads to different process paths, but this is not clarified, the model will be linear, failing to capture crucial branching logic (e.g., an exclusive gateway) and thus misrepresenting the actual process flow.",
+        "inference_options": "It is ambiguous whether 'select model' implies branching or merely influences task details. Inferring branching without explicit mention carries a high risk of error.",
+        "user_competence": "The user, as a domain expert, knows whether different maternity leave models necessitate different subsequent process steps.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 5,
+        "potential_impact": "This is a critical decision point. If the outcomes and subsequent paths (e.g., extending the leave, ending the leave) are not specified, the model will be incomplete or incorrect, lacking necessary gateways and subsequent tasks or end events, fundamentally misrepresenting the process's conclusion or continuation.",
+        "inference_options": "It is impossible to infer the specific outcomes and subsequent process steps for a decision without explicit user input.",
+        "user_competence": "The user, as a domain expert, clearly understands the consequences and subsequent actions based on the decision to extend or not extend the leave.",
+        "severity_score": 0.9
+      },
+      {
+        "id": 6,
+        "potential_impact": "Similar to other vague tasks, if 'gather more information' is not clarified, the model will include a generic task without specific details, potentially misrepresenting the user's intent regarding the process's concluding activities.",
+        "inference_options": "It is difficult to infer the specific type of 'more information' needed at the end of the period without further user input, as its purpose could vary significantly.",
+        "user_competence": "The user, as a domain expert, is best positioned to specify what 'more information' entails at this stage of the process.",
+        "severity_score": 0.7
+      },
+      {
+        "id": 7,
+        "potential_impact": "A process model requires clear start and end points. Without explicit definition, the system might infer generic events, which could miss specific triggers for process initiation or specific conditions for process termination intended by the user.",
+        "inference_options": "While a generic start and end can be inferred, specific triggers or termination conditions are difficult to infer accurately without user input.",
+        "user_competence": "The user, as a domain expert, knows the precise conditions or events that initiate and conclude this specific process in their domain.",
+        "severity_score": 0.6
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "Could you please specify what kind of relevant information needs to be collected in the step 'Collect relevant information'?",
+        "options": [
+          {
+            "recommended_answer": "Information about the parent's eligibility for maternity leave.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "Information about the child's birth or adoption.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "Information related to the selected maternity leave model.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "General administrative information required for the leave application.",
+            "confidence": 0.7
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "Could you please specify what kind of information needs to be gathered from companies in the step 'Gather information from companies'?",
+        "options": [
+          {
+            "recommended_answer": "Information about company-specific leave policies or benefits.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "Information about required documents from the company for the leave application.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "Information regarding the parent's return to work arrangements.",
+            "confidence": 0.7
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "addresses_issue": 3,
+        "question": "When should the step 'Gather information from companies' occur in relation to the other steps? Is it before notifying Social Security, after notifying the employer, or at a different point?",
+        "options": [
+          {
+            "recommended_answer": "It should happen before notifying Social Security and the employer.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "It should happen after notifying Social Security and the employer, but before starting the leave.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "It can happen at any point during the planning phase, in parallel with other tasks.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "It should happen in parallel with notifying Social Security and the employer.",
+            "confidence": 0.7
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "addresses_issue": 4,
+        "question": "After the parent selects a maternity leave model, does the process flow differently depending on the chosen model, or does it continue along a single path where the selected model only influences the details of subsequent tasks?",
+        "options": [
+          {
+            "recommended_answer": "The process flow branches, and different models lead to different subsequent steps.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The process continues along a single path, and the selected model only affects the details of later tasks (e.g., which documents to prepare).",
+            "confidence": 0.9
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "addresses_issue": 5,
+        "question": "What are the possible outcomes after the parent decides about extending their leave, and what happens in each case?",
+        "options": [
+          {
+            "recommended_answer": "If the parent decides to extend, the leave is extended, and then the process concludes.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "If the parent decides to extend, the leave is extended, and then further steps are required (e.g., re-notification, new document preparation).",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "If the parent decides not to extend, the leave ends, and the process concludes.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "If the parent decides not to extend, the leave ends, and then further steps are required (e.g., return to work preparations).",
+            "confidence": 0.8
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "addresses_issue": 6,
+        "question": "What kind of 'more information' needs to be gathered at the end of the period, and for what purpose?",
+        "options": [
+          {
+            "recommended_answer": "Information related to the leave extension application.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "Information for the parent's return to work.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "Feedback on the maternity leave experience.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "Information about new regulations or policies.",
+            "confidence": 0.6
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "addresses_issue": 7,
+        "question": "How does this process typically start, and what marks its completion?",
+        "options": [
+          {
+            "recommended_answer": "The process starts when a parent announces pregnancy or plans for a child.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "The process starts when a parent requests information about maternity leave.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The process ends when the leave period (including any extensions) is fully completed and the parent returns to work or officially terminates employment.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "The process ends when all necessary documents are prepared and notifications are sent, marking the start of the leave.",
+            "confidence": 0.7
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 5,
+        "description": "The step 'let parent decide about extension' clearly indicates a decision point. However, the possible outcomes of this decision (e.g., extend leave, end leave) and the subsequent process flow for each outcome are not specified.",
+        "user_quote": "At the end of the period let parent decide about extension and gather more information",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 5,
+        "potential_impact": "This is a critical decision point. If the outcomes and subsequent paths (e.g., extending the leave, ending the leave) are not specified, the model will be incomplete or incorrect, lacking necessary gateways and subsequent tasks or end events, fundamentally misrepresenting the process's conclusion or continuation.",
+        "inference_options": "It is impossible to infer the specific outcomes and subsequent process steps for a decision without explicit user input.",
+        "user_competence": "The user, as a domain expert, clearly understands the consequences and subsequent actions based on the decision to extend or not extend the leave.",
+        "severity_score": 0.9
+      },
+      "question": "What are the possible outcomes after the parent decides about extending their leave, and what happens in each case?",
+      "recommendations": [
+        {
+          "recommended_answer": "If the parent decides to extend, the leave is extended, and then further steps are required (e.g., re-notification, new document preparation).",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "If the parent decides not to extend, the leave ends, and the process concludes.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "If the parent decides to extend, the leave is extended, and then the process concludes.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "If the parent decides not to extend, the leave ends, and then further steps are required (e.g., return to work preparations).",
+          "confidence": 0.8
+        }
+      ],
+      "answer": "If he extends, the he gathers information again. If he does not extend, the process concludes",
+      "resolution_method": "user_freetext"
+    },
+    {
+      "issue": {
+        "id": 3,
+        "description": "The temporal sequence and purpose of 'Gather information from companies' are unclear. Its placement between 'Notify Social Security and employer in time' and 'Start leave' suggests a specific order, but the reason for this order or its dependency on other steps is not explicit.",
+        "user_quote": "Notify Social Security and employer in time * Gather information from companies * Start leave",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 3,
+        "potential_impact": "If the temporal sequence or purpose of 'Gather information from companies' is misunderstood, the process flow in the model could be incorrect, leading to a misrepresentation of dependencies and timing within the process.",
+        "inference_options": "The current list format does not explicitly define strict temporal dependencies or the purpose of this step in relation to others, making accurate inference difficult.",
+        "user_competence": "The user, as a domain expert, understands the precise timing and reason for gathering information from companies within their process.",
+        "severity_score": 0.8
+      },
+      "question": "When should the step 'Gather information from companies' occur in relation to the other steps? Is it before notifying Social Security, after notifying the employer, or at a different point?",
+      "recommendations": [
+        {
+          "recommended_answer": "It should happen after notifying Social Security and the employer, but before starting the leave.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "It should happen before notifying Social Security and the employer.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "It should happen in parallel with notifying Social Security and the employer.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "It can happen at any point during the planning phase, in parallel with other tasks.",
+          "confidence": 0.6
+        }
+      ],
+      "answer": "after notifying social secutity and employer, the gathering consists of recieving the confirmation from the emplyoer and then checking if all necessary documents have been gathered",
+      "resolution_method": "user_freetext"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The task 'Collect relevant information' is very general. It's unclear what specific information needs to be collected and how it relates to the preceding 'Fetch information about potential models' or the subsequent 'Let parent select model'.",
+        "user_quote": "Collect relevant information",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If this issue remains unresolved, the generated model will include a generic task 'Collect relevant information' without specific details, potentially misrepresenting the user's intent and making the model less useful.",
+        "inference_options": "It is difficult to infer the specific type of information to be collected without further user input, as 'relevant information' is highly context-dependent.",
+        "user_competence": "The user, as a domain expert, is best positioned to specify what 'relevant information' entails in this context.",
+        "severity_score": 0.7
+      },
+      "question": "Could you please specify what kind of relevant information needs to be collected in the step 'Collect relevant information'?",
+      "recommendations": [
+        {
+          "recommended_answer": "Information related to the selected maternity leave model.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "Information about the parent's eligibility for maternity leave.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "Information about the child's birth or adoption.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "General administrative information required for the leave application.",
+          "confidence": 0.7
+        }
+      ],
+      "answer": "fetch information about financial support and fetch information about leave models",
+      "resolution_method": "user_freetext"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The task 'Gather information from companies' is vague. It's unclear what specific information needs to be gathered from which companies.",
+        "user_quote": "Gather information from companies",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "Without clarification, the model will contain a generic task 'Gather information from companies', lacking specific details about the type of information or the companies involved, which could lead to an inaccurate or incomplete representation of the process.",
+        "inference_options": "It is not possible to infer the specific information or companies without additional user input, as this is highly domain-specific.",
+        "user_competence": "The user, as a domain expert, possesses the necessary knowledge to specify what information is gathered from which companies.",
+        "severity_score": 0.7
+      },
+      "question": "Could you please specify what kind of information needs to be gathered from companies in the step 'Gather information from companies'?",
+      "recommendations": [
+        {
+          "recommended_answer": "Information about company-specific leave policies or benefits.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "Information about required documents from the company for the leave application.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "Information regarding the parent's return to work arrangements.",
+          "confidence": 0.7
+        }
+      ],
+      "answer": "Information about required documents from the company for the leave application.",
+      "resolution_method": "user_selected"
+    },
+    {
+      "issue": {
+        "id": 4,
+        "description": "The step 'Let parent select model' implies a decision. It's unclear if different selected models lead to different subsequent process paths (branching) or if the selection only influences the details of subsequent tasks without altering the overall flow.",
+        "user_quote": "Let parent select model",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 4,
+        "potential_impact": "If the selection of a model leads to different process paths, but this is not clarified, the model will be linear, failing to capture crucial branching logic (e.g., an exclusive gateway) and thus misrepresenting the actual process flow.",
+        "inference_options": "It is ambiguous whether 'select model' implies branching or merely influences task details. Inferring branching without explicit mention carries a high risk of error.",
+        "user_competence": "The user, as a domain expert, knows whether different maternity leave models necessitate different subsequent process steps.",
+        "severity_score": 0.7
+      },
+      "question": "After the parent selects a maternity leave model, does the process flow differently depending on the chosen model, or does it continue along a single path where the selected model only influences the details of subsequent tasks?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process continues along a single path, and the selected model only affects the details of later tasks (e.g., which documents to prepare).",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "The process flow branches, and different models lead to different subsequent steps.",
+          "confidence": 0.8
+        }
+      ],
+      "answer": "The process continues along a single path, and the selected model only affects the details of later tasks (e.g., which documents to prepare).",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 6,
+        "description": "The task 'gather more information' at the end of the period is vague. It's unclear what specific information needs to be gathered and for what purpose (e.g., related to extension, return to work, etc.).",
+        "user_quote": "At the end of the period let parent decide about extension and gather more information",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 6,
+        "potential_impact": "Similar to other vague tasks, if 'gather more information' is not clarified, the model will include a generic task without specific details, potentially misrepresenting the user's intent regarding the process's concluding activities.",
+        "inference_options": "It is difficult to infer the specific type of 'more information' needed at the end of the period without further user input, as its purpose could vary significantly.",
+        "user_competence": "The user, as a domain expert, is best positioned to specify what 'more information' entails at this stage of the process.",
+        "severity_score": 0.7
+      },
+      "question": "What kind of 'more information' needs to be gathered at the end of the period, and for what purpose?",
+      "recommendations": [
+        {
+          "recommended_answer": "Information for the parent's return to work.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "Information related to the leave extension application.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "Feedback on the maternity leave experience.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "Information about new regulations or policies.",
+          "confidence": 0.6
+        }
+      ],
+      "answer": "he first prepares the necessary documents again and then gathers the information just like before",
+      "resolution_method": "user_freetext"
+    },
+    {
+      "issue": {
+        "id": 7,
+        "description": "The process description does not explicitly state how the overall process starts or what marks its completion. While 'Start leave' is mentioned, it might be an activity within the process rather than the overall process start.",
+        "user_quote": "Create a process that support in planning, taking and extending a maternity leave.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 7,
+        "potential_impact": "A process model requires clear start and end points. Without explicit definition, the system might infer generic events, which could miss specific triggers for process initiation or specific conditions for process termination intended by the user.",
+        "inference_options": "While a generic start and end can be inferred, specific triggers or termination conditions are difficult to infer accurately without user input.",
+        "user_competence": "The user, as a domain expert, knows the precise conditions or events that initiate and conclude this specific process in their domain.",
+        "severity_score": 0.6
+      },
+      "question": "How does this process typically start, and what marks its completion?",
+      "recommendations": [
+        {
+          "recommended_answer": "The process starts when a parent announces pregnancy or plans for a child.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "The process ends when the leave period (including any extensions) is fully completed and the parent returns to work or officially terminates employment.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "The process starts when a parent requests information about maternity leave.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The process ends when all necessary documents are prepared and notifications are sent, marking the start of the leave.",
+          "confidence": 0.7
+        }
+      ],
+      "answer": "The process starts when a parent announces pregnancy or plans for a child.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": null,
+  "rewritten_description": "The process begins when a parent announces pregnancy or plans for a child.\n\nFirst, the task is to collect relevant information. This involves fetching details about potential maternity leave models, including their duration and how they can be split between parents, and gathering information about available financial support.\n\nAfter collecting this information, the parent selects a maternity leave model. The selected model influences the details of subsequent tasks, but the process continues along a single path.\n\nNext, the necessary documents are prepared.\n\nFollowing this, Social Security and the employer are notified in time.\n\nAfter notifying Social Security and the employer, information about required documents from the company for the leave application is gathered. This task specifically consists of receiving confirmation from the employer and checking if all necessary documents have been collected.\n\nOnce all preparations are complete, the leave period starts.\n\nAt the end of the leave period, the parent decides whether to extend the leave or not.\n\nIf the parent decides to extend the leave, the necessary documents are prepared again, and then information is gathered just like in the initial phase. This cycle continues as long as the parent decides to extend.\n\nIf the parent decides not to extend the leave, the process concludes.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 530.92,
+  "append_output": null,
+  "rewrite_output": null
+}

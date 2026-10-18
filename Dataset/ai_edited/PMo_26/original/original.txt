@@ -1,0 +1,12 @@
+Title: Becoming A Parent
+Create a process that support in planning, taking and extending a maternity leave.
+* Fetch information about potential models (months duration, split between parents)
+* Collect relevant information about financial support
+* Let parent select model
+* Decide if to apply for financial support and act on the decision
+* Prepare necessary documents
+* Notify Social Security and employer in time
+* Check necessary information from companies is gathered
+* Maybe prepare necessary documents again
+* Start leave
+* At the end of the period let parent decide about extension and gather more information

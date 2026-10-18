@@ -1,0 +1,151 @@
+{
+  "timestamp": "2026-07-03T07:12:45.386Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins with monitoring inventory levels in a warehouse or store. When stock reaches a predefined threshold, an automated alert or manual check signals the need to reorder. The procurement team then places an order with suppliers, considering factors like cost, delivery time, and supplier reliability. Once the order is placed, the inventory system updates with expected delivery dates. Upon receiving the stock, it is recorded in the system and inspected for quality and placed on shelves or in storage at the same time. The process ends when the inventory levels are updated after the restock is complete.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The phrase 'placed on shelves or in storage' could mean a single activity where the specific storage location (shelves or general storage) is determined, or it could imply a decision point where the stock is either placed on shelves or placed in storage, potentially leading to different subsequent steps. If it's a decision, the conditions for this choice are missing.",
+        "user_quote": "placed on shelves or in storage",
+        "category": "AMB"
+      },
+      {
+        "id": 2,
+        "description": "The phrasing 'The process ends when the inventory levels are updated' could mean that 'Update inventory levels' is the final task, and the process ends after this task. Or, it could mean that the state of 'inventory levels updated' is the end event. If it's a task, the actual end event is unclear. If it's the end event, it's phrased as an action.",
+        "user_quote": "The process ends when the inventory levels are updated after the restock is complete.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If interpreted as a single task when it should be a decision, the model will miss an exclusive gateway and potentially different paths. If interpreted as a decision when it's a single task, an unnecessary exclusive gateway will be introduced. This directly impacts the process flow logic.",
+        "inference_options": "The 'or' is inherently ambiguous in this context without further clarification. It could be a choice or a description of a single action's variable outcome.",
+        "user_competence": "The user knows whether they make a decision about where to place the stock or if it's just a general storage action.",
+        "severity_score": 0.8
+      },
+      {
+        "id": 2,
+        "potential_impact": "If 'updating inventory levels' is a task, and it's modeled as an end event, a crucial final activity will be missed. If it's intended as an end event, but modeled as a task followed by a generic end event, it might be slightly redundant but less impactful than missing a task. This could lead to an incorrect representation of the process's termination.",
+        "inference_options": "While 'ends when X' often points to an end event, 'updated' is an action. It's common for the last action to be the one that signals the end. It's a subtle distinction for non-modelers.",
+        "user_competence": "The user knows if 'updating inventory levels' is an active step they perform or if the state of having updated levels signifies the process completion.",
+        "severity_score": 0.7
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "Regarding the phrase 'placed on shelves or in storage', is there a decision made about whether to place the stock on shelves or in general storage, leading to different subsequent steps, or is 'placing on shelves or in storage' a single activity where the specific location is determined as part of that activity?",
+        "options": [
+          {
+            "recommended_answer": "It's a single activity; the specific location (shelves or general storage) is determined as part of placing the stock.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "A decision is made: either it's placed on shelves, or it's placed in general storage. These choices might lead to different subsequent steps.",
+            "confidence": 0.3
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You mentioned, 'The process ends when the inventory levels are updated after the restock is complete.' Is 'updating inventory levels' the final action that is performed in this process, or is the process considered complete as soon as the inventory levels are updated (meaning the update itself is the final state)?",
+        "options": [
+          {
+            "recommended_answer": "Updating inventory levels is the very last action performed in this process.",
+            "confidence": 0.6
+          },
+          {
+            "recommended_answer": "The process is complete once the inventory levels have been updated; the update itself signifies the end.",
+            "confidence": 0.4
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 1,
+        "description": "The phrase 'placed on shelves or in storage' could mean a single activity where the specific storage location (shelves or general storage) is determined, or it could imply a decision point where the stock is either placed on shelves or placed in storage, potentially leading to different subsequent steps. If it's a decision, the conditions for this choice are missing.",
+        "user_quote": "placed on shelves or in storage",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If interpreted as a single task when it should be a decision, the model will miss an exclusive gateway and potentially different paths. If interpreted as a decision when it's a single task, an unnecessary exclusive gateway will be introduced. This directly impacts the process flow logic.",
+        "inference_options": "The 'or' is inherently ambiguous in this context without further clarification. It could be a choice or a description of a single action's variable outcome.",
+        "user_competence": "The user knows whether they make a decision about where to place the stock or if it's just a general storage action.",
+        "severity_score": 0.8
+      },
+      "question": "Regarding the phrase 'placed on shelves or in storage', is there a decision made about whether to place the stock on shelves or in general storage, leading to different subsequent steps, or is 'placing on shelves or in storage' a single activity where the specific location is determined as part of that activity?",
+      "recommendations": [
+        {
+          "recommended_answer": "It's a single activity; the specific location (shelves or general storage) is determined as part of placing the stock.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "A decision is made: either it's placed on shelves, or it's placed in general storage. These choices might lead to different subsequent steps.",
+          "confidence": 0.3
+        }
+      ],
+      "answer": "It is a decision made, but the outcome is the same",
+      "resolution_method": "user_freetext"
+    },
+    {
+      "issue": {
+        "id": 2,
+        "description": "The phrasing 'The process ends when the inventory levels are updated' could mean that 'Update inventory levels' is the final task, and the process ends after this task. Or, it could mean that the state of 'inventory levels updated' is the end event. If it's a task, the actual end event is unclear. If it's the end event, it's phrased as an action.",
+        "user_quote": "The process ends when the inventory levels are updated after the restock is complete.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "If 'updating inventory levels' is a task, and it's modeled as an end event, a crucial final activity will be missed. If it's intended as an end event, but modeled as a task followed by a generic end event, it might be slightly redundant but less impactful than missing a task. This could lead to an incorrect representation of the process's termination.",
+        "inference_options": "While 'ends when X' often points to an end event, 'updated' is an action. It's common for the last action to be the one that signals the end. It's a subtle distinction for non-modelers.",
+        "user_competence": "The user knows if 'updating inventory levels' is an active step they perform or if the state of having updated levels signifies the process completion.",
+        "severity_score": 0.7
+      },
+      "question": "You mentioned, 'The process ends when the inventory levels are updated after the restock is complete.' Is 'updating inventory levels' the final action that is performed in this process, or is the process considered complete as soon as the inventory levels are updated (meaning the update itself is the final state)?",
+      "recommendations": [
+        {
+          "recommended_answer": "Updating inventory levels is the very last action performed in this process.",
+          "confidence": 0.6
+        },
+        {
+          "recommended_answer": "The process is complete once the inventory levels have been updated; the update itself signifies the end.",
+          "confidence": 0.4
+        }
+      ],
+      "answer": "Updating inventory levels is the very last action performed in this process.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Place Order with Suppliers)\n1:task:(Place Order with Suppliers) --> 2:task:(Update Inventory System with Expected Delivery Dates)\n2:task:(Update Inventory System with Expected Delivery Dates) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Record Stock in System)\n3:parallelgateway:{AND} --> 5:task:(Inspect Stock for Quality)\n5:task:(Inspect Stock for Quality) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Place on Shelves| 7:task:(Place Stock on Shelves)\n6:exclusivegateway:{x} --> |Place in General Storage| 8:task:(Place Stock in General Storage)\n7:task:(Place Stock on Shelves) --> 9:exclusivegateway:{x}\n8:task:(Place Stock in General Storage) --> 9:exclusivegateway:{x}\n4:task:(Record Stock in System) --> 10:parallelgateway:{AND}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Update Inventory Levels)\n11:task:(Update Inventory Levels) --> 12:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Update Inventory System with Expected Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n        <alternative condition=\"Place on Shelves\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Place Stock on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Place in General Storage\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n            <parameters>\n              <label>Place Stock in General Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Update Inventory Levels</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "rewritten_description": "This process begins with monitoring inventory levels in a warehouse or store. When stock reaches a predefined threshold, an automated alert or a manual check signals the need to reorder. The procurement team then places an order with suppliers, considering factors like cost, delivery time, and supplier reliability. Once the order is placed, the inventory system is updated with the expected delivery dates.\n\nUpon receiving the stock, two parallel tasks are performed: the stock is recorded in the system, and it is inspected for quality. Following the quality inspection, a decision is made regarding the storage location, determining whether the stock will be placed on shelves or in general storage. The stock is then placed in its determined location.\n\nFinally, the inventory levels are updated, which concludes the process.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 107.64,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Signal Need to Reorder)\n1:task:(Signal Need to Reorder) --> 2:task:(Place Order with Suppliers)\n2:task:(Place Order with Suppliers) --> 3:task:(Update Inventory System with Expected Delivery Dates)\n3:task:(Update Inventory System with Expected Delivery Dates) --> 4:task:(Receive Stock)\n4:task:(Receive Stock) --> 5:parallelgateway:{AND}\n5:parallelgateway:{AND} --> 6:task:(Record Stock in System)\n5:parallelgateway:{AND} --> 7:task:(Inspect Stock for Quality)\n5:parallelgateway:{AND} --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |On Shelves| 9:task:(Place on Shelves)\n8:exclusivegateway:{x} --> |In Storage| 10:task:(Place in Storage)\n9:task:(Place on Shelves) --> 11:exclusivegateway:{x}\n10:task:(Place in Storage) --> 11:exclusivegateway:{x}\n6:task:(Record Stock in System) --> 12:parallelgateway:{AND}\n7:task:(Inspect Stock for Quality) --> 12:parallelgateway:{AND}\n11:exclusivegateway:{x} --> 12:parallelgateway:{AND}\n12:parallelgateway:{AND} --> 13:task:(Update Inventory Levels)\n13:task:(Update Inventory Levels) --> 14:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Signal Need to Reorder</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Update Inventory System with Expected Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Receive Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e4\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e5\">\n        <alternative condition=\"On Shelves\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Place on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"In Storage\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a19\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Place in Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a31\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Update Inventory Levels</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 117.85
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Place Order with Suppliers)\n1:task:(Place Order with Suppliers) --> 2:task:(Update Inventory System with Expected Delivery Dates)\n2:task:(Update Inventory System with Expected Delivery Dates) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Record Stock in System)\n3:parallelgateway:{AND} --> 5:task:(Inspect Stock for Quality)\n5:task:(Inspect Stock for Quality) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Place on Shelves| 7:task:(Place Stock on Shelves)\n6:exclusivegateway:{x} --> |Place in General Storage| 8:task:(Place Stock in General Storage)\n7:task:(Place Stock on Shelves) --> 9:exclusivegateway:{x}\n8:task:(Place Stock in General Storage) --> 9:exclusivegateway:{x}\n4:task:(Record Stock in System) --> 10:parallelgateway:{AND}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Update Inventory Levels)\n11:task:(Update Inventory Levels) --> 12:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Update Inventory System with Expected Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n        <alternative condition=\"Place on Shelves\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Place Stock on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Place in General Storage\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n            <parameters>\n              <label>Place Stock in General Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Update Inventory Levels</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "rewritten_description": "This process begins with monitoring inventory levels in a warehouse or store. When stock reaches a predefined threshold, an automated alert or a manual check signals the need to reorder. The procurement team then places an order with suppliers, considering factors like cost, delivery time, and supplier reliability. Once the order is placed, the inventory system is updated with the expected delivery dates.\n\nUpon receiving the stock, two parallel tasks are performed: the stock is recorded in the system, and it is inspected for quality. Following the quality inspection, a decision is made regarding the storage location, determining whether the stock will be placed on shelves or in general storage. The stock is then placed in its determined location.\n\nFinally, the inventory levels are updated, which concludes the process.",
+    "time_to_completion_seconds": 135.1
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Place Order with Suppliers)\n1:task:(Place Order with Suppliers) --> 2:task:(Update Inventory System with Expected Delivery Dates)\n2:task:(Update Inventory System with Expected Delivery Dates) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Record Stock in System)\n3:parallelgateway:{AND} --> 5:task:(Inspect Stock for Quality)\n5:task:(Inspect Stock for Quality) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> |Place on Shelves| 7:task:(Place Stock on Shelves)\n6:exclusivegateway:{x} --> |Place in General Storage| 8:task:(Place Stock in General Storage)\n7:task:(Place Stock on Shelves) --> 9:exclusivegateway:{x}\n8:task:(Place Stock in General Storage) --> 9:exclusivegateway:{x}\n4:task:(Record Stock in System) --> 10:parallelgateway:{AND}\n9:exclusivegateway:{x} --> 10:parallelgateway:{AND}\n10:parallelgateway:{AND} --> 11:task:(Update Inventory Levels)\n11:task:(Update Inventory Levels) --> 12:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Update Inventory System with Expected Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"6\" eid=\"e4\">\n        <alternative condition=\"Place on Shelves\" eid=\"e5\" language=\"text/x-ruby\">\n          <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n            <parameters>\n              <label>Place Stock on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"Place in General Storage\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a15\" endpoint=\"\" a:alt_id=\"8\">\n            <parameters>\n              <label>Place Stock in General Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n    <parameters>\n      <label>Update Inventory Levels</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Signal Need to Reorder)\n1:task:(Signal Need to Reorder) --> 2:task:(Place Order with Suppliers)\n2:task:(Place Order with Suppliers) --> 3:task:(Update Inventory System with Expected Delivery Dates)\n3:task:(Update Inventory System with Expected Delivery Dates) --> 4:task:(Receive Stock)\n4:task:(Receive Stock) --> 5:parallelgateway:{AND}\n5:parallelgateway:{AND} --> 6:task:(Record Stock in System)\n5:parallelgateway:{AND} --> 7:task:(Inspect Stock for Quality)\n5:parallelgateway:{AND} --> 8:exclusivegateway:{x}\n8:exclusivegateway:{x} --> |On Shelves| 9:task:(Place on Shelves)\n8:exclusivegateway:{x} --> |In Storage| 10:task:(Place in Storage)\n9:task:(Place on Shelves) --> 11:exclusivegateway:{x}\n10:task:(Place in Storage) --> 11:exclusivegateway:{x}\n6:task:(Record Stock in System) --> 12:parallelgateway:{AND}\n7:task:(Inspect Stock for Quality) --> 12:parallelgateway:{AND}\n11:exclusivegateway:{x} --> 12:parallelgateway:{AND}\n12:parallelgateway:{AND} --> 13:task:(Update Inventory Levels)\n13:task:(Update Inventory Levels) --> 14:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Signal Need to Reorder</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Place Order with Suppliers</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Update Inventory System with Expected Delivery Dates</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n    <parameters>\n      <label>Receive Stock</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"5\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a11\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Record Stock in System</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"7\">\n        <parameters>\n          <label>Inspect Stock for Quality</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e4\">\n      <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"8\" eid=\"e5\">\n        <alternative condition=\"On Shelves\" eid=\"e6\" language=\"text/x-ruby\">\n          <call id=\"a17\" endpoint=\"\" a:alt_id=\"9\">\n            <parameters>\n              <label>Place on Shelves</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n        <alternative condition=\"In Storage\" eid=\"e7\" language=\"text/x-ruby\">\n          <call id=\"a19\" endpoint=\"\" a:alt_id=\"10\">\n            <parameters>\n              <label>Place in Storage</label>\n              <method/>\n              <arguments/>\n            </parameters>\n          </call>\n        </alternative>\n      </choose>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a31\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Update Inventory Levels</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}

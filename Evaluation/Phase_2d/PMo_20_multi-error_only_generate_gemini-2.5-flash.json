@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-07-02T15:10:32.651Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "only_generate",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The Evanstonian is an upscale independent hotel. When a guest calls room service at The Evanstonian, the room-service manager takes down the order. Eighty percent of room-service orders include wine or some other alcoholic beverage. She then submits an order ticket to the kitchen to begin preparing the food. She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. Finally, she assigns the order to the waiter. The waiter readies a cart (i.e., puts a tablecloth on the cart and gathers silverware). The waiter is also responsible for nonalcoholic drinks. Once the food, wine, and cart are ready, the waiter delivers it to the guest's room. After returning to the room-service station, the waiter takes care of billing and any other pending responsibilities.",
+  "original_llm_output": null,
+  "clarification_dialogue_insights": [],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Take Down Order)\n1:task:(Take Down Order) --> 2:parallelgateway:{AND}\n2:parallelgateway:{AND} --> 3:task:(Submit Food Order to Kitchen)\n2:parallelgateway:{AND} --> 4:task:(Assign Order to Waiter)\n2:parallelgateway:{AND} --> 7:exclusivegateway:{x}\n3:task:(Submit Food Order to Kitchen) --> 11:parallelgateway:{AND}\n4:task:(Assign Order to Waiter) --> 5:task:(Ready Cart)\n5:task:(Ready Cart) --> 6:task:(Prepare Non-Alcoholic",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Take Down Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"2\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Submit Food Order to Kitchen</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Assign Order to Waiter</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a13\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Ready Cart</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n      <call id=\"a15\" endpoint=\"\" a:alt_id=\"6\">\n        <parameters>\n          <label>Prepare Non-Alcoholic</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e4\"/>\n  </parallel>\n</description>\n",
+  "rewritten_description": "",
+  "time_to_completion_seconds": 18.12,
+  "time_clarification_seconds": 0,
+  "append_output": null,
+  "rewrite_output": null
+}

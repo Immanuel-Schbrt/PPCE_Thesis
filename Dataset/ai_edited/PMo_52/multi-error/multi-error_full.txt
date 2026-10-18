@@ -1,0 +1,17 @@
+MODIFIED PROCESS DESCRIPTION:
+
+The process starts. First the MPON sents the dismissal to the MPOO for review. After this, the MPOO opposes the dismissal of MPON. The MPOO confirmes the dismissal of the MPON. After this decision, the process ends.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: PD
+- Original passage: "First the MPON sents the dismissal to the MPOO. Then the MPOO reviews the dismissal."
+- Modified passage: "First the MPON sents the dismissal to the MPOO for review."
+- Justification: By collapsing two separate sentences into one and appending "for review" as a prepositional phrase, the MPOO's review is grammatically dissolved into the purpose of the sending act rather than remaining a discrete activity. An LLM-based model generator would likely produce only one task ("MPON sends dismissal to MPOO") and omit the dedicated "MPOO reviews dismissal" task node entirely, resulting in a structurally incomplete model.
+
+- Error 2: AMB
+- Original passage: "After this, the MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON."
+- Modified passage: "After this, the MPOO opposes the dismissal of MPON. The MPOO confirmes the dismissal of the MPON."
+- Justification: Removing the explicit "or" disjunction and splitting the branching alternatives into two separate declarative sentences eliminates the textual signal that marks an exclusive gateway. The two outcomes now appear to be sequential tasks. An LLM would very likely model a simple linear sequence (oppose → confirm) rather than an XOR split, causing the gateway and its mutual exclusivity to be lost entirely from the generated BPMN model.

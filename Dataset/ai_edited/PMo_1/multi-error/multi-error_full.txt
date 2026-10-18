@@ -1,0 +1,22 @@
+MODIFIED PROCESS DESCRIPTION:
+
+This process begins when a potential customer inquires about a product or service. Sales staff or customer support collects relevant information and addresses any concerns or questions. All team members maintain a professional attitude and follow internal communication guidelines throughout the interaction. Maybe the customer is then guided through selecting the appropriate product or service. Next, the sales representative provides a quote, and after approval from the customer, the process moves to order placement. The order is then recorded in the system, and the customer receives confirmation of their order. The process ends when the order is successfully placed and confirmed.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: AMB
+- Original passage: "Sales staff or customer support collects relevant information and addresses any concerns or questions, at the same time."
+- Modified passage: "Sales staff or customer support collects relevant information and addresses any concerns or questions."
+- Justification: Removing "at the same time" creates ambiguity regarding the execution order. The conjunction "and" might be interpreted sequentially, whereas the original explicitly required a parallel execution (AND-gateway). The LLM might mistakenly model these two tasks sequentially instead of concurrently.
+
+- Error 2: PD
+- Original passage: (no equivalent — sentence is entirely added)
+- Modified passage: "All team members maintain a professional attitude and follow internal communication guidelines throughout the interaction."
+- Justification: This sentence reads as a natural process-context remark a domain expert might casually include. It carries no BPMN-relevant information but may prompt an LLM to infer a task (e.g., "Maintain professional attitude") or a policy check, polluting the generated model with a spurious element that does not exist in the original.
+
+- Error 3: MI
+- Original passage: "If the customer is interested, they are guided through selecting the appropriate product or service. Else, the process ends."
+- Modified passage: "Maybe the customer is then guided through selecting the appropriate product or service."
+- Justification: Replacing the explicit conditional branches ("If... Else...") with "Maybe" removes the clear signal for an XOR gateway with two outgoing branches — one leading to product selection and one leading directly toward the end event. Without this condition, an LLM might omit the alternative path (where the process ends) or model it as an unstructured sequence flow.

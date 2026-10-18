@@ -1,0 +1,22 @@
+MODIFIED PROCESS DESCRIPTION:
+
+The process begins when a customer files a complaint about a product or service. Kustomer sörvis loks the komplaint ant asasdaddsgfdhfgk456 it to the relevant department for investigation. After reviewing the details, the team notifies the customer of whether the complaint is valid and, if a refund is deemed appropriate, the case is forwarded to the financial team. The financial team then processes the reimbursement. The complaint is marked as resolved once the customer receives the refund or. After resolving the case, customers can provide feedback on their satisfaction.
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: PD
+- Original passage: "Customer service logs the complaint and assigns it to the relevant department for investigation."
+- Modified passage: "Kustomer sörvis loks the komplaint ant asasdaddsgfdhfgk456 it to the relevant department for investigation."
+- Justification: The modified passage introduces severe typographical errors and gibberish ('Kustomer sörvis loks... asasdaddsgfdhfgk456'). This Prompting Deficit acts as noise. An LLM might fail to recognize the intended tasks ('logs the complaint and assigns it') entirely, leading to missing or mislabeled tasks, or it might hallucinate weird task names based on the gibberish.
+
+- Error 2: AMB
+- Original passage: "After reviewing the details, the team determines whether the complaint is valid and whether a refund is justified and notifies the customer with the decision."
+- Modified passage: "After reviewing the details, the team notifies the customer of whether the complaint is valid and, if a refund is deemed appropriate, the case is forwarded to the financial team."
+- Justification: The original sentence encodes a single XOR split where the decision and notification are bundled together into two distinct outgoing paths ("Approve and notify" vs. "Reject and notify"). The rewrite grammatically decouples notification from the branching decision, making it appear that notification always occurs unconditionally after review, and that the XOR only governs whether to forward the case to the financial team. An LLM would likely model a standalone "Notify customer" task before a gateway, losing the two separate notification tasks and collapsing the reject path entirely.
+
+- Error 3: MI
+- Original passage: "The complaint is marked as resolved once the customer receives the refund or directly after notifying the customer in case the refund was rejected."
+- Modified passage: "The complaint is marked as resolved once the customer receives the refund or."
+- Justification: The original sentence encodes the XOR merge point where both the approved path (post-reimbursement) and the rejected path (post-rejection notification) converge before "Resolve complaint." By truncating the sentence abruptly after 'or.', it eliminates any textual evidence that the rejected path reconnects to the resolution step. An LLM would model the rejected branch as a dead end with no outgoing sequence flow, producing an incomplete and structurally invalid process model.

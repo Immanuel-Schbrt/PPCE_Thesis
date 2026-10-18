@@ -1,0 +1,36 @@
+MODIFIED PROCESS DESCRIPTION:
+
+Title: Becoming A Parent
+Create a process that support in planning, taking and extending a maternity leave.
+* Fetch information about potential models (months duration, split between parents)
+* Collect relevant information
+* Let parent select model
+* Prepare necessary documents
+* Notify Social Security and employer in time
+* Gather information from companies
+* Start leave
+* At the end of the period let parent decide about extension and gather more information
+
+---
+
+ERROR ANNOTATIONS:
+
+- Error 1: MI
+- Original passage: "* Collect relevant information about financial support"
+- Modified passage: "* Collect relevant information"
+- Justification: Removing the specific context "about financial support" makes this task vague. In the BPMN model, this maps to a distinct parallel task "fetch information about financial support". An LLM may fail to create a distinct node for this and instead merge it with the general information fetching task.
+
+- Error 2: MI
+- Original passage: "* Decide if to apply for financial support and act on the decision"
+- Modified passage: (Omitted entirely)
+- Justification: Completely removing the decision and action regarding financial support eliminates the corresponding XOR gateway and the "apply for financial support" task from the process description. The LLM will entirely miss this branch of the process.
+
+- Error 3: PD
+- Original passage: "* Check necessary information from companies is gathered"
+- Modified passage: "* Gather information from companies"
+- Justification: Changing the explicit verification step ("Check necessary information...") into a vague action ("Gather information...") obscures the fact that this is a validation gateway/task. The LLM may model this as a simple data collection task rather than a checkpoint that verifies employer confirmations.
+
+- Error 4: MI
+- Original passage: "* Maybe prepare necessary documents again"
+- Modified passage: (Omitted entirely)
+- Justification: Removing this line destroys the feedback loop (re-preparing documents if information is missing). Without it, an LLM will model the process as strictly linear, completely omitting the XOR gateway that loops back to the document preparation stage.

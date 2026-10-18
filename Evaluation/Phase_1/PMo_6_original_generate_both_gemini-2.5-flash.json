@@ -1,0 +1,167 @@
+{
+  "timestamp": "2026-07-01T12:16:16.706Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "This process begins when a customer places an order through an online platform or over the phone. The system automatically generates an order confirmation and sends it to the customer. The warehouse team picks and packs the items, and a shipping label is generated simultaneously. The order is then handed over to a logistics provider for delivery. Tracking information is sent to the customer. The process continues as the shipment is iteratively monitored until it reaches the customer's address. After successful delivery, the process ends or the customer gives feedback or returns the order, and then the process ends.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The user states that two tasks ('picks and packs items' and 'shipping label is generated') occur simultaneously, followed by another task ('handed over to a logistics provider'). It is not explicitly stated whether both simultaneous tasks must complete before the subsequent task can begin.",
+        "user_quote": "The warehouse team picks and packs the items, and a shipping label is generated simultaneously. The order is then handed over to a logistics provider for delivery.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "The description of the process end state is ambiguous regarding the exact sequence and conditions after 'successful delivery'. It's unclear if 'process ends' is a default path, or one of several mutually exclusive options, and what conditions trigger 'customer gives feedback' or 'returns the order'.",
+        "user_quote": "After successful delivery, the process ends or the customer gives feedback or returns the order, and then the process ends.",
+        "category": "AMB"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "If the system assumes that both parallel tasks must complete before the next step, and this is not the user's intent, the generated process model will incorrectly represent the process flow.",
+        "inference_options": "It is highly inferable that both parallel tasks must complete before the subsequent task, as this is a common process pattern. However, it is not explicitly stated.",
+        "user_competence": "The user, as a domain expert, would know if both actions are strictly required before proceeding.",
+        "severity_score": 0.4
+      },
+      {
+        "id": 2,
+        "potential_impact": "Misinterpreting the post-delivery flow would lead to a critically incorrect model of the process's termination logic, decision points, and alternative paths (feedback, returns). This is a core part of the process's conclusion.",
+        "inference_options": "The 'or...or...' structure is genuinely ambiguous, and the specific conditions for each possible outcome (process ends, customer gives feedback, customer returns order) are entirely missing, making accurate inference difficult.",
+        "user_competence": "The user, as a domain expert, would have clear knowledge of the business rules and customer interactions that occur after a successful delivery.",
+        "severity_score": 0.9
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "Regarding the picking and packing of items and the generation of a shipping label, must both of these actions be completed before the order is handed over to the logistics provider?",
+        "options": [
+          {
+            "recommended_answer": "Yes, both must be completed.",
+            "confidence": 0.9
+          },
+          {
+            "recommended_answer": "No, the order can be handed over after only one of them is completed.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "After a successful delivery, you mention that the process ends, or the customer gives feedback, or returns the order. Could you clarify the conditions under which each of these outcomes occurs?",
+        "options": [
+          {
+            "recommended_answer": "The process ends immediately after successful delivery if the customer does not initiate any further action.",
+            "confidence": 0.7
+          },
+          {
+            "recommended_answer": "The customer might choose to give feedback, which is then handled before the process ends.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The customer might choose to return the order, which is then handled before the process ends.",
+            "confidence": 0.8
+          },
+          {
+            "recommended_answer": "The process always ends immediately after successful delivery, regardless of any feedback or returns.",
+            "confidence": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 2,
+        "description": "The description of the process end state is ambiguous regarding the exact sequence and conditions after 'successful delivery'. It's unclear if 'process ends' is a default path, or one of several mutually exclusive options, and what conditions trigger 'customer gives feedback' or 'returns the order'.",
+        "user_quote": "After successful delivery, the process ends or the customer gives feedback or returns the order, and then the process ends.",
+        "category": "AMB"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "Misinterpreting the post-delivery flow would lead to a critically incorrect model of the process's termination logic, decision points, and alternative paths (feedback, returns). This is a core part of the process's conclusion.",
+        "inference_options": "The 'or...or...' structure is genuinely ambiguous, and the specific conditions for each possible outcome (process ends, customer gives feedback, customer returns order) are entirely missing, making accurate inference difficult.",
+        "user_competence": "The user, as a domain expert, would have clear knowledge of the business rules and customer interactions that occur after a successful delivery.",
+        "severity_score": 0.9
+      },
+      "question": "After a successful delivery, you mention that the process ends, or the customer gives feedback, or returns the order. Could you clarify the conditions under which each of these outcomes occurs?",
+      "recommendations": [
+        {
+          "recommended_answer": "The customer might choose to give feedback, which is then handled before the process ends.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The customer might choose to return the order, which is then handled before the process ends.",
+          "confidence": 0.8
+        },
+        {
+          "recommended_answer": "The process ends immediately after successful delivery if the customer does not initiate any further action.",
+          "confidence": 0.7
+        },
+        {
+          "recommended_answer": "The process always ends immediately after successful delivery, regardless of any feedback or returns.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "The customer might choose to give feedback, which is then handled before the process ends.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The user states that two tasks ('picks and packs items' and 'shipping label is generated') occur simultaneously, followed by another task ('handed over to a logistics provider'). It is not explicitly stated whether both simultaneous tasks must complete before the subsequent task can begin.",
+        "user_quote": "The warehouse team picks and packs the items, and a shipping label is generated simultaneously. The order is then handed over to a logistics provider for delivery.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "If the system assumes that both parallel tasks must complete before the next step, and this is not the user's intent, the generated process model will incorrectly represent the process flow.",
+        "inference_options": "It is highly inferable that both parallel tasks must complete before the subsequent task, as this is a common process pattern. However, it is not explicitly stated.",
+        "user_competence": "The user, as a domain expert, would know if both actions are strictly required before proceeding.",
+        "severity_score": 0.4
+      },
+      "question": "Regarding the picking and packing of items and the generation of a shipping label, must both of these actions be completed before the order is handed over to the logistics provider?",
+      "recommendations": [
+        {
+          "recommended_answer": "Yes, both must be completed.",
+          "confidence": 0.9
+        },
+        {
+          "recommended_answer": "No, the order can be handed over after only one of them is completed.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "Yes, both must be completed.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Generate and Send Order Confirmation)\n  1:task:(Generate and Send Order Confirmation) --> 2:parallelgateway:{AND}\n  2:parallelgateway:{AND} --> 3:task:(Pick and Pack Items)\n  2:parallelgateway:{AND} --> 4:task:(Generate Shipping Label)\n  3:task:(Pick and Pack Items) --> 5:parallelgateway:{AND}\n  4:task:(Generate Shipping Label) --> 5:parallelgateway:{AND}\n  5:parallelgateway:{AND} --> 6:task:(Hand Over Order to Logistics Provider)\n  6:task:(Hand Over Order to Logistics Provider) --> 7:task:(Send Tracking Information)\n  7:task:(Send Tracking Information) --> 8:exclusivegateway:{x}\n  8:exclusivegateway:{x} --> |Shipment Not Delivered| 9:task:(Monitor Shipment Status)\n  9:task:(Monitor Shipment Status) --> 8:exclusivegateway:{x}\n  8:exclusivegateway:{x} --> |Shipment Delivered| 10:exclusivegateway:{x}\n  10:exclusivegateway:{x} --> |Give Feedback| 11:task:(Handle Customer Feedback)\n  10:exclusivegateway:{x} --> |Return Order| 12:task:(Process Order Return)\n  10:exclusivegateway:{x} --> |No Further Action| 13:exclusivegateway:{x}\n  11:task:(Handle Customer Feedback) --> 13:exclusivegateway:{x}\n  12:task:(Process Order Return) --> 13:exclusivegateway:{x}\n  13:exclusivegateway:{x} --> 14:endevent:(((endevent)))",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Generate and Send Order Confirmation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"2\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Pick and Pack Items</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Generate Shipping Label</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Hand Over Order to Logistics Provider</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Send Tracking Information</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Shipment Not Delivered\" a:alt_id=\"8\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n      <parameters>\n        <label>Monitor Shipment Status</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"10\" eid=\"e5\">\n    <alternative condition=\"Give Feedback\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Handle Customer Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Return Order\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Process Order Return</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Further Action\" eid=\"e8\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins when a customer places an order through an online platform or over the phone. Following this, the system automatically generates an order confirmation and sends it to the customer.\n\nIn parallel, the warehouse team picks and packs the ordered items, and a shipping label is generated. Both of these tasks must be completed before the order is handed over to a logistics provider for delivery.\n\nOnce the order is handed over, tracking information is sent to the customer. The shipment is then iteratively monitored until it successfully reaches the customer's address.\n\nAfter successful delivery, the process concludes. The customer may then choose one of three paths: they might give feedback, which is handled before the process ends; they might return the order, after which the process also ends; or, if no further action is taken, the process ends immediately.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 95.9,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Place Order)\n1:task:(Place Order) --> 2:task:(Generate & Send Order Confirmation)\n2:task:(Generate & Send Order Confirmation) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Pick & Pack Items)\n3:parallelgateway:{AND} --> 5:task:(Generate Shipping Label)\n4:task:(Pick & Pack Items) --> 6:parallelgateway:{AND}\n5:task:(Generate Shipping Label) --> 6:parallelgateway:{AND}\n6:parallelgateway:{AND} --> 7:task:(Hand Over to Logistics Provider)\n7:task:(Hand Over to Logistics Provider) --> 8:task:(Send Tracking Information)\n8:task:(Send Tracking Information) --> 9:task:(Monitor Shipment)\n9:task:(Monitor Shipment) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Not Delivered| 9:task:(Monitor Shipment)\n10:exclusivegateway:{x} --> |Delivered| 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Customer gives feedback| 12:task:(Handle Customer Feedback)\n11:exclusivegateway:{x} --> |No feedback| 14:exclusivegateway:{x}\n12:task:(Handle Customer Feedback) --> 14:exclusivegateway:{x}\n14:exclusivegateway:{x} --> 13:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Place Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Generate &amp; Send Order Confirmation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Pick &amp; Pack Items</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Generate Shipping Label</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Hand Over to Logistics Provider</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Send Tracking Information</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Monitor Shipment</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Not Delivered\" a:alt_id=\"10\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a20\" endpoint=\"\" a:alt_id=\"9\">\n      <parameters>\n        <label>Monitor Shipment</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e5\">\n    <alternative condition=\"Customer gives feedback\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Handle Customer Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No feedback\" eid=\"e7\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "time_to_completion_seconds": 165.15
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Generate and Send Order Confirmation)\n  1:task:(Generate and Send Order Confirmation) --> 2:parallelgateway:{AND}\n  2:parallelgateway:{AND} --> 3:task:(Pick and Pack Items)\n  2:parallelgateway:{AND} --> 4:task:(Generate Shipping Label)\n  3:task:(Pick and Pack Items) --> 5:parallelgateway:{AND}\n  4:task:(Generate Shipping Label) --> 5:parallelgateway:{AND}\n  5:parallelgateway:{AND} --> 6:task:(Hand Over Order to Logistics Provider)\n  6:task:(Hand Over Order to Logistics Provider) --> 7:task:(Send Tracking Information)\n  7:task:(Send Tracking Information) --> 8:exclusivegateway:{x}\n  8:exclusivegateway:{x} --> |Shipment Not Delivered| 9:task:(Monitor Shipment Status)\n  9:task:(Monitor Shipment Status) --> 8:exclusivegateway:{x}\n  8:exclusivegateway:{x} --> |Shipment Delivered| 10:exclusivegateway:{x}\n  10:exclusivegateway:{x} --> |Give Feedback| 11:task:(Handle Customer Feedback)\n  10:exclusivegateway:{x} --> |Return Order| 12:task:(Process Order Return)\n  10:exclusivegateway:{x} --> |No Further Action| 13:exclusivegateway:{x}\n  11:task:(Handle Customer Feedback) --> 13:exclusivegateway:{x}\n  12:task:(Process Order Return) --> 13:exclusivegateway:{x}\n  13:exclusivegateway:{x} --> 14:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Generate and Send Order Confirmation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"2\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Pick and Pack Items</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Generate Shipping Label</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Hand Over Order to Logistics Provider</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Send Tracking Information</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Shipment Not Delivered\" a:alt_id=\"8\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n      <parameters>\n        <label>Monitor Shipment Status</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"10\" eid=\"e5\">\n    <alternative condition=\"Give Feedback\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Handle Customer Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Return Order\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Process Order Return</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Further Action\" eid=\"e8\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process begins when a customer places an order through an online platform or over the phone. Following this, the system automatically generates an order confirmation and sends it to the customer.\n\nIn parallel, the warehouse team picks and packs the ordered items, and a shipping label is generated. Both of these tasks must be completed before the order is handed over to a logistics provider for delivery.\n\nOnce the order is handed over, tracking information is sent to the customer. The shipment is then iteratively monitored until it successfully reaches the customer's address.\n\nAfter successful delivery, the process concludes. The customer may then choose one of three paths: they might give feedback, which is handled before the process ends; they might return the order, after which the process also ends; or, if no further action is taken, the process ends immediately.",
+    "time_to_completion_seconds": 124.63
+  },
+  "rewrite_mermaid": "graph LR\n  0:startevent:((startevent)) --> 1:task:(Generate and Send Order Confirmation)\n  1:task:(Generate and Send Order Confirmation) --> 2:parallelgateway:{AND}\n  2:parallelgateway:{AND} --> 3:task:(Pick and Pack Items)\n  2:parallelgateway:{AND} --> 4:task:(Generate Shipping Label)\n  3:task:(Pick and Pack Items) --> 5:parallelgateway:{AND}\n  4:task:(Generate Shipping Label) --> 5:parallelgateway:{AND}\n  5:parallelgateway:{AND} --> 6:task:(Hand Over Order to Logistics Provider)\n  6:task:(Hand Over Order to Logistics Provider) --> 7:task:(Send Tracking Information)\n  7:task:(Send Tracking Information) --> 8:exclusivegateway:{x}\n  8:exclusivegateway:{x} --> |Shipment Not Delivered| 9:task:(Monitor Shipment Status)\n  9:task:(Monitor Shipment Status) --> 8:exclusivegateway:{x}\n  8:exclusivegateway:{x} --> |Shipment Delivered| 10:exclusivegateway:{x}\n  10:exclusivegateway:{x} --> |Give Feedback| 11:task:(Handle Customer Feedback)\n  10:exclusivegateway:{x} --> |Return Order| 12:task:(Process Order Return)\n  10:exclusivegateway:{x} --> |No Further Action| 13:exclusivegateway:{x}\n  11:task:(Handle Customer Feedback) --> 13:exclusivegateway:{x}\n  12:task:(Process Order Return) --> 13:exclusivegateway:{x}\n  13:exclusivegateway:{x} --> 14:endevent:(((endevent)))",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Generate and Send Order Confirmation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"2\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n        <parameters>\n          <label>Pick and Pack Items</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Generate Shipping Label</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a13\" endpoint=\"\" a:alt_id=\"6\">\n    <parameters>\n      <label>Hand Over Order to Logistics Provider</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Send Tracking Information</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Shipment Not Delivered\" a:alt_id=\"8\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n      <parameters>\n        <label>Monitor Shipment Status</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"10\" eid=\"e5\">\n    <alternative condition=\"Give Feedback\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a25\" endpoint=\"\" a:alt_id=\"11\">\n        <parameters>\n          <label>Handle Customer Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Return Order\" eid=\"e7\" language=\"text/x-ruby\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Process Order Return</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No Further Action\" eid=\"e8\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Place Order)\n1:task:(Place Order) --> 2:task:(Generate & Send Order Confirmation)\n2:task:(Generate & Send Order Confirmation) --> 3:parallelgateway:{AND}\n3:parallelgateway:{AND} --> 4:task:(Pick & Pack Items)\n3:parallelgateway:{AND} --> 5:task:(Generate Shipping Label)\n4:task:(Pick & Pack Items) --> 6:parallelgateway:{AND}\n5:task:(Generate Shipping Label) --> 6:parallelgateway:{AND}\n6:parallelgateway:{AND} --> 7:task:(Hand Over to Logistics Provider)\n7:task:(Hand Over to Logistics Provider) --> 8:task:(Send Tracking Information)\n8:task:(Send Tracking Information) --> 9:task:(Monitor Shipment)\n9:task:(Monitor Shipment) --> 10:exclusivegateway:{x}\n10:exclusivegateway:{x} --> |Not Delivered| 9:task:(Monitor Shipment)\n10:exclusivegateway:{x} --> |Delivered| 11:exclusivegateway:{x}\n11:exclusivegateway:{x} --> |Customer gives feedback| 12:task:(Handle Customer Feedback)\n11:exclusivegateway:{x} --> |No feedback| 14:exclusivegateway:{x}\n12:task:(Handle Customer Feedback) --> 14:exclusivegateway:{x}\n14:exclusivegateway:{x} --> 13:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Place Order</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Generate &amp; Send Order Confirmation</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <parallel wait=\"-1\" cancel=\"last\" a:alt_id=\"3\" eid=\"e1\">\n    <parallel_branch eid=\"e2\">\n      <call id=\"a7\" endpoint=\"\" a:alt_id=\"4\">\n        <parameters>\n          <label>Pick &amp; Pack Items</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n    <parallel_branch eid=\"e3\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Generate Shipping Label</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </parallel_branch>\n  </parallel>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Hand Over to Logistics Provider</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Send Tracking Information</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a19\" endpoint=\"\" a:alt_id=\"9\">\n    <parameters>\n      <label>Monitor Shipment</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Not Delivered\" a:alt_id=\"10\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a20\" endpoint=\"\" a:alt_id=\"9\">\n      <parameters>\n        <label>Monitor Shipment</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"11\" eid=\"e5\">\n    <alternative condition=\"Customer gives feedback\" eid=\"e6\" language=\"text/x-ruby\">\n      <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n        <parameters>\n          <label>Handle Customer Feedback</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"No feedback\" eid=\"e7\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n"
+}

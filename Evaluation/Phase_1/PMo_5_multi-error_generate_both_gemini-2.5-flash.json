@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-06-30T16:45:50.762Z",
+  "used_llm": "gemini-2.5-flash",
+  "approach": "generate_both",
+  "severity_threshold": 0,
+  "temp_generate": "0.0",
+  "temp_clarify": "0.2",
+  "original_input": "The process begins when a company identifies the need for a new supplier or vendor. The procurement team issues a request for proposals (RFP) and receives responses from various suppliers. Each proposal is evaluated based on criteria like cost, quality, and delivery time. The team may also conduct site visits or interviews with suppliers. After careful analysis, a supplier is selected, and contract negotiations begin. Once both parties agree on the terms, the contract is signed. The process ends when the supplier is officially onboarded, and the contract is executed.",
+  "original_llm_output": {
+    "issues": [
+      {
+        "id": 1,
+        "description": "The user states that the team 'may also conduct site visits or interviews with suppliers', indicating an optional task. However, the specific conditions or criteria that determine whether this optional task is performed or skipped are not provided. This leaves the decision logic for an exclusive gateway undefined.",
+        "user_quote": "The team may also conduct site visits or interviews with suppliers.",
+        "category": "MI"
+      },
+      {
+        "id": 2,
+        "description": "After 'contract negotiations', the process states 'Once both parties agree on the terms, the contract is signed.' This implies a decision point. However, the alternative path for the scenario where 'both parties do not agree on the terms' is not described, leaving an unresolved outcome for a critical decision.",
+        "user_quote": "Once both parties agree on the terms, the contract is signed.",
+        "category": "MI"
+      }
+    ],
+    "severity": [
+      {
+        "id": 1,
+        "potential_impact": "Without explicit conditions, the model would have to represent this decision point with generic labels, or make an arbitrary choice, which would not accurately reflect the user's intent or the actual decision-making process within the business. This impacts the precision and completeness of the process flow.",
+        "inference_options": "While the existence of a choice is clear from 'may also', the specific criteria for making that choice cannot be inferred. We could create a generic 'Decision' gateway, but the conditions for its paths would be missing.",
+        "user_competence": "The user, as a domain expert, would know the specific criteria or reasons that lead to the decision to conduct site visits or interviews.",
+        "severity_score": 0.6
+      },
+      {
+        "id": 2,
+        "potential_impact": "This is a critical flow control issue. If an agreement is not reached, the process cannot simply proceed to signing or terminate without a defined path. The model would be incomplete and potentially invalid, as it would have an outgoing sequence flow from a gateway without a defined destination for one of its conditions. This directly impacts the completeness and correctness of the process flow.",
+        "inference_options": "There are multiple plausible outcomes (e.g., re-negotiate, select another supplier, terminate procurement). It is impossible to infer the correct path without explicit user input.",
+        "user_competence": "The user, as a domain expert, would definitely know what happens in their business process if contract negotiations fail.",
+        "severity_score": 0.9
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "addresses_issue": 1,
+        "question": "You mentioned that the team 'may also conduct site visits or interviews with suppliers'. What criteria or conditions determine whether these visits or interviews are conducted?",
+        "options": [
+          {
+            "recommended_answer": "The team decides based on the complexity of the proposal.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "Site visits or interviews are conducted if the proposals are very similar.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "It's an optional step, decided on a case-by-case basis.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "Site visits or interviews are always conducted for critical suppliers.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "addresses_issue": 2,
+        "question": "You stated that 'Once both parties agree on the terms, the contract is signed.' What happens in the process if both parties do not agree on the terms during contract negotiations?",
+        "options": [
+          {
+            "recommended_answer": "The team re-negotiates with the selected supplier.",
+            "confidence": 0.4
+          },
+          {
+            "recommended_answer": "The team selects a different supplier.",
+            "confidence": 0.3
+          },
+          {
+            "recommended_answer": "The procurement process is terminated.",
+            "confidence": 0.2
+          },
+          {
+            "recommended_answer": "The team revisits the evaluation phase.",
+            "confidence": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "clarification_dialogue_insights": [
+    {
+      "issue": {
+        "id": 2,
+        "description": "After 'contract negotiations', the process states 'Once both parties agree on the terms, the contract is signed.' This implies a decision point. However, the alternative path for the scenario where 'both parties do not agree on the terms' is not described, leaving an unresolved outcome for a critical decision.",
+        "user_quote": "Once both parties agree on the terms, the contract is signed.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 2,
+        "potential_impact": "This is a critical flow control issue. If an agreement is not reached, the process cannot simply proceed to signing or terminate without a defined path. The model would be incomplete and potentially invalid, as it would have an outgoing sequence flow from a gateway without a defined destination for one of its conditions. This directly impacts the completeness and correctness of the process flow.",
+        "inference_options": "There are multiple plausible outcomes (e.g., re-negotiate, select another supplier, terminate procurement). It is impossible to infer the correct path without explicit user input.",
+        "user_competence": "The user, as a domain expert, would definitely know what happens in their business process if contract negotiations fail.",
+        "severity_score": 0.9
+      },
+      "question": "You stated that 'Once both parties agree on the terms, the contract is signed.' What happens in the process if both parties do not agree on the terms during contract negotiations?",
+      "recommendations": [
+        {
+          "recommended_answer": "The team re-negotiates with the selected supplier.",
+          "confidence": 0.4
+        },
+        {
+          "recommended_answer": "The team selects a different supplier.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "The procurement process is terminated.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "The team revisits the evaluation phase.",
+          "confidence": 0.1
+        }
+      ],
+      "answer": "The team re-negotiates with the selected supplier.",
+      "resolution_method": "auto_skipped"
+    },
+    {
+      "issue": {
+        "id": 1,
+        "description": "The user states that the team 'may also conduct site visits or interviews with suppliers', indicating an optional task. However, the specific conditions or criteria that determine whether this optional task is performed or skipped are not provided. This leaves the decision logic for an exclusive gateway undefined.",
+        "user_quote": "The team may also conduct site visits or interviews with suppliers.",
+        "category": "MI"
+      },
+      "severity": {
+        "id": 1,
+        "potential_impact": "Without explicit conditions, the model would have to represent this decision point with generic labels, or make an arbitrary choice, which would not accurately reflect the user's intent or the actual decision-making process within the business. This impacts the precision and completeness of the process flow.",
+        "inference_options": "While the existence of a choice is clear from 'may also', the specific criteria for making that choice cannot be inferred. We could create a generic 'Decision' gateway, but the conditions for its paths would be missing.",
+        "user_competence": "The user, as a domain expert, would know the specific criteria or reasons that lead to the decision to conduct site visits or interviews.",
+        "severity_score": 0.6
+      },
+      "question": "You mentioned that the team 'may also conduct site visits or interviews with suppliers'. What criteria or conditions determine whether these visits or interviews are conducted?",
+      "recommendations": [
+        {
+          "recommended_answer": "The team decides based on the complexity of the proposal.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "Site visits or interviews are conducted if the proposals are very similar.",
+          "confidence": 0.3
+        },
+        {
+          "recommended_answer": "It's an optional step, decided on a case-by-case basis.",
+          "confidence": 0.2
+        },
+        {
+          "recommended_answer": "Site visits or interviews are always conducted for critical suppliers.",
+          "confidence": 0.2
+        }
+      ],
+      "answer": "The team decides based on the complexity of the proposal.",
+      "resolution_method": "auto_skipped"
+    }
+  ],
+  "mermaid_model": "graph LR\n0:startevent:((startevent)) --> 1:task:(Issue Request for Proposals (RFP))\n1:task:(Issue Request for Proposals (RFP)) --> 2:task:(Receive Supplier Responses)\n2:task:(Receive Supplier Responses) --> 3:task:(Evaluate Proposals)\n3:task:(Evaluate Proposals) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Proposal Complex| 5:task:(Conduct Site Visits/Interviews)\n4:exclusivegateway:{x} --> |Not Complex| 6:exclusivegateway:{x}\n5:task:(Conduct Site Visits/Interviews) --> 6:exclusivegateway:{x}\n6:exclusive",
+  "cpee_tree": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Issue Request for Proposals (RFP)</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Receive Supplier Responses</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Evaluate Proposals</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Proposal Complex\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Conduct Site Visits/Interviews</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not Complex\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "rewritten_description": "The process begins when a company identifies the need for a new supplier or vendor. The procurement team then issues a request for proposals (RFP) and subsequently receives responses from various suppliers. Each proposal is evaluated based on criteria such as cost, quality, and delivery time. Following this evaluation, if the complexity of a proposal warrants it, the team may conduct site visits or interviews with suppliers. After careful analysis of all proposals and any conducted visits or interviews, a supplier is selected.\n\nOnce a supplier is selected, contract negotiations begin. An exclusive gateway follows this task: if both parties agree on the terms, the contract is signed. However, if an agreement is not reached, the team re-negotiates with the selected supplier. The process concludes when the supplier is officially onboarded, and the contract is executed.",
+  "time_to_completion_seconds": 0,
+  "time_clarification_seconds": 99.04,
+  "append_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Issue RFP)\n1:task:(Issue RFP) --> 2:task:(Receive Supplier Responses)\n2:task:(Receive Supplier Responses) --> 3:task:(Evaluate Proposals)\n3:task:(Evaluate Proposals) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Proposal Complex| 5:task:(Conduct Site Visits/Interviews)\n4:exclusivegateway:{x} --> |Proposal Not Complex| 6:exclusivegateway:{x}\n5:task:(Conduct Site Visits/Interviews) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> 7:task:(Select Supplier)\n7:task:(Select Supplier) --> 8:task:(Begin Contract Negotiations)\n8:task:(Begin Contract Negotiations) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |Terms Agreed| 10:task:(Sign Contract)\n9:exclusivegateway:{x} --> |Terms Not Agreed| 11:task:(Re-negotiate Terms)\n11:task:(Re-negotiate Terms) --> 8:task:(Begin Contract Negotiations)\n10:task:(Sign Contract) --> 12:task:(Onboard Supplier)\n12:task:(Onboard Supplier) --> 13:task:(Execute Contract)\n13:task:(Execute Contract) --> 14:endevent:(((endevent)))",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Issue RFP</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Receive Supplier Responses</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Evaluate Proposals</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Proposal Complex\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Conduct Site Visits/Interviews</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Proposal Not Complex\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Select Supplier</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Begin Contract Negotiations</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Terms Not Agreed\" a:alt_id=\"9\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n      <parameters>\n        <label>Re-negotiate Terms</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a18\" endpoint=\"\" a:alt_id=\"8\">\n      <parameters>\n        <label>Begin Contract Negotiations</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Sign Contract</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n    <parameters>\n      <label>Onboard Supplier</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a29\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Execute Contract</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n",
+    "time_to_completion_seconds": 105.81
+  },
+  "rewrite_output": {
+    "mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Issue Request for Proposals (RFP))\n1:task:(Issue Request for Proposals (RFP)) --> 2:task:(Receive Supplier Responses)\n2:task:(Receive Supplier Responses) --> 3:task:(Evaluate Proposals)\n3:task:(Evaluate Proposals) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Proposal Complex| 5:task:(Conduct Site Visits/Interviews)\n4:exclusivegateway:{x} --> |Not Complex| 6:exclusivegateway:{x}\n5:task:(Conduct Site Visits/Interviews) --> 6:exclusivegateway:{x}\n6:exclusive",
+    "cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Issue Request for Proposals (RFP)</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Receive Supplier Responses</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Evaluate Proposals</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Proposal Complex\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Conduct Site Visits/Interviews</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not Complex\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+    "rewritten_description": "The process begins when a company identifies the need for a new supplier or vendor. The procurement team then issues a request for proposals (RFP) and subsequently receives responses from various suppliers. Each proposal is evaluated based on criteria such as cost, quality, and delivery time. Following this evaluation, if the complexity of a proposal warrants it, the team may conduct site visits or interviews with suppliers. After careful analysis of all proposals and any conducted visits or interviews, a supplier is selected.\n\nOnce a supplier is selected, contract negotiations begin. An exclusive gateway follows this task: if both parties agree on the terms, the contract is signed. However, if an agreement is not reached, the team re-negotiates with the selected supplier. The process concludes when the supplier is officially onboarded, and the contract is executed.",
+    "time_to_completion_seconds": 131.73
+  },
+  "rewrite_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Issue Request for Proposals (RFP))\n1:task:(Issue Request for Proposals (RFP)) --> 2:task:(Receive Supplier Responses)\n2:task:(Receive Supplier Responses) --> 3:task:(Evaluate Proposals)\n3:task:(Evaluate Proposals) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Proposal Complex| 5:task:(Conduct Site Visits/Interviews)\n4:exclusivegateway:{x} --> |Not Complex| 6:exclusivegateway:{x}\n5:task:(Conduct Site Visits/Interviews) --> 6:exclusivegateway:{x}\n6:exclusive",
+  "rewrite_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Issue Request for Proposals (RFP)</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Receive Supplier Responses</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Evaluate Proposals</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Proposal Complex\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Conduct Site Visits/Interviews</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Not Complex\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n</description>\n",
+  "append_mermaid": "graph LR\n0:startevent:((startevent)) --> 1:task:(Issue RFP)\n1:task:(Issue RFP) --> 2:task:(Receive Supplier Responses)\n2:task:(Receive Supplier Responses) --> 3:task:(Evaluate Proposals)\n3:task:(Evaluate Proposals) --> 4:exclusivegateway:{x}\n4:exclusivegateway:{x} --> |Proposal Complex| 5:task:(Conduct Site Visits/Interviews)\n4:exclusivegateway:{x} --> |Proposal Not Complex| 6:exclusivegateway:{x}\n5:task:(Conduct Site Visits/Interviews) --> 6:exclusivegateway:{x}\n6:exclusivegateway:{x} --> 7:task:(Select Supplier)\n7:task:(Select Supplier) --> 8:task:(Begin Contract Negotiations)\n8:task:(Begin Contract Negotiations) --> 9:exclusivegateway:{x}\n9:exclusivegateway:{x} --> |Terms Agreed| 10:task:(Sign Contract)\n9:exclusivegateway:{x} --> |Terms Not Agreed| 11:task:(Re-negotiate Terms)\n11:task:(Re-negotiate Terms) --> 8:task:(Begin Contract Negotiations)\n10:task:(Sign Contract) --> 12:task:(Onboard Supplier)\n12:task:(Onboard Supplier) --> 13:task:(Execute Contract)\n13:task:(Execute Contract) --> 14:endevent:(((endevent)))",
+  "append_cpee": "<?xml version=\"1.0\"?>\n<description xmlns=\"http://cpee.org/ns/description/1.0\" xmlns:a=\"http://cpee.org/ns/annotation/1.0\">\n  <call id=\"a1\" endpoint=\"\" a:alt_id=\"1\">\n    <parameters>\n      <label>Issue RFP</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a3\" endpoint=\"\" a:alt_id=\"2\">\n    <parameters>\n      <label>Receive Supplier Responses</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a5\" endpoint=\"\" a:alt_id=\"3\">\n    <parameters>\n      <label>Evaluate Proposals</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <choose label=\"{x}\" mode=\"exclusive\" a:alt_id=\"4\" eid=\"e1\">\n    <alternative condition=\"Proposal Complex\" eid=\"e2\" language=\"text/x-ruby\">\n      <call id=\"a9\" endpoint=\"\" a:alt_id=\"5\">\n        <parameters>\n          <label>Conduct Site Visits/Interviews</label>\n          <method/>\n          <arguments/>\n        </parameters>\n      </call>\n    </alternative>\n    <alternative condition=\"Proposal Not Complex\" eid=\"e3\" language=\"text/x-ruby\"/>\n  </choose>\n  <call id=\"a15\" endpoint=\"\" a:alt_id=\"7\">\n    <parameters>\n      <label>Select Supplier</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a17\" endpoint=\"\" a:alt_id=\"8\">\n    <parameters>\n      <label>Begin Contract Negotiations</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <loop mode=\"pre_test\" condition=\"Terms Not Agreed\" a:alt_id=\"9\" eid=\"e4\" language=\"text/x-ruby\">\n    <call id=\"a23\" endpoint=\"\" a:alt_id=\"11\">\n      <parameters>\n        <label>Re-negotiate Terms</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n    <call id=\"a18\" endpoint=\"\" a:alt_id=\"8\">\n      <parameters>\n        <label>Begin Contract Negotiations</label>\n        <method/>\n        <arguments/>\n      </parameters>\n    </call>\n  </loop>\n  <call id=\"a21\" endpoint=\"\" a:alt_id=\"10\">\n    <parameters>\n      <label>Sign Contract</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a27\" endpoint=\"\" a:alt_id=\"12\">\n    <parameters>\n      <label>Onboard Supplier</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n  <call id=\"a29\" endpoint=\"\" a:alt_id=\"13\">\n    <parameters>\n      <label>Execute Contract</label>\n      <method/>\n      <arguments/>\n    </parameters>\n  </call>\n</description>\n"
+}
