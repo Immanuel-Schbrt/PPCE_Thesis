@@ -55,7 +55,8 @@ The evaluation code extracts information from the raw CCO JSON files and writes 
 
 > In the thesis text, data collection is described as **Runs**, which correspond to the **Phase** folders.
 
-
+## User Study Survey Link
+To do the user study survey yourself, click this link: [survey](https://docs.google.com/forms/d/e/1FAIpQLSd5VwjSlhvUKvwMSKlb0uNFblHHNiGu6KNDw8CyxqYrKF-VTQ/viewform?usp=sharing&ouid=107056902946120989852)
 
 ## Use of Generative AI 
 - **Model Generation & Clarification Dialogue:** The PPCE uses Gemini 2.5 Flash via API for issue detection, clarification dialogue, and process model generation. 
