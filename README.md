@@ -54,3 +54,12 @@ The evaluation code extracts information from the raw CCO JSON files and writes 
    Select which phase to process (`1`, `2d`, `2e`, or `3`).
 
 > In the thesis text, data collection is described as **Runs**, which correspond to the **Phase** folders.
+
+
+
+## Use of Generative AI 
+- **Model Generation & Clarification Dialogue:** The PPCE uses Gemini 2.5 Flash via API for issue detection, clarification dialogue, and process model generation. 
+- **Dataset:** The multi-error variants in the evaluation dataset were generated with Claude Sonnet 4.6 and reviewed manually. Prompts are included in this repository. 
+- **Development assistance:** Automatic code line suggestions in my IDE were enabled. They were accepted only after I had reviewed them and confirmed that they matched my intentions.
+
+**All AI-generated content was critically reviewed. I take full responsibility for the content of this repository, including any parts produced with AI assistance.**
